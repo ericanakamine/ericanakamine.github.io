@@ -40,6 +40,31 @@
 
     a { color: inherit; text-decoration: none; }
 
+    /* Hair lines on container edges (Stripe style) */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: calc(100% - 2 * max(48px, (100% - 1080px) / 2));
+      left: max(48px, (100% - 1080px) / 2);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @media (max-width: 1176px) {
+      body::after {
+        left: 48px;
+        width: calc(100% - 96px);
+      }
+    }
+
+    @media (max-width: 768px) {
+      body::after { display: none; }
+    }
+
     /* ─── NAV ─── */
     nav {
       position: fixed;
@@ -192,17 +217,18 @@
 
     /* ─── HERO ─── */
     #hero {
-      min-height: 100vh;
+      min-height: 85vh;
       padding: 0 48px;
       display: flex;
       align-items: center;
+      justify-content: center;
     }
 
     .hero-inner {
-      max-width: 1080px;
+      max-width: 1200px;
       margin: 0 auto;
       width: 100%;
-      padding-top: 100px;
+      padding-top: 80px;
       padding-bottom: 80px;
     }
 
@@ -227,42 +253,32 @@
       flex-shrink: 0;
     }
 
-    /* editorial 2-col grid */
-    .hero-cols {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: start;
-    }
 
-    /* ── left col ── */
-    .hero-identity {
-      margin-bottom: 32px;
-    }
-
-    .hero-identity-name {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: 0;
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .hero-identity-role {
-      font-size: 13px;
-      font-weight: 400;
-      color: var(--muted);
+    .hero-left-col {
+      padding-left: clamp(24px, 6vw, 96px);
+      padding-right: clamp(24px, 6vw, 96px);
+      max-width: 1200px;
     }
 
     .hero-headline {
-      font-size: clamp(34px, 4vw, 54px);
+      font-size: clamp(24px, 3.5vw, 56px);
       font-weight: 800;
-      line-height: 1.06;
+      line-height: 1.04;
       letter-spacing: -0.03em;
       color: var(--text);
       margin-bottom: 40px;
-      max-width: 480px;
+      max-width: none;
+    }
+
+    .hero-headline-secondary {
+      display: block;
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .hero-headline-secondary strong {
+      color: var(--text);
+      font-weight: 800;
     }
 
     .hero-contacts {
@@ -291,26 +307,6 @@
     }
 
     /* ── right col ── */
-    .hero-editorial {
-      border-left: 1px solid var(--border-lt);
-      padding-left: 48px;
-    }
-
-    .hero-editorial p {
-      font-size: 15px;
-      font-weight: 400;
-      color: var(--muted);
-      line-height: 1.8;
-      margin-bottom: 20px;
-    }
-
-    .hero-editorial p:last-child { margin-bottom: 0; }
-
-    .hero-editorial strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
     /* ─── WORK ─── */
     #work { background: var(--bg); }
 
@@ -849,9 +845,7 @@
       footer { padding: 48px 24px; }
 
       #hero { padding: 0 24px; }
-      .hero-cols { grid-template-columns: 1fr; gap: 48px; }
-      .hero-editorial { border-left: none; padding-left: 0; border-top: 1px solid var(--border-lt); padding-top: 40px; }
-      .hero-headline { font-size: clamp(32px, 8vw, 48px); max-width: 100%; }
+      .hero-headline { font-size: clamp(40px, 8vw, 72px); }
       .project-featured { grid-template-columns: 1fr; }
       .project-featured-thumb { aspect-ratio: 16/9; border-right: none; border-bottom: 1px solid var(--border); }
       .project-featured-info { padding: 36px; }
@@ -890,43 +884,22 @@
   <!-- HERO -->
   <section id="hero">
     <div class="hero-inner">
+      <div class="hero-left-col">
+        <h1 class="hero-headline fade">
+          Designing strategic solutions for complex SaaS experiences.<br>
+          <span class="hero-headline-secondary">Currently creating <strong>AI-powered products at Cogent Labs.</strong></span>
+        </h1>
 
-      <div class="hero-badge fade">
-        <span class="badge-dot"></span>
-        Open to opportunities · Based in Tokyo, Japan
-      </div>
-
-      <div class="hero-identity fade">
-        <span class="hero-identity-name">Emi Nakamine</span>
-        <span class="hero-identity-role">Product Designer</span>
-      </div>
-
-      <div class="hero-cols">
-
-        <!-- LEFT: headline + CTAs -->
-        <div>
-          <h1 class="hero-headline fade">
-            Designing strategic solutions for complex SaaS experiences.
-          </h1>
-
-          <div class="hero-contacts fade fade-d1">
-            <a href="mailto:emi@nakamine.com.br" class="hero-contact-link">
-              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
-              emi@nakamine.com.br
-            </a>
-            <a href="https://linkedin.com/in/ericaeminakamine" class="hero-contact-link" target="_blank">
-              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
-              LinkedIn
-            </a>
-          </div>
+        <div class="hero-contacts fade fade-d1">
+          <a href="mailto:emi@nakamine.com.br" class="hero-contact-link">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+            emi@nakamine.com.br
+          </a>
+          <a href="https://linkedin.com/in/ericaeminakamine" class="hero-contact-link" target="_blank">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
+            LinkedIn
+          </a>
         </div>
-
-        <!-- RIGHT: editorial text -->
-        <div class="hero-editorial fade fade-d1">
-          <p>My work focuses on understanding the <strong>systems, constraints and behaviors</strong> behind complex products — I investigate workflows, user behavior and operational complexity to help teams make clearer product decisions and build more thoughtful SaaS experiences.</p>
-          <p>Currently creating <strong>AI-powered products at Cogent Labs.</strong></p>
-        </div>
-
       </div>
     </div>
   </section>
