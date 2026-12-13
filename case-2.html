@@ -6,7 +6,7 @@
   <title>Listing Experience Redesign · Emi Nakamine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -32,11 +32,13 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: 16px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
+
+    button, input, select, textarea { font-family: inherit; }
 
     a { color: inherit; text-decoration: none; }
 
@@ -78,7 +80,7 @@
       border-bottom: 1px solid var(--border);
     }
     .cs-hero-inner {
-      max-width: 1080px;
+      max-width: 1320px;
       margin: 0 auto;
       padding: 72px 48px 64px;
       display: grid;
@@ -146,7 +148,7 @@
       background: #fff;
     }
     .cs-stats-inner {
-      max-width: 1080px;
+      max-width: 1320px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -167,52 +169,59 @@
 
     /* ─── MAIN LAYOUT ─── */
     .cs-layout {
-      max-width: 1080px;
+      max-width: 1320px;
       margin: 0 auto;
-      display: flex;
-      align-items: flex-start;
-      gap: 0;
-      padding: 0 0 120px;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      column-gap: 64px;
+      padding: 0 48px 120px;
     }
 
-    /* ─── SIDEBAR ─── */
-    .cs-sidebar {
-      width: 220px;
-      flex-shrink: 0;
-      position: sticky;
-      top: 64px;
-      align-self: flex-start;
-      padding: 56px 0 56px 48px;
+    /* ─── SIDE NAVIGATION (same pattern as the home work rail) ─── */
+    .work-rail { border-right: 1px solid var(--border-lt); margin-top: 96px; padding-right: 32px; }
+    .work-rail-inner { position: sticky; top: 112px; }
+    .work-rail-title { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 24px; }
+    .work-index { list-style: none; }
+    .work-index a {
+      position: relative;
       display: flex;
-      flex-direction: column;
-      gap: 28px;
-      background: var(--bg);
+      align-items: baseline;
+      gap: 14px;
+      padding: 7px 0;
+      font-size: 15px;
+      color: var(--muted);
+      transition: color 0.18s;
     }
-    .cs-nav-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-    .cs-nav-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
-    .cs-nav-btn { background: none; border: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 6px 0; width: 100%; text-align: left; }
-    .cs-nav-bar { display: none; }
-    .cs-nav-btn:hover .cs-nav-bar, .cs-nav-btn.active .cs-nav-bar { background: var(--violet-md); }
-    .cs-nav-text { font-size: 13px; font-weight: 600; color: var(--muted); transition: color 0.2s; }
-    .cs-nav-btn:hover .cs-nav-text, .cs-nav-btn.active .cs-nav-text { color: var(--text); }
-    .cs-back-link { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; transition: color 0.2s; }
+    .work-index a:hover, .work-index a.active { color: var(--text); }
+    .work-index-num { font-size: 12px; color: var(--muted-lt); font-variant-numeric: tabular-nums; }
+    .work-index a.active .work-index-num { color: var(--violet-md); }
+    .work-index a.active::before {
+      content: '';
+      position: absolute;
+      left: -14px;
+      top: 50%;
+      width: 6px; height: 6px;
+      margin-top: -3px;
+      border-radius: 50%;
+      background: var(--violet-md);
+    }
+    .cs-back-link { display: flex; align-items: center; gap: 8px; margin-top: 28px; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; transition: color 0.2s; }
     .cs-back-link:hover { color: var(--text); }
 
     /* ─── CONTENT ─── */
     .cs-content {
-      flex: 1;
       min-width: 0;
-      padding: 56px 48px 0 56px;
+      padding: 40px 0 0;
     }
 
     /* Typography */
     .cs-section-heading {
-      font-size: clamp(28px, 3.5vw, 44px);
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
+      font-size: 20px;
+      font-weight: 500;
+      line-height: inherit;
+      letter-spacing: -0.02em;
       color: var(--text);
-      margin: 0 0 20px;
+      margin: 0 0 24px;
     }
     .cs-sub-heading {
       font-size: 18px;
@@ -232,7 +241,7 @@
     .cs-muted { color: var(--muted); }
 
     /* Section blocks */
-    .cs-section-block { padding: 56px 0 0; }
+    .cs-section-block { padding: 56px 0 0; scroll-margin-top: 64px; }
     .cs-section-divider { border: none; border-top: 1px solid var(--border); margin: 0; }
     .cs-content-block { margin-bottom: 32px; }
     .cs-content-block:last-child { margin-bottom: 0; }
@@ -366,7 +375,7 @@
       padding: 80px 48px;
       text-align: center;
     }
-    .cs-footer-inner { max-width: 1080px; margin: 0 auto; }
+    .cs-footer-inner { max-width: 1320px; margin: 0 auto; }
     .cs-footer-kicker {
       font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
       text-transform: uppercase; color: rgba(255,255,255,0.3);
@@ -397,8 +406,8 @@
       .cs-hero-visual { display: none; }
       .cs-stats-inner { grid-template-columns: 1fr 1fr; }
       .cs-stat { border-right: none; border-bottom: 1px solid var(--border-lt); }
-      .cs-layout { flex-direction: column; padding: 0 0 80px; }
-      .cs-sidebar { display: none; }
+      .cs-layout { grid-template-columns: minmax(0, 1fr); padding: 0 0 80px; }
+      .work-rail { display: none; }
       .cs-content { padding: 40px 24px 0; }
       .cs-img-row { grid-template-columns: 1fr; }
       .cs-stat-highlight { grid-template-columns: 1fr; }
@@ -406,496 +415,462 @@
       .cs-footer { padding: 60px 24px; }
     }
   </style>
+  <link rel="stylesheet" href="animations.css" />
+  <script src="animations.js"></script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 </head>
-<body>
+<body id="body">
 
   <!-- NAV -->
-  <nav>
-    <a href="index.html" class="nav-logo">Emi Nakamine</a>
-    <ul class="nav-links">
-      <li><a href="index.html#work">Work</a></li>
-      <li><a href="about.html">About</a></li>
+  <nav id="nav">
+    <a id="nav-logo" href="index.html" class="nav-logo">Emi Nakamine</a>
+    <ul id="nav-links" class="nav-links">
+      <li id="nav-li-1"><a id="nav-a-1" href="index.html#work">Work</a></li>
+      <li id="nav-li-2"><a id="nav-a-2" href="about.html">About</a></li>
     </ul>
-    <a href="index.html#contact" class="btn btn-primary nav-cta-btn">Get in touch</a>
+    <a id="nav-btn" href="index.html#contact" class="btn btn-primary nav-cta-btn">Get in touch</a>
     <button class="nav-hamburger" id="navHamburger" aria-label="Menu" aria-expanded="false">
-      <span></span><span></span><span></span>
+      <span id="navHamburger-span-1"></span><span id="navHamburger-span-2"></span><span id="navHamburger-span-3"></span>
     </button>
   </nav>
   <div class="nav-mobile-menu" id="navMobileMenu" aria-hidden="true">
-    <a href="index.html#work" class="nav-mobile-link">Work</a>
-    <a href="about.html" class="nav-mobile-link">About</a>
+    <a id="navMobileMenu-nav-mobile-link-1" href="index.html#work" class="nav-mobile-link">Work</a>
+    <a id="navMobileMenu-nav-mobile-link-2" href="about.html" class="nav-mobile-link">About</a>
   </div>
 
   <!-- HERO -->
-  <div class="cs-hero">
-    <div class="cs-hero-inner">
-      <div>
-        <p class="cs-hero-kicker">Case Study · <a href="https://qive.com.br/" target="_blank" rel="noopener">Qive (former Arquivei)</a></p>
-        <h1 class="cs-hero-title">Redesigning the Listing Experience of a SaaS Platform</h1>
-        <p class="cs-hero-desc">Standardized a fragmented listing interface across a high-volume fiscal document platform — building a scalable framework that reduced operational friction for thousands of daily users.</p>
-        <div class="cs-hero-meta-grid">
-          <div class="cs-meta-item">
-            <div class="cs-meta-label">Company</div>
-            <div class="cs-meta-value">Qive (former Arquivei)</div>
+  <div id="cs-hero" class="cs-hero">
+    <div id="cs-hero-inner" class="cs-hero-inner">
+      <div id="div">
+        <p id="cs-hero-kicker" class="cs-hero-kicker">Case Study · <a id="a" href="https://qive.com.br/" target="_blank" rel="noopener">Qive (former Arquivei)</a></p>
+        <h1 id="cs-hero-title" class="cs-hero-title">Redesigning the Listing Experience of a SaaS Platform</h1>
+        <p id="cs-hero-desc" class="cs-hero-desc">Standardized a fragmented listing interface across a high-volume fiscal document platform — building a scalable framework that reduced operational friction for thousands of daily users.</p>
+        <div id="cs-hero-meta-grid" class="cs-hero-meta-grid">
+          <div id="cs-meta-item-1" class="cs-meta-item">
+            <div id="cs-meta-label-1" class="cs-meta-label">Company</div>
+            <div id="cs-meta-value-1" class="cs-meta-value">Qive (former Arquivei)</div>
           </div>
-          <div class="cs-meta-item">
-            <div class="cs-meta-label">Role</div>
-            <div class="cs-meta-value">Product Designer</div>
+          <div id="cs-meta-item-2" class="cs-meta-item">
+            <div id="cs-meta-label-2" class="cs-meta-label">Role</div>
+            <div id="cs-meta-value-2" class="cs-meta-value">Product Designer</div>
           </div>
-          <div class="cs-meta-item">
-            <div class="cs-meta-label">Collaborators</div>
-            <div class="cs-meta-value">Product · Engineering · Data</div>
+          <div id="cs-meta-item-3" class="cs-meta-item">
+            <div id="cs-meta-label-3" class="cs-meta-label">Collaborators</div>
+            <div id="cs-meta-value-3" class="cs-meta-value">Product · Engineering · Data</div>
           </div>
-          <div class="cs-meta-item">
-            <div class="cs-meta-label">Scope</div>
-            <div class="cs-meta-value">Information Design · UX Strategy · Design Systems</div>
+          <div id="cs-meta-item-4" class="cs-meta-item">
+            <div id="cs-meta-label-4" class="cs-meta-label">Scope</div>
+            <div id="cs-meta-value-4" class="cs-meta-value">Information Design · UX Strategy · Design Systems</div>
           </div>
         </div>
       </div>
-      <div class="cs-hero-visual">
-        <img src="images/2 - hero.png" alt="Listing experience redesign — Qive (former Arquivei)" />
+      <div id="cs-hero-visual" class="cs-hero-visual">
+        <img id="img" src="images/2 - hero.png" alt="Listing experience redesign — Qive (former Arquivei)" />
       </div>
     </div>
   </div>
 
   <!-- STATS -->
-  <div class="cs-stats">
-    <div class="cs-stats-inner">
-      <div class="cs-stat">
-        <div class="cs-stat-value">100K+</div>
-        <div class="cs-stat-label">SMB and Enterprise companies on the platform</div>
+  <div id="cs-stats" class="cs-stats">
+    <div id="cs-stats-inner" class="cs-stats-inner">
+      <div id="cs-stat-1" class="cs-stat">
+        <div id="cs-stat-value-1" class="cs-stat-value" data-animate="count">100K+</div>
+        <div id="cs-stat-label-1" class="cs-stat-label">SMB and Enterprise companies on the platform</div>
       </div>
-      <div class="cs-stat">
-        <div class="cs-stat-value">Millions</div>
-        <div class="cs-stat-label">Fiscal documents processed daily</div>
+      <div id="cs-stat-2" class="cs-stat">
+        <div id="cs-stat-value-2" class="cs-stat-value" data-animate="count">Millions</div>
+        <div id="cs-stat-label-2" class="cs-stat-label">Fiscal documents processed daily</div>
       </div>
-      <div class="cs-stat">
-        <div class="cs-stat-value">7</div>
-        <div class="cs-stat-label">Listing modules standardized</div>
+      <div id="cs-stat-3" class="cs-stat">
+        <div id="cs-stat-value-3" class="cs-stat-value" data-animate="count">7</div>
+        <div id="cs-stat-label-3" class="cs-stat-label">Listing modules standardized</div>
       </div>
-      <div class="cs-stat">
-        <div class="cs-stat-value">32</div>
-        <div class="cs-stat-label">Microfeatures standardized across lists</div>
+      <div id="cs-stat-4" class="cs-stat">
+        <div id="cs-stat-value-4" class="cs-stat-value" data-animate="count">32</div>
+        <div id="cs-stat-label-4" class="cs-stat-label">Microfeatures standardized across lists</div>
       </div>
     </div>
   </div>
 
   <!-- MAIN LAYOUT -->
-  <div class="cs-layout">
+  <div id="cs-layout" class="cs-layout">
 
     <!-- SIDEBAR -->
-    <nav class="cs-sidebar" aria-label="Case study sections">
-      <span class="cs-nav-label">Sections</span>
-      <ul class="cs-nav-list">
-        <li>
-          <button class="cs-nav-btn" onclick="scrollTo('cs-overview')">
-            <span class="cs-nav-bar"></span>
-            <span class="cs-nav-text">Overview</span>
-          </button>
-        </li>
-        <li>
-          <button class="cs-nav-btn" onclick="scrollTo('cs-problem')">
-            <span class="cs-nav-bar"></span>
-            <span class="cs-nav-text">Problem</span>
-          </button>
-        </li>
-        <li>
-          <button class="cs-nav-btn" onclick="scrollTo('cs-approach')">
-            <span class="cs-nav-bar"></span>
-            <span class="cs-nav-text">Approach</span>
-          </button>
-        </li>
-        <li>
-          <button class="cs-nav-btn" onclick="scrollTo('cs-decision')">
-            <span class="cs-nav-bar"></span>
-            <span class="cs-nav-text">The Decision</span>
-          </button>
-        </li>
-        <li>
-          <button class="cs-nav-btn" onclick="scrollTo('cs-final')">
-            <span class="cs-nav-bar"></span>
-            <span class="cs-nav-text">Final Solution</span>
-          </button>
-        </li>
-        <li>
-          <button class="cs-nav-btn" onclick="scrollTo('cs-results')">
-            <span class="cs-nav-bar"></span>
-            <span class="cs-nav-text">Results</span>
-          </button>
-        </li>
-        <li>
-          <button class="cs-nav-btn" onclick="scrollTo('cs-reflection')">
-            <span class="cs-nav-bar"></span>
-            <span class="cs-nav-text">Reflection</span>
-          </button>
-        </li>
-      </ul>
-      <a href="index.html" class="cs-back-link">
-        <svg width="13" height="11" viewBox="0 0 13 11" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.6 5.414a.675.675 0 01-.675.675H2.35l3.742 3.564a.675.675 0 11-.927.982L.207 5.9A.675.675 0 010 5.414c0-.09.018-.18.054-.263a.675.675 0 01.152-.22L5.157.203A.675.675 0 016.09 1.175L2.35 4.739h9.575a.675.675 0 01.675.675z"/></svg>
-        <span>All work</span>
+    <aside id="work-rail" class="work-rail" aria-label="Case study sections">
+      <div id="work-rail-inner" class="work-rail-inner">
+        <h2 id="work-section-title" class="work-rail-title">Sections</h2>
+        <ol id="work-index" class="work-index">
+          <li id="work-index-item-1"><a id="work-index-link-1" class="active" href="#cs-overview"><span id="work-index-num-1" class="work-index-num">01</span>Overview</a></li>
+          <li id="work-index-item-2"><a id="work-index-link-2" href="#cs-problem"><span id="work-index-num-2" class="work-index-num">02</span>Problem</a></li>
+          <li id="work-index-item-3"><a id="work-index-link-3" href="#cs-approach"><span id="work-index-num-3" class="work-index-num">03</span>Approach</a></li>
+          <li id="work-index-item-4"><a id="work-index-link-4" href="#cs-decision"><span id="work-index-num-4" class="work-index-num">04</span>The Decision</a></li>
+          <li id="work-index-item-5"><a id="work-index-link-5" href="#cs-final"><span id="work-index-num-5" class="work-index-num">05</span>Final Solution</a></li>
+          <li id="work-index-item-6"><a id="work-index-link-6" href="#cs-results"><span id="work-index-num-6" class="work-index-num">06</span>Results</a></li>
+          <li id="work-index-item-7"><a id="work-index-link-7" href="#cs-reflection"><span id="work-index-num-7" class="work-index-num">07</span>Reflection</a></li>
+        </ol>
+      <a id="work-rail-back-link" href="index.html" class="cs-back-link">
+        <svg id="work-rail-back-svg" width="13" height="11" viewBox="0 0 13 11" fill="currentColor"><path id="work-rail-back-path" fill-rule="evenodd" clip-rule="evenodd" d="M12.6 5.414a.675.675 0 01-.675.675H2.35l3.742 3.564a.675.675 0 11-.927.982L.207 5.9A.675.675 0 010 5.414c0-.09.018-.18.054-.263a.675.675 0 01.152-.22L5.157.203A.675.675 0 016.09 1.175L2.35 4.739h9.575a.675.675 0 01.675.675z"/></svg>
+        <span id="work-rail-back-span">All work</span>
       </a>
-    </nav>
+      </div>
+    </aside>
 
     <!-- CONTENT -->
-    <div class="cs-content">
+    <div id="cs-content" class="cs-content">
 
       <!-- OVERVIEW -->
       <div id="cs-overview" class="fade">
-        <h2 class="cs-section-heading">Overview</h2>
-        <p class="cs-body-text"><a href="https://qive.com.br/" target="_blank" rel="noopener">Qive (former Arquivei)</a> is one of Brazil's largest fiscal document automation platforms, serving over 100,000 SMB and Enterprise companies and processing millions of fiscal documents daily.</p>
-        <p class="cs-body-text">As the product expanded, listing interfaces became increasingly inconsistent across the platform. Different teams created independent table structures, behaviors and layouts over time — resulting in fragmented experiences that made workflows harder to scan, compare, and operate efficiently.</p>
-        <p class="cs-body-text">The listing experience had become a critical operational surface, especially for users managing large document volumes daily. This initiative focused on creating a scalable listing framework that could standardize interaction patterns while improving usability and operational efficiency.</p>
+        <h2 id="cs-overview-cs-section-heading" class="cs-section-heading">Overview</h2>
+        <p id="cs-overview-cs-body-text-1" class="cs-body-text"><a id="cs-overview-a" href="https://qive.com.br/" target="_blank" rel="noopener">Qive (former Arquivei)</a> is one of Brazil's largest fiscal document automation platforms, serving over 100,000 SMB and Enterprise companies and processing millions of fiscal documents daily.</p>
+        <p id="cs-overview-cs-body-text-2" class="cs-body-text">As the product expanded, listing interfaces became increasingly inconsistent across the platform. Different teams created independent table structures, behaviors and layouts over time — resulting in fragmented experiences that made workflows harder to scan, compare, and operate efficiently.</p>
+        <p id="cs-overview-cs-body-text-3" class="cs-body-text">The listing experience had become a critical operational surface, especially for users managing large document volumes daily. This initiative focused on creating a scalable listing framework that could standardize interaction patterns while improving usability and operational efficiency.</p>
 
-        <div class="cs-insight">
-          <span class="cs-insight-label">Key insight</span>
-          <ul>
-            <li>Listing tables had evolved independently across teams, each with different behaviors</li>
-            <li>Users had to repeatedly adapt to inconsistent interaction patterns</li>
-            <li>The lack of consistency increased cognitive load during operational workflows</li>
+        <div id="cs-overview-cs-insight" class="cs-insight">
+          <span id="cs-overview-cs-insight-label" class="cs-insight-label">Key insight</span>
+          <ul id="cs-overview-ul">
+            <li id="cs-overview-li-1">Listing tables had evolved independently across teams, each with different behaviors</li>
+            <li id="cs-overview-li-2">Users had to repeatedly adapt to inconsistent interaction patterns</li>
+            <li id="cs-overview-li-3">The lack of consistency increased cognitive load during operational workflows</li>
           </ul>
         </div>
       </div>
 
       <!-- PROBLEM -->
-      <hr class="cs-section-divider">
+      <hr id="cs-section-divider-1" class="cs-section-divider">
       <div id="cs-problem" class="cs-section-block fade">
-        <h2 class="cs-section-heading">Problem</h2>
-        <p class="cs-body-text">The problem was not only visual inconsistency — it was operational friction.</p>
-        <p class="cs-body-text">Users interacted with large amounts of data every day, but the platform lacked standardized behaviors across the interfaces they relied on most.</p>
+        <h2 id="cs-problem-cs-section-heading" class="cs-section-heading">Problem</h2>
+        <p id="cs-problem-cs-body-text-1" class="cs-body-text">The problem was not only visual inconsistency — it was operational friction.</p>
+        <p id="cs-problem-cs-body-text-2" class="cs-body-text">Users interacted with large amounts of data every day, but the platform lacked standardized behaviors across the interfaces they relied on most.</p>
 
-        <div class="cs-content-block">
-          <h3 class="cs-sub-heading">What was missing</h3>
-          <ul class="cs-list">
-            <li class="cs-list-item">
-              <svg class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <div id="cs-problem-cs-content-block-1" class="cs-content-block">
+          <h3 id="cs-problem-cs-sub-heading-1" class="cs-sub-heading">What was missing</h3>
+          <ul id="cs-problem-cs-list-1" class="cs-list">
+            <li id="cs-problem-cs-list-item-1" class="cs-list-item">
+              <svg id="cs-problem-cs-list-icon-1" class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path id="cs-problem-path-1" d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
               Consistent table layouts and column structures
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <li id="cs-problem-cs-list-item-2" class="cs-list-item">
+              <svg id="cs-problem-cs-list-icon-2" class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path id="cs-problem-path-2" d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
               Unified filtering and search patterns
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <li id="cs-problem-cs-list-item-3" class="cs-list-item">
+              <svg id="cs-problem-cs-list-icon-3" class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path id="cs-problem-path-3" d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
               Coherent information hierarchy across modules
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <li id="cs-problem-cs-list-item-4" class="cs-list-item">
+              <svg id="cs-problem-cs-list-icon-4" class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path id="cs-problem-path-4" d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
               Standardized bulk actions and status visualization
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <li id="cs-problem-cs-list-item-5" class="cs-list-item">
+              <svg id="cs-problem-cs-list-icon-5" class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path id="cs-problem-path-5" d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
               Predictable responsive behavior across viewport sizes
             </li>
           </ul>
         </div>
 
-        <div class="cs-two-col">
-          <div class="cs-two-col-card">
-            <span class="cs-two-col-card-label">For users</span>
-            <ul class="cs-list" style="margin:0;">
-              <li class="cs-list-item" style="font-size:14px;">
-                <svg class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <div id="cs-problem-cs-two-col" class="cs-two-col">
+          <div id="cs-problem-cs-two-col-card-1" class="cs-two-col-card">
+            <span id="cs-problem-cs-two-col-card-label-1" class="cs-two-col-card-label">For users</span>
+            <ul id="cs-problem-cs-list-2" class="cs-list" style="margin:0;">
+              <li id="cs-problem-cs-list-item-6" class="cs-list-item" style="font-size:14px;">
+                <svg id="cs-problem-cs-list-icon-6" class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path id="cs-problem-path-6" d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                 Important information was difficult to scan at a glance
               </li>
-              <li class="cs-list-item" style="font-size:14px;">
-                <svg class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <li id="cs-problem-cs-list-item-7" class="cs-list-item" style="font-size:14px;">
+                <svg id="cs-problem-cs-list-icon-7" class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path id="cs-problem-path-7" d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                 Repeated visual re-adaptation slowed operational workflows
               </li>
             </ul>
           </div>
-          <div class="cs-two-col-card">
-            <span class="cs-two-col-card-label">For the business</span>
-            <ul class="cs-list" style="margin:0;">
-              <li class="cs-list-item" style="font-size:14px;">
-                <svg class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <div id="cs-problem-cs-two-col-card-2" class="cs-two-col-card">
+            <span id="cs-problem-cs-two-col-card-label-2" class="cs-two-col-card-label">For the business</span>
+            <ul id="cs-problem-cs-list-3" class="cs-list" style="margin:0;">
+              <li id="cs-problem-cs-list-item-8" class="cs-list-item" style="font-size:14px;">
+                <svg id="cs-problem-cs-list-icon-8" class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path id="cs-problem-path-8" d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                 Teams recreated similar solutions independently, without shared standards
               </li>
-              <li class="cs-list-item" style="font-size:14px;">
-                <svg class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <li id="cs-problem-cs-list-item-9" class="cs-list-item" style="font-size:14px;">
+                <svg id="cs-problem-cs-list-icon-9" class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path id="cs-problem-path-9" d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                 The experience became harder to scale consistently across modules
               </li>
             </ul>
           </div>
         </div>
 
-        <div class="cs-content-block">
-          <h3 class="cs-sub-heading">Goal</h3>
-          <p class="cs-body-text">Create a scalable listing framework that improves usability, consistency, and operational efficiency across high-volume workflows.</p>
-          <ul class="cs-list">
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div id="cs-problem-cs-content-block-2" class="cs-content-block">
+          <h3 id="cs-problem-cs-sub-heading-2" class="cs-sub-heading">Goal</h3>
+          <p id="cs-problem-cs-body-text-3" class="cs-body-text">Create a scalable listing framework that improves usability, consistency, and operational efficiency across high-volume workflows.</p>
+          <ul id="cs-problem-cs-list-4" class="cs-list">
+            <li id="cs-problem-cs-list-item-10" class="cs-list-item">
+              <svg id="cs-problem-cs-list-icon-10" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-problem-path-10" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               More consistent table behavior across the platform
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-problem-cs-list-item-11" class="cs-list-item">
+              <svg id="cs-problem-cs-list-icon-11" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-problem-path-11" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Faster information scanning for operational users
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-problem-cs-list-item-12" class="cs-list-item">
+              <svg id="cs-problem-cs-list-icon-12" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-problem-path-12" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Improved usability for high-volume, repetitive tasks
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-problem-cs-list-item-13" class="cs-list-item">
+              <svg id="cs-problem-cs-list-icon-13" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-problem-path-13" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Better adaptability for future product expansion
             </li>
           </ul>
         </div>
 
-        <figure class="cs-img-wrap">
-          <img src="images/2 - antiga.png" alt="Before state — existing listing fragmentation across modules" class="cs-img" />
-          <figcaption>Before — listing tables built independently across teams, each with different layouts and interaction patterns</figcaption>
+        <figure id="cs-problem-cs-img-wrap" class="cs-img-wrap">
+          <img id="cs-problem-cs-img" src="images/2 - antiga.png" alt="Before state — existing listing fragmentation across modules" class="cs-img" />
+          <figcaption id="cs-problem-figcaption">Before — listing tables built independently across teams, each with different layouts and interaction patterns</figcaption>
         </figure>
       </div>
 
       <!-- APPROACH -->
-      <hr class="cs-section-divider">
+      <hr id="cs-section-divider-2" class="cs-section-divider">
       <div id="cs-approach" class="cs-section-block fade">
-        <h2 class="cs-section-heading">Approach</h2>
-        <p class="cs-body-text">Before proposing any new structure, we mapped the listing patterns already existing across the platform and analyzed how users interacted with high-volume operational tables in real workflows.</p>
+        <h2 id="cs-approach-cs-section-heading" class="cs-section-heading">Approach</h2>
+        <p id="cs-approach-cs-body-text-1" class="cs-body-text">Before proposing any new structure, we mapped the listing patterns already existing across the platform and analyzed how users interacted with high-volume operational tables in real workflows.</p>
 
-        <div class="cs-content-block">
-          <h3 class="cs-sub-heading">The analysis focused on</h3>
-          <ul class="cs-list">
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div id="cs-approach-cs-content-block" class="cs-content-block">
+          <h3 id="cs-approach-cs-sub-heading" class="cs-sub-heading">The analysis focused on</h3>
+          <ul id="cs-approach-cs-list" class="cs-list">
+            <li id="cs-approach-cs-list-item-1" class="cs-list-item">
+              <svg id="cs-approach-cs-list-icon-1" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-approach-path-1" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Information density and column usage across modules
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-approach-cs-list-item-2" class="cs-list-item">
+              <svg id="cs-approach-cs-list-icon-2" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-approach-path-2" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Most repeated user actions and frequently accessed columns
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-approach-cs-list-item-3" class="cs-list-item">
+              <svg id="cs-approach-cs-list-icon-3" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-approach-path-3" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Filter usage patterns and search behaviors
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-approach-cs-list-item-4" class="cs-list-item">
+              <svg id="cs-approach-cs-list-icon-4" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-approach-path-4" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Visual hierarchy and interaction consistency across the product
             </li>
           </ul>
         </div>
 
-        <p class="cs-body-text">The redesign also considered the broader operational ecosystem surrounding the listing experience — including exports, document actions, tagging systems, bulk operations, and configuration flows. Because these interactions were deeply interconnected, consistency became a structural requirement rather than a purely visual improvement.</p>
+        <p id="cs-approach-cs-body-text-2" class="cs-body-text">The redesign also considered the broader operational ecosystem surrounding the listing experience — including exports, document actions, tagging systems, bulk operations, and configuration flows. Because these interactions were deeply interconnected, consistency became a structural requirement rather than a purely visual improvement.</p>
 
-        <div class="cs-callout">
-          <strong>The key questions driving the process:</strong> Which information is actually critical for decision-making? Which actions do users perform most frequently? How can the interface support faster scanning in dense workflows — and how much information should remain visible by default?
+        <div id="cs-approach-cs-callout" class="cs-callout">
+          <strong id="cs-approach-strong">The key questions driving the process:</strong> Which information is actually critical for decision-making? Which actions do users perform most frequently? How can the interface support faster scanning in dense workflows — and how much information should remain visible by default?
         </div>
 
-        <figure class="cs-img-wrap">
-          <img src="images/2-problem.png" alt="Mapping exercise — listing patterns across modules" class="cs-img" />
-          <figcaption>Mapping existing listing patterns — analyzing information density, filter usage, and interaction consistency across modules</figcaption>
+        <figure id="cs-approach-cs-img-wrap" class="cs-img-wrap">
+          <img id="cs-approach-cs-img" src="images/2-problem.png" alt="Mapping exercise — listing patterns across modules" class="cs-img" />
+          <figcaption id="cs-approach-figcaption">Mapping existing listing patterns — analyzing information density, filter usage, and interaction consistency across modules</figcaption>
         </figure>
 
-        <div class="cs-insight">
-          <span class="cs-insight-label">Key insight</span>
-          <ul>
-            <li>The listing experience functioned as a complex operational ecosystem, not a single interface</li>
-            <li>Fragmentation increased as new actions and workflows were added independently by different teams</li>
-            <li>Standardization needed to support both scalability and operational flexibility simultaneously</li>
+        <div id="cs-approach-cs-insight" class="cs-insight">
+          <span id="cs-approach-cs-insight-label" class="cs-insight-label">Key insight</span>
+          <ul id="cs-approach-ul">
+            <li id="cs-approach-li-1">The listing experience functioned as a complex operational ecosystem, not a single interface</li>
+            <li id="cs-approach-li-2">Fragmentation increased as new actions and workflows were added independently by different teams</li>
+            <li id="cs-approach-li-3">Standardization needed to support both scalability and operational flexibility simultaneously</li>
           </ul>
         </div>
       </div>
 
       <!-- THE DECISION -->
-      <hr class="cs-section-divider">
+      <hr id="cs-section-divider-3" class="cs-section-divider">
       <div id="cs-decision" class="cs-section-block fade">
-        <h2 class="cs-section-heading">Decision Based on Data</h2>
-        <p class="cs-body-text">To support prioritization decisions, we analyzed usage patterns and feature interaction frequency in partnership with the Data team. The data revealed clear concentration around a small number of repeated behaviors — which made the path forward much more concrete than gut instinct alone could have.</p>
+        <h2 id="cs-decision-cs-section-heading" class="cs-section-heading">Decision Based on Data</h2>
+        <p id="cs-decision-cs-body-text-1" class="cs-body-text">To support prioritization decisions, we analyzed usage patterns and feature interaction frequency in partnership with the Data team. The data revealed clear concentration around a small number of repeated behaviors — which made the path forward much more concrete than gut instinct alone could have.</p>
 
-        <div class="cs-content-block">
-          <h3 class="cs-sub-heading">What the data revealed</h3>
-          <ul class="cs-list">
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div id="cs-decision-cs-content-block" class="cs-content-block">
+          <h3 id="cs-decision-cs-sub-heading" class="cs-sub-heading">What the data revealed</h3>
+          <ul id="cs-decision-cs-list" class="cs-list">
+            <li id="cs-decision-cs-list-item-1" class="cs-list-item">
+              <svg id="cs-decision-cs-list-icon-1" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-decision-path-1" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               A limited set of filters represented the vast majority of user interactions
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-decision-cs-list-item-2" class="cs-list-item">
+              <svg id="cs-decision-cs-list-icon-2" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-decision-path-2" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               A small number of columns had high operational importance across all user types
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-decision-cs-list-item-3" class="cs-list-item">
+              <svg id="cs-decision-cs-list-icon-3" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-decision-path-3" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Several fields had extremely low usage frequency — occupying visual real estate without earning it
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-decision-cs-list-item-4" class="cs-list-item">
+              <svg id="cs-decision-cs-list-icon-4" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-decision-path-4" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Visual density in the existing layout was directly affecting scan efficiency
             </li>
           </ul>
         </div>
 
-        <p class="cs-body-text">This allowed us to separate content into three clear tiers: essential operational information, secondary contextual information, and rarely accessed data. The interface structure was then reorganized around those priorities — surfacing what matters most, without hiding what users occasionally need.</p>
+        <p id="cs-decision-cs-body-text-2" class="cs-body-text">This allowed us to separate content into three clear tiers: essential operational information, secondary contextual information, and rarely accessed data. The interface structure was then reorganized around those priorities — surfacing what matters most, without hiding what users occasionally need.</p>
 
 
-        <div class="cs-insight">
-          <span class="cs-insight-label">Key insight</span>
-          <ul>
-            <li>High-density interfaces require prioritization, not simplification alone</li>
-            <li>Frequency of use should directly influence visual hierarchy decisions</li>
-            <li>Data-heavy products benefit from progressive disclosure — revealing depth without leading with it</li>
+        <div id="cs-decision-cs-insight" class="cs-insight">
+          <span id="cs-decision-cs-insight-label" class="cs-insight-label">Key insight</span>
+          <ul id="cs-decision-ul">
+            <li id="cs-decision-li-1">High-density interfaces require prioritization, not simplification alone</li>
+            <li id="cs-decision-li-2">Frequency of use should directly influence visual hierarchy decisions</li>
+            <li id="cs-decision-li-3">Data-heavy products benefit from progressive disclosure — revealing depth without leading with it</li>
           </ul>
         </div>
       </div>
 
       <!-- FINAL DESIGN -->
-      <hr class="cs-section-divider">
+      <hr id="cs-section-divider-4" class="cs-section-divider">
       <div id="cs-final" class="cs-section-block fade">
-        <h2 class="cs-section-heading">Final Solution</h2>
-        <p class="cs-body-text">The redesign established a scalable listing framework focused on consistency and operational usability. Rather than redesigning each module independently, the work produced a shared structural logic that could be applied across the platform.</p>
+        <h2 id="cs-final-cs-section-heading" class="cs-section-heading">Final Solution</h2>
+        <p id="cs-final-cs-body-text-1" class="cs-body-text">The redesign established a scalable listing framework focused on consistency and operational usability. Rather than redesigning each module independently, the work produced a shared structural logic that could be applied across the platform.</p>
 
-        <div class="cs-content-block">
-          <h3 class="cs-sub-heading">The new framework introduced</h3>
-          <ul class="cs-list">
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div id="cs-final-cs-content-block-1" class="cs-content-block">
+          <h3 id="cs-final-cs-sub-heading-1" class="cs-sub-heading">The new framework introduced</h3>
+          <ul id="cs-final-cs-list" class="cs-list">
+            <li id="cs-final-cs-list-item-1" class="cs-list-item">
+              <svg id="cs-final-cs-list-icon-1" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-final-path-1" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Standardized table structures with a shared column and spacing logic
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-final-cs-list-item-2" class="cs-list-item">
+              <svg id="cs-final-cs-list-icon-2" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-final-path-2" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Unified filtering and search behaviors across all listing surfaces
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-final-cs-list-item-3" class="cs-list-item">
+              <svg id="cs-final-cs-list-icon-3" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-final-path-3" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Consistent action positioning — bulk actions, exports, and configuration in predictable locations
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-final-cs-list-item-4" class="cs-list-item">
+              <svg id="cs-final-cs-list-icon-4" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-final-path-4" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Improved spacing and readability for dense data rows
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-final-cs-list-item-5" class="cs-list-item">
+              <svg id="cs-final-cs-list-icon-5" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-final-path-5" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               More efficient information hierarchy, surfacing critical data before secondary fields
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-final-cs-list-item-6" class="cs-list-item">
+              <svg id="cs-final-cs-list-icon-6" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-final-path-6" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Responsive behaviors for different viewport sizes
             </li>
           </ul>
         </div>
 
-        <figure class="cs-img-wrap">
-          <img src="images/2-before-after.png" alt="Before and after comparison of the NFe listing redesign, with annotated navigation, filter, and table layers" class="cs-img" />
-          <figcaption>Before → After — the redesigned NFe listing view, with color-coded layers showing the three standardized structural components: navigation, filter &amp; search, and table</figcaption>
+        <figure id="cs-final-cs-img-wrap" class="cs-img-wrap">
+          <img id="cs-final-cs-img" src="images/2-before-after.png" alt="Before and after comparison of the NFe listing redesign, with annotated navigation, filter, and table layers" class="cs-img" />
+          <figcaption id="cs-final-figcaption">Before → After — the redesigned NFe listing view, with color-coded layers showing the three standardized structural components: navigation, filter &amp; search, and table</figcaption>
         </figure>
 
-        <div class="cs-content-block">
-          <h3 class="cs-sub-heading">Improving Use of Screen Space</h3>
-          <p class="cs-body-text">One significant improvement involved restructuring how information occupied the available table area. The before state had critical information competing visually with secondary fields, inconsistent white space distribution, and dense layouts that reduced scanability.</p>
-          <p class="cs-body-text">The updated structure improved column prioritization, data grouping, alignment consistency, and visual rhythm across rows — creating a more balanced relationship between information density and clarity.</p>
+        <div id="cs-final-cs-content-block-2" class="cs-content-block">
+          <h3 id="cs-final-cs-sub-heading-2" class="cs-sub-heading">Improving Use of Screen Space</h3>
+          <p id="cs-final-cs-body-text-2" class="cs-body-text">One significant improvement involved restructuring how information occupied the available table area. The before state had critical information competing visually with secondary fields, inconsistent white space distribution, and dense layouts that reduced scanability.</p>
+          <p id="cs-final-cs-body-text-3" class="cs-body-text">The updated structure improved column prioritization, data grouping, alignment consistency, and visual rhythm across rows — creating a more balanced relationship between information density and clarity.</p>
 
-          <div class="cs-spacer-sm"></div>
+          <div id="cs-final-cs-spacer-sm" class="cs-spacer-sm"></div>
         </div>
 
-        <div class="cs-insight">
-          <span class="cs-insight-label">Key insight</span>
-          <ul>
-            <li>Consistency reduced the need for repeated interpretation, allowing users to focus on operational tasks rather than re-learning the interface</li>
-            <li>A shared structural logic is more valuable than isolated module improvements</li>
+        <div id="cs-final-cs-insight" class="cs-insight">
+          <span id="cs-final-cs-insight-label" class="cs-insight-label">Key insight</span>
+          <ul id="cs-final-ul">
+            <li id="cs-final-li-1">Consistency reduced the need for repeated interpretation, allowing users to focus on operational tasks rather than re-learning the interface</li>
+            <li id="cs-final-li-2">A shared structural logic is more valuable than isolated module improvements</li>
           </ul>
         </div>
       </div>
 
       <!-- RESULTS -->
-      <hr class="cs-section-divider">
+      <hr id="cs-section-divider-5" class="cs-section-divider">
       <div id="cs-results" class="cs-section-block fade">
-        <h2 class="cs-section-heading">Results</h2>
-        <p class="cs-body-text">The new listing framework became the foundation for future listing implementations across the platform — not just a one-time fix, but a structural standard.</p>
+        <h2 id="cs-results-cs-section-heading" class="cs-section-heading">Results</h2>
+        <p id="cs-results-cs-body-text" class="cs-body-text">The new listing framework became the foundation for future listing implementations across the platform — not just a one-time fix, but a structural standard.</p>
 
-        <div class="cs-outcomes-list">
-          <div class="cs-outcome-item">
-            <svg class="cs-outcome-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div id="cs-results-cs-outcomes-list" class="cs-outcomes-list">
+          <div id="cs-results-cs-outcome-item-1" class="cs-outcome-item">
+            <svg id="cs-results-cs-outcome-icon-1" class="cs-outcome-icon" viewBox="0 0 15 11" fill="none"><path id="cs-results-path-1" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             More cohesive table behaviors across modules, reducing the learning curve when switching between product areas
           </div>
-          <div class="cs-outcome-item">
-            <svg class="cs-outcome-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div id="cs-results-cs-outcome-item-2" class="cs-outcome-item">
+            <svg id="cs-results-cs-outcome-icon-2" class="cs-outcome-icon" viewBox="0 0 15 11" fill="none"><path id="cs-results-path-2" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Reduced interface fragmentation — teams stopped recreating listing solutions independently
           </div>
-          <div class="cs-outcome-item">
-            <svg class="cs-outcome-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div id="cs-results-cs-outcome-item-3" class="cs-outcome-item">
+            <svg id="cs-results-cs-outcome-icon-3" class="cs-outcome-icon" viewBox="0 0 15 11" fill="none"><path id="cs-results-path-3" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Improved scanability for operational workflows, particularly for users managing large document volumes daily
           </div>
-          <div class="cs-outcome-item">
-            <svg class="cs-outcome-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div id="cs-results-cs-outcome-item-4" class="cs-outcome-item">
+            <svg id="cs-results-cs-outcome-icon-4" class="cs-outcome-icon" viewBox="0 0 15 11" fill="none"><path id="cs-results-path-4" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Better scalability for future product growth — new listing surfaces could be built from the shared framework rather than from scratch
           </div>
-          <div class="cs-outcome-item">
-            <svg class="cs-outcome-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div id="cs-results-cs-outcome-item-5" class="cs-outcome-item">
+            <svg id="cs-results-cs-outcome-icon-5" class="cs-outcome-icon" viewBox="0 0 15 11" fill="none"><path id="cs-results-path-5" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Shared structural standards established between design and engineering, reducing ad-hoc implementation decisions going forward
           </div>
         </div>
 
-        <div class="cs-insight">
-          <span class="cs-insight-label">Key insight</span>
-          <ul>
-            <li>Design systems are not only visual — they also standardize operational behavior</li>
-            <li>Structural consistency improves learnability at scale, reducing the cost of onboarding new users to complex surfaces</li>
-            <li>Operational products benefit most from reusable interaction frameworks, not one-off redesigns</li>
+        <div id="cs-results-cs-insight" class="cs-insight">
+          <span id="cs-results-cs-insight-label" class="cs-insight-label">Key insight</span>
+          <ul id="cs-results-ul">
+            <li id="cs-results-li-1">Design systems are not only visual — they also standardize operational behavior</li>
+            <li id="cs-results-li-2">Structural consistency improves learnability at scale, reducing the cost of onboarding new users to complex surfaces</li>
+            <li id="cs-results-li-3">Operational products benefit most from reusable interaction frameworks, not one-off redesigns</li>
           </ul>
         </div>
       </div>
 
       <!-- REFLECTION -->
-      <hr class="cs-section-divider">
+      <hr id="cs-section-divider-6" class="cs-section-divider">
       <div id="cs-reflection" class="cs-section-block fade">
-        <h2 class="cs-section-heading">Reflection</h2>
-        <p class="cs-body-text">One of the biggest challenges of this project was balancing standardization with flexibility. Different teams had legitimate operational needs — but excessive customization was creating the very fragmentation we were trying to solve. The tension between "consistent enough to be predictable" and "flexible enough to be useful" drove most of the design decisions.</p>
-        <p class="cs-body-text">The project reinforced how important shared interaction principles are in growing SaaS ecosystems — especially in products where users spend hours navigating large datasets daily. The listing surface isn't glamorous, but for operational users, it's where they live.</p>
+        <h2 id="cs-reflection-cs-section-heading" class="cs-section-heading">Reflection</h2>
+        <p id="cs-reflection-cs-body-text-1" class="cs-body-text">One of the biggest challenges of this project was balancing standardization with flexibility. Different teams had legitimate operational needs — but excessive customization was creating the very fragmentation we were trying to solve. The tension between "consistent enough to be predictable" and "flexible enough to be useful" drove most of the design decisions.</p>
+        <p id="cs-reflection-cs-body-text-2" class="cs-body-text">The project reinforced how important shared interaction principles are in growing SaaS ecosystems — especially in products where users spend hours navigating large datasets daily. The listing surface isn't glamorous, but for operational users, it's where they live.</p>
 
-        <div class="cs-content-block">
-          <h3 class="cs-sub-heading">Takeaways</h3>
-          <ul class="cs-list">
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div id="cs-reflection-cs-content-block" class="cs-content-block">
+          <h3 id="cs-reflection-cs-sub-heading" class="cs-sub-heading">Takeaways</h3>
+          <ul id="cs-reflection-cs-list" class="cs-list">
+            <li id="cs-reflection-cs-list-item-1" class="cs-list-item">
+              <svg id="cs-reflection-cs-list-icon-1" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-reflection-path-1" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Data-heavy interfaces require clear prioritization strategies — not just more whitespace
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-reflection-cs-list-item-2" class="cs-list-item">
+              <svg id="cs-reflection-cs-list-icon-2" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-reflection-path-2" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Consistency is critical in operational workflows where users move quickly and repetitively
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-reflection-cs-list-item-3" class="cs-list-item">
+              <svg id="cs-reflection-cs-list-icon-3" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-reflection-path-3" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Visual hierarchy should reflect usage frequency — what users touch most should feel most accessible
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-reflection-cs-list-item-4" class="cs-list-item">
+              <svg id="cs-reflection-cs-list-icon-4" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-reflection-path-4" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Information density can coexist with clarity — when the structure is intentional
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-reflection-cs-list-item-5" class="cs-list-item">
+              <svg id="cs-reflection-cs-list-icon-5" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-reflection-path-5" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Screen loading and responsiveness are also part of the overall user experience — performance is UX
             </li>
           </ul>
         </div>
 
-        <p class="cs-body-text">If revisiting this initiative, I would push earlier for quantitative measurements — scan efficiency metrics, interaction heatmaps, time-to-completion benchmarks, and comparative workflow analysis — to strengthen long-term usability validation and give the business case more concrete teeth.</p>
+        <p id="cs-reflection-cs-body-text-3" class="cs-body-text">If revisiting this initiative, I would push earlier for quantitative measurements — scan efficiency metrics, interaction heatmaps, time-to-completion benchmarks, and comparative workflow analysis — to strengthen long-term usability validation and give the business case more concrete teeth.</p>
       </div>
 
-      <div class="cs-spacer-lg"></div>
+      <div id="cs-spacer-lg" class="cs-spacer-lg"></div>
     </div>
   </div>
 
   <!-- FOOTER -->
-  <footer class="cs-footer">
-    <div class="cs-footer-inner">
-      <span class="cs-footer-kicker">What's next?</span>
-      <h2 class="cs-footer-title">Let's build something <em>worth using</em></h2>
-      <p class="cs-footer-sub">Open to full-time product design roles and strategic projects.<br>Based in Tokyo — available globally.</p>
-      <div class="cs-footer-actions">
-        <a href="mailto:emi@nakamine.com.br" class="btn-white">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:-2px;margin-right:6px"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+  <footer id="cs-footer" class="cs-footer">
+    <div id="cs-footer-inner" class="cs-footer-inner">
+      <span id="cs-footer-kicker" class="cs-footer-kicker">What's next?</span>
+      <h2 id="cs-footer-title" class="cs-footer-title">Let's build something <em id="cs-footer-em">worth using</em></h2>
+      <p id="cs-footer-sub" class="cs-footer-sub">Open to full-time product design roles and strategic projects.<br>Based in Tokyo — available globally.</p>
+      <div id="cs-footer-actions" class="cs-footer-actions">
+        <a id="cs-footer-btn-white-1" href="mailto:emi@nakamine.com.br" class="btn-white">
+          <svg id="cs-footer-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:-2px;margin-right:6px"><rect id="cs-footer-rect" x="2" y="4" width="20" height="16" rx="2"/><path id="cs-footer-path" d="m2 7 10 7 10-7"/></svg>
           Send a message
         </a>
-        <a href="https://linkedin.com/in/ericaeminakamine" class="btn-white" target="_blank" rel="noopener">View LinkedIn</a>
+        <a id="cs-footer-btn-white-2" href="https://linkedin.com/in/ericaeminakamine" class="btn-white" target="_blank" rel="noopener">View LinkedIn</a>
       </div>
     </div>
   </footer>
 
   <script>
-    function scrollTo(id) {
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
     // Intersection observer for fade-in
     const obs = new IntersectionObserver(
       entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); }),
@@ -903,23 +878,16 @@
     );
     document.querySelectorAll('.fade').forEach(el => obs.observe(el));
 
-    // Active sidebar nav on scroll
-    const sections = ['cs-overview','cs-problem','cs-approach','cs-decision','cs-final','cs-results','cs-reflection'];
-    const navBtns = document.querySelectorAll('.cs-nav-btn');
-
-    const sectionObs = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const idx = sections.indexOf(entry.target.id);
-          navBtns.forEach((btn, i) => btn.classList.toggle('active', i === idx));
-        }
-      });
-    }, { threshold: 0.3, rootMargin: '-64px 0px -60% 0px' });
-
-    sections.forEach(id => {
-      const el = document.getElementById(id);
-      if (el) sectionObs.observe(el);
-    });
+    // Highlight the section currently on screen in the side navigation
+    const railLinks = [...document.querySelectorAll('.work-index a')];
+    const railTargets = railLinks.map(a => document.querySelector(a.getAttribute('href')));
+    const markSection = () => {
+      let current = 0;
+      railTargets.forEach((el, i) => { if (el.getBoundingClientRect().top < innerHeight / 3) current = i; });
+      railLinks.forEach((a, i) => a.classList.toggle('active', i === current));
+    };
+    addEventListener('scroll', markSection, { passive: true });
+    markSection();
 
     // Hamburger menu
     const hamburger = document.getElementById('navHamburger');

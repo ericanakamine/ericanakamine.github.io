@@ -1,0 +1,29 @@
+/*
+  Animações de texto reutilizáveis (usadas junto com animations.js).
+
+  data-animate="fade-up"   fade subindo 10px em 600ms
+  data-delay="80"          atraso opcional, em ms
+  data-animate="count"     contador (tratado no animations.js)
+*/
+
+/* .has-motion só é adicionada quando há JavaScript e o sistema permite movimento,
+   então o texto nunca fica escondido fora desses casos. */
+.has-motion [data-animate="fade-up"] {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 600ms ease-out, transform 600ms ease-out;
+  transition-delay: var(--delay, 0ms);
+}
+
+.has-motion [data-animate="fade-up"].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+[data-animate="count"] { font-variant-numeric: tabular-nums; }
+
+/* "Reduzir movimento": desliga também o fade de rolagem e a rolagem suave do site */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade { opacity: 1; transform: none; transition: none; }
+}

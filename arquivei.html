@@ -6,7 +6,7 @@
   <title>Qive (former Arquivei) — Navigation Redesign · Emi Nakamine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -32,11 +32,13 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: 16px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
+
+    button, input, select, textarea { font-family: inherit; }
 
     a { color: inherit; text-decoration: none; }
 
@@ -78,7 +80,7 @@
       border-bottom: 1px solid var(--border);
     }
     .cs-hero-inner {
-      max-width: 1080px;
+      max-width: 1320px;
       margin: 0 auto;
       padding: 72px 48px 64px;
       display: grid;
@@ -144,7 +146,7 @@
       background: #fff;
     }
     .cs-stats-inner {
-      max-width: 1080px;
+      max-width: 1320px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -165,52 +167,59 @@
 
     /* ─── MAIN LAYOUT ─── */
     .cs-layout {
-      max-width: 1080px;
+      max-width: 1320px;
       margin: 0 auto;
-      display: flex;
-      align-items: flex-start;
-      gap: 0;
-      padding: 0 0 120px;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      column-gap: 64px;
+      padding: 0 48px 120px;
     }
 
-    /* ─── SIDEBAR ─── */
-    .cs-sidebar {
-      width: 220px;
-      flex-shrink: 0;
-      position: sticky;
-      top: 64px;
-      align-self: flex-start;
-      padding: 56px 0 56px 48px;
+    /* ─── SIDE NAVIGATION (same pattern as the home work rail) ─── */
+    .work-rail { border-right: 1px solid var(--border-lt); margin-top: 96px; padding-right: 32px; }
+    .work-rail-inner { position: sticky; top: 112px; }
+    .work-rail-title { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 24px; }
+    .work-index { list-style: none; }
+    .work-index a {
+      position: relative;
       display: flex;
-      flex-direction: column;
-      gap: 28px;
-      background: var(--bg);
+      align-items: baseline;
+      gap: 14px;
+      padding: 7px 0;
+      font-size: 15px;
+      color: var(--muted);
+      transition: color 0.18s;
     }
-    .cs-nav-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-    .cs-nav-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
-    .cs-nav-btn { background: none; border: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 6px 0; width: 100%; text-align: left; }
-    .cs-nav-bar { display: none; }
-    .cs-nav-btn:hover .cs-nav-bar, .cs-nav-btn.active .cs-nav-bar { background: var(--violet-md); }
-    .cs-nav-text { font-size: 13px; font-weight: 600; color: var(--muted); transition: color 0.2s; }
-    .cs-nav-btn:hover .cs-nav-text, .cs-nav-btn.active .cs-nav-text { color: var(--text); }
-    .cs-back-link { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; transition: color 0.2s; }
+    .work-index a:hover, .work-index a.active { color: var(--text); }
+    .work-index-num { font-size: 12px; color: var(--muted-lt); font-variant-numeric: tabular-nums; }
+    .work-index a.active .work-index-num { color: var(--violet-md); }
+    .work-index a.active::before {
+      content: '';
+      position: absolute;
+      left: -14px;
+      top: 50%;
+      width: 6px; height: 6px;
+      margin-top: -3px;
+      border-radius: 50%;
+      background: var(--violet-md);
+    }
+    .cs-back-link { display: flex; align-items: center; gap: 8px; margin-top: 28px; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; transition: color 0.2s; }
     .cs-back-link:hover { color: var(--text); }
 
     /* ─── CONTENT ─── */
     .cs-content {
-      flex: 1;
       min-width: 0;
-      padding: 56px 48px 0 56px;
+      padding: 40px 0 0;
     }
 
     /* Typography */
     .cs-section-heading {
-      font-size: clamp(28px, 3.5vw, 44px);
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
+      font-size: 20px;
+      font-weight: 500;
+      line-height: inherit;
+      letter-spacing: -0.02em;
       color: var(--text);
-      margin: 0 0 20px;
+      margin: 0 0 24px;
     }
     .cs-sub-heading {
       font-size: 18px;
@@ -230,7 +239,7 @@
     .cs-muted { color: var(--muted); }
 
     /* Section blocks */
-    .cs-section-block { padding: 56px 0 0; }
+    .cs-section-block { padding: 56px 0 0; scroll-margin-top: 64px; }
     .cs-section-divider { border: none; border-top: 1px solid var(--border); margin: 0; }
     .cs-content-block { margin-bottom: 32px; }
     .cs-content-block:last-child { margin-bottom: 0; }
@@ -341,7 +350,7 @@
       padding: 80px 48px;
       text-align: center;
     }
-    .cs-footer-inner { max-width: 1080px; margin: 0 auto; }
+    .cs-footer-inner { max-width: 1320px; margin: 0 auto; }
     .cs-footer-kicker {
       font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
       text-transform: uppercase; color: rgba(255,255,255,0.3);
@@ -372,232 +381,198 @@
       .cs-hero-visual { display: none; }
       .cs-stats-inner { grid-template-columns: 1fr 1fr; }
       .cs-stat { border-right: none; border-bottom: 1px solid var(--border-lt); }
-      .cs-layout { flex-direction: column; padding: 0 0 80px; }
-      .cs-sidebar { display: none; }
+      .cs-layout { grid-template-columns: minmax(0, 1fr); padding: 0 0 80px; }
+      .work-rail { display: none; }
       .cs-content { padding: 40px 24px 0; }
       .cs-img-row { grid-template-columns: 1fr; }
       .cs-stat-highlight { grid-template-columns: 1fr; }
       .cs-footer { padding: 60px 24px; }
     }
   </style>
+  <link rel="stylesheet" href="animations.css" />
+  <script src="animations.js"></script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 </head>
-<body>
+<body id="body">
 
   <!-- NAV -->
-  <nav class="site-nav">
-    <a href="index.html" class="nav-logo">Emi Nakamine</a>
-    <ul class="nav-links">
-      <li><a href="index.html#work">Work</a></li>
-      <li><a href="about.html">About</a></li>
+  <nav id="site-nav" class="site-nav">
+    <a id="site-nav-nav-logo" href="index.html" class="nav-logo">Emi Nakamine</a>
+    <ul id="site-nav-nav-links" class="nav-links">
+      <li id="site-nav-li-1"><a id="site-nav-a-1" href="index.html#work">Work</a></li>
+      <li id="site-nav-li-2"><a id="site-nav-a-2" href="about.html">About</a></li>
     </ul>
-    <a href="index.html#contact" class="btn btn-primary nav-cta-btn">Get in touch</a>
+    <a id="site-nav-btn" href="index.html#contact" class="btn btn-primary nav-cta-btn">Get in touch</a>
     <button class="nav-hamburger" id="navHamburger" aria-label="Menu" aria-expanded="false">
-      <span></span><span></span><span></span>
+      <span id="navHamburger-span-1"></span><span id="navHamburger-span-2"></span><span id="navHamburger-span-3"></span>
     </button>
   </nav>
   <div class="nav-mobile-menu" id="navMobileMenu" aria-hidden="true">
-    <a href="index.html#work" class="nav-mobile-link">Work</a>
-    <a href="about.html" class="nav-mobile-link">About</a>
+    <a id="navMobileMenu-nav-mobile-link-1" href="index.html#work" class="nav-mobile-link">Work</a>
+    <a id="navMobileMenu-nav-mobile-link-2" href="about.html" class="nav-mobile-link">About</a>
   </div>
 
   <!-- HERO -->
-  <div class="cs-hero">
-    <div class="cs-hero-inner">
-      <div>
-        <p class="cs-hero-kicker">Case Study · <a href="https://qive.com.br/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-decoration-color:currentColor;opacity:0.7;">Qive (former Arquivei)</a></p>
-        <h1 class="cs-hero-title">Redefining Navigation for a Scalable SaaS Platform</h1>
-        <p class="cs-hero-desc">Led the structural overhaul of Qive (former Arquivei)'s navigation — from design-led initiative through stakeholder alignment, usability validation, and progressive rollout.</p>
-        <div class="cs-hero-meta-grid">
-          <div class="cs-meta-item">
-            <div class="cs-meta-label">Company</div>
-            <div class="cs-meta-value"><a href="https://qive.com.br/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-decoration-color:var(--border);">Qive (former Arquivei)</a></div>
+  <div id="cs-hero" class="cs-hero">
+    <div id="cs-hero-inner" class="cs-hero-inner">
+      <div id="div-1">
+        <p id="cs-hero-kicker" class="cs-hero-kicker">Case Study · <a id="a-1" href="https://qive.com.br/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-decoration-color:currentColor;opacity:0.7;">Qive (former Arquivei)</a></p>
+        <h1 id="cs-hero-title" class="cs-hero-title">Redefining Navigation for a Scalable SaaS Platform</h1>
+        <p id="cs-hero-desc" class="cs-hero-desc">Led the structural overhaul of Qive (former Arquivei)'s navigation — from design-led initiative through stakeholder alignment, usability validation, and progressive rollout.</p>
+        <div id="cs-hero-meta-grid" class="cs-hero-meta-grid">
+          <div id="cs-meta-item-1" class="cs-meta-item">
+            <div id="cs-meta-label-1" class="cs-meta-label">Company</div>
+            <div id="cs-meta-value-1" class="cs-meta-value"><a id="a-2" href="https://qive.com.br/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-decoration-color:var(--border);">Qive (former Arquivei)</a></div>
           </div>
-          <div class="cs-meta-item">
-            <div class="cs-meta-label">Role</div>
-            <div class="cs-meta-value">Product Designer</div>
+          <div id="cs-meta-item-2" class="cs-meta-item">
+            <div id="cs-meta-label-2" class="cs-meta-label">Role</div>
+            <div id="cs-meta-value-2" class="cs-meta-value">Product Designer</div>
           </div>
-          <div class="cs-meta-item">
-            <div class="cs-meta-label">Duration</div>
-            <div class="cs-meta-value">Aug 2021 — Dec 2021</div>
+          <div id="cs-meta-item-3" class="cs-meta-item">
+            <div id="cs-meta-label-3" class="cs-meta-label">Duration</div>
+            <div id="cs-meta-value-3" class="cs-meta-value">Aug 2021 — Dec 2021</div>
           </div>
-          <div class="cs-meta-item">
-            <div class="cs-meta-label">Scope</div>
-            <div class="cs-meta-value">UX Strategy · IA · Research</div>
+          <div id="cs-meta-item-4" class="cs-meta-item">
+            <div id="cs-meta-label-4" class="cs-meta-label">Scope</div>
+            <div id="cs-meta-value-4" class="cs-meta-value">UX Strategy · IA · Research</div>
           </div>
         </div>
       </div>
-      <div style="display:flex;align-items:center;justify-content:center;align-self:center;">
-        <img src="images/destaque.png" alt="Arquivei navigation redesign" style="max-width:100%;display:block;" />
+      <div id="div-2" style="display:flex;align-items:center;justify-content:center;align-self:center;">
+        <img id="img" src="images/destaque.png" alt="Arquivei navigation redesign" style="max-width:100%;display:block;" />
       </div>
     </div>
   </div>
 
   <!-- STATS -->
-  <div class="cs-stats">
-    <div class="cs-stats-inner">
-      <div class="cs-stat">
-        <div class="cs-stat-value">100K+</div>
-        <div class="cs-stat-label">SMB and Enterprise companies on the platform</div>
+  <div id="cs-stats" class="cs-stats">
+    <div id="cs-stats-inner" class="cs-stats-inner">
+      <div id="cs-stat-1" class="cs-stat">
+        <div id="cs-stat-value-1" class="cs-stat-value" data-animate="count">100K+</div>
+        <div id="cs-stat-label-1" class="cs-stat-label">SMB and Enterprise companies on the platform</div>
       </div>
-      <div class="cs-stat">
-        <div class="cs-stat-value">30%</div>
-        <div class="cs-stat-label">Of all B2B fiscal documents in Brazil</div>
+      <div id="cs-stat-2" class="cs-stat">
+        <div id="cs-stat-value-2" class="cs-stat-value" data-animate="count">30%</div>
+        <div id="cs-stat-label-2" class="cs-stat-label">Of all B2B fiscal documents in Brazil</div>
       </div>
-      <div class="cs-stat">
-        <div class="cs-stat-value">70.4%</div>
-        <div class="cs-stat-label">CSAT score post-launch</div>
+      <div id="cs-stat-3" class="cs-stat">
+        <div id="cs-stat-value-3" class="cs-stat-value" data-animate="count">70.4%</div>
+        <div id="cs-stat-label-3" class="cs-stat-label">CSAT score post-launch</div>
       </div>
     </div>
   </div>
 
   <!-- MAIN LAYOUT -->
-  <div class="cs-layout">
+  <div id="cs-layout" class="cs-layout">
 
     <!-- SIDEBAR -->
-    <nav class="cs-sidebar" aria-label="Case study sections">
-      <span class="cs-nav-label">Sections</span>
-      <ul class="cs-nav-list">
-        <li>
-          <button class="cs-nav-btn" onclick="scrollToSection('cs-overview')">
-            <span class="cs-nav-bar"></span>
-            <span class="cs-nav-text">Overview</span>
-          </button>
-        </li>
-        <li>
-          <button class="cs-nav-btn" onclick="scrollToSection('cs-problem')">
-            <span class="cs-nav-bar"></span>
-            <span class="cs-nav-text">Problem</span>
-          </button>
-        </li>
-        <li>
-          <button class="cs-nav-btn" onclick="scrollToSection('cs-approach')">
-            <span class="cs-nav-bar"></span>
-            <span class="cs-nav-text">Approach</span>
-          </button>
-        </li>
-        <li>
-          <button class="cs-nav-btn" onclick="scrollToSection('cs-decision')">
-            <span class="cs-nav-bar"></span>
-            <span class="cs-nav-text">The Decision</span>
-          </button>
-        </li>
-        <li>
-          <button class="cs-nav-btn" onclick="scrollToSection('cs-testing')">
-            <span class="cs-nav-bar"></span>
-            <span class="cs-nav-text">Testing</span>
-          </button>
-        </li>
-        <li>
-          <button class="cs-nav-btn" onclick="scrollToSection('cs-final')">
-            <span class="cs-nav-bar"></span>
-            <span class="cs-nav-text">Final Design</span>
-          </button>
-        </li>
-        <li>
-          <button class="cs-nav-btn" onclick="scrollToSection('cs-results')">
-            <span class="cs-nav-bar"></span>
-            <span class="cs-nav-text">Results</span>
-          </button>
-        </li>
-        <li>
-          <button class="cs-nav-btn" onclick="scrollToSection('cs-reflection')">
-            <span class="cs-nav-bar"></span>
-            <span class="cs-nav-text">Reflection</span>
-          </button>
-        </li>
-      </ul>
-      <a href="index.html" class="cs-back-link">
-        <svg width="13" height="11" viewBox="0 0 13 11" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.6 5.414a.675.675 0 01-.675.675H2.35l3.742 3.564a.675.675 0 11-.927.982L.207 5.9A.675.675 0 010 5.414c0-.09.018-.18.054-.263a.675.675 0 01.152-.22L5.157.203A.675.675 0 016.09 1.175L2.35 4.739h9.575a.675.675 0 01.675.675z"/></svg>
-        <span>All work</span>
+    <aside id="work-rail" class="work-rail" aria-label="Case study sections">
+      <div id="work-rail-inner" class="work-rail-inner">
+        <h2 id="work-section-title" class="work-rail-title">Sections</h2>
+        <ol id="work-index" class="work-index">
+          <li id="work-index-item-1"><a id="work-index-link-1" class="active" href="#cs-overview"><span id="work-index-num-1" class="work-index-num">01</span>Overview</a></li>
+          <li id="work-index-item-2"><a id="work-index-link-2" href="#cs-problem"><span id="work-index-num-2" class="work-index-num">02</span>Problem</a></li>
+          <li id="work-index-item-3"><a id="work-index-link-3" href="#cs-approach"><span id="work-index-num-3" class="work-index-num">03</span>Approach</a></li>
+          <li id="work-index-item-4"><a id="work-index-link-4" href="#cs-decision"><span id="work-index-num-4" class="work-index-num">04</span>The Decision</a></li>
+          <li id="work-index-item-5"><a id="work-index-link-5" href="#cs-testing"><span id="work-index-num-5" class="work-index-num">05</span>Testing</a></li>
+          <li id="work-index-item-6"><a id="work-index-link-6" href="#cs-final"><span id="work-index-num-6" class="work-index-num">06</span>Final Design</a></li>
+          <li id="work-index-item-7"><a id="work-index-link-7" href="#cs-results"><span id="work-index-num-7" class="work-index-num">07</span>Results</a></li>
+          <li id="work-index-item-8"><a id="work-index-link-8" href="#cs-reflection"><span id="work-index-num-8" class="work-index-num">08</span>Reflection</a></li>
+        </ol>
+      <a id="work-rail-back-link" href="index.html" class="cs-back-link">
+        <svg id="work-rail-back-svg" width="13" height="11" viewBox="0 0 13 11" fill="currentColor"><path id="work-rail-back-path" fill-rule="evenodd" clip-rule="evenodd" d="M12.6 5.414a.675.675 0 01-.675.675H2.35l3.742 3.564a.675.675 0 11-.927.982L.207 5.9A.675.675 0 010 5.414c0-.09.018-.18.054-.263a.675.675 0 01.152-.22L5.157.203A.675.675 0 016.09 1.175L2.35 4.739h9.575a.675.675 0 01.675.675z"/></svg>
+        <span id="work-rail-back-span">All work</span>
       </a>
-    </nav>
+      </div>
+    </aside>
 
     <!-- CONTENT -->
-    <div class="cs-content">
+    <div id="cs-content" class="cs-content">
 
       <!-- OVERVIEW -->
       <div id="cs-overview" class="fade">
-        <h2 class="cs-section-heading">Overview</h2>
-        <p class="cs-body-text"><a href="https://qive.com.br/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-decoration-color:var(--border);">Qive (former Arquivei)</a> is Brazil's largest fiscal document automation and management SaaS platform — serving over 100,000 SMB and Enterprise companies and processing 30% of all B2B fiscal documents in the country.</p>
-        <p class="cs-body-text">As the platform expanded, the navigation evolved without a consistent structure. New modules were added independently by different teams, causing the experience to reflect the <strong>company's internal organization rather than the user's workflow</strong>.</p>
+        <h2 id="cs-overview-cs-section-heading" class="cs-section-heading">Overview</h2>
+        <p id="cs-overview-cs-body-text-1" class="cs-body-text"><a id="cs-overview-a" href="https://qive.com.br/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-decoration-color:var(--border);">Qive (former Arquivei)</a> is Brazil's largest fiscal document automation and management SaaS platform — serving over 100,000 SMB and Enterprise companies and processing 30% of all B2B fiscal documents in the country.</p>
+        <p id="cs-overview-cs-body-text-2" class="cs-body-text">As the platform expanded, the navigation evolved without a consistent structure. New modules were added independently by different teams, causing the experience to reflect the <strong id="cs-overview-strong-1">company's internal organization rather than the user's workflow</strong>.</p>
 
-        <div class="cs-content-block">
-          <h3 class="cs-sub-heading">By the time this initiative started</h3>
-          <ul class="cs-list">
-            <li class="cs-list-item">
-              <svg class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              <span>Users struggled to <strong>locate features they already knew existed</strong></span>
+        <div id="cs-overview-cs-content-block" class="cs-content-block">
+          <h3 id="cs-overview-cs-sub-heading" class="cs-sub-heading">By the time this initiative started</h3>
+          <ul id="cs-overview-cs-list" class="cs-list">
+            <li id="cs-overview-cs-list-item-1" class="cs-list-item">
+              <svg id="cs-overview-cs-list-icon-1" class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path id="cs-overview-path-1" d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span id="cs-overview-span-1">Users struggled to <strong id="cs-overview-strong-2">locate features they already knew existed</strong></span>
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              <span>New users had difficulty <strong>discovering product value</strong></span>
+            <li id="cs-overview-cs-list-item-2" class="cs-list-item">
+              <svg id="cs-overview-cs-list-icon-2" class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path id="cs-overview-path-2" d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span id="cs-overview-span-2">New users had difficulty <strong id="cs-overview-strong-3">discovering product value</strong></span>
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              <span><strong>Navigation depth increased</strong> as new products were added</span>
+            <li id="cs-overview-cs-list-item-3" class="cs-list-item">
+              <svg id="cs-overview-cs-list-icon-3" class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path id="cs-overview-path-3" d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span id="cs-overview-span-3"><strong id="cs-overview-strong-4">Navigation depth increased</strong> as new products were added</span>
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              <span>Information architecture became <strong>increasingly fragile and difficult to scale</strong></span>
+            <li id="cs-overview-cs-list-item-4" class="cs-list-item">
+              <svg id="cs-overview-cs-list-icon-4" class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path id="cs-overview-path-4" d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span id="cs-overview-span-4">Information architecture became <strong id="cs-overview-strong-5">increasingly fragile and difficult to scale</strong></span>
             </li>
           </ul>
         </div>
 
-        <p class="cs-body-text">This was a <strong>design-led initiative</strong>. I identified the problem, framed the business case, and aligned product and engineering stakeholders around the need for structural change.</p>
-        <p class="cs-body-text">Because the redesign would affect every product entry point, we <strong>validated the proposal through usability testing before development started</strong>. The initiative later became part of the company's 2024 structural roadmap.</p>
+        <p id="cs-overview-cs-body-text-3" class="cs-body-text">This was a <strong id="cs-overview-strong-6">design-led initiative</strong>. I identified the problem, framed the business case, and aligned product and engineering stakeholders around the need for structural change.</p>
+        <p id="cs-overview-cs-body-text-4" class="cs-body-text">Because the redesign would affect every product entry point, we <strong id="cs-overview-strong-7">validated the proposal through usability testing before development started</strong>. The initiative later became part of the company's 2024 structural roadmap.</p>
 
-        <div class="cs-insight">
-          <span class="cs-insight-label">Key insight</span>
-          <ul>
-            <li>The navigation reflected the company structure, not the user workflow</li>
-            <li>Product growth was increasing structural complexity</li>
-            <li>Scalability required a sustainable categorization model, not isolated UI fixes</li>
+        <div id="cs-overview-cs-insight" class="cs-insight">
+          <span id="cs-overview-cs-insight-label" class="cs-insight-label">Key insight</span>
+          <ul id="cs-overview-ul">
+            <li id="cs-overview-li-1">The navigation reflected the company structure, not the user workflow</li>
+            <li id="cs-overview-li-2">Product growth was increasing structural complexity</li>
+            <li id="cs-overview-li-3">Scalability required a sustainable categorization model, not isolated UI fixes</li>
           </ul>
         </div>
       </div>
 
       <!-- PROBLEM -->
-      <hr class="cs-section-divider">
+      <hr id="cs-section-divider-1" class="cs-section-divider">
       <div id="cs-problem" class="cs-section-block fade">
-        <h2 class="cs-section-heading">Problem</h2>
-        <p class="cs-body-text">The navigation issues were <strong>not visual — they were structural</strong>.</p>
-        <p class="cs-body-text">Users had to know <strong>what a feature was called to find it</strong>, instead of navigating based on what they were trying to accomplish.</p>
+        <h2 id="cs-problem-cs-section-heading" class="cs-section-heading">Problem</h2>
+        <p id="cs-problem-cs-body-text-1" class="cs-body-text">The navigation issues were <strong id="cs-problem-strong-1">not visual — they were structural</strong>.</p>
+        <p id="cs-problem-cs-body-text-2" class="cs-body-text">Users had to know <strong id="cs-problem-strong-2">what a feature was called to find it</strong>, instead of navigating based on what they were trying to accomplish.</p>
 
-        <figure class="cs-img-wrap">
-          <img src="images/before.png" alt="Original Qive (former Arquivei) navigation — before redesign" class="cs-img" />
-          <figcaption>The original navigation structure — organized around internal product teams, not user workflows</figcaption>
+        <figure id="cs-problem-cs-img-wrap" class="cs-img-wrap">
+          <img id="cs-problem-cs-img" src="images/before.png" alt="Original Qive (former Arquivei) navigation — before redesign" class="cs-img" />
+          <figcaption id="cs-problem-figcaption">The original navigation structure — organized around internal product teams, not user workflows</figcaption>
         </figure>
 
-        <div class="cs-content-block">
-          <h3 class="cs-sub-heading">Two main problems</h3>
-          <ul class="cs-list">
-            <li class="cs-list-item">
-              <svg class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              <span>Existing users spent unnecessary time <strong>locating features</strong></span>
+        <div id="cs-problem-cs-content-block-1" class="cs-content-block">
+          <h3 id="cs-problem-cs-sub-heading-1" class="cs-sub-heading">Two main problems</h3>
+          <ul id="cs-problem-cs-list-1" class="cs-list">
+            <li id="cs-problem-cs-list-item-1" class="cs-list-item">
+              <svg id="cs-problem-cs-list-icon-1" class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path id="cs-problem-path-1" d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span id="cs-problem-span-1">Existing users spent unnecessary time <strong id="cs-problem-strong-3">locating features</strong></span>
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              <span>New users <strong>failed to discover valuable functionality</strong></span>
+            <li id="cs-problem-cs-list-item-2" class="cs-list-item">
+              <svg id="cs-problem-cs-list-icon-2" class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none"><path id="cs-problem-path-2" d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span id="cs-problem-span-2">New users <strong id="cs-problem-strong-4">failed to discover valuable functionality</strong></span>
             </li>
           </ul>
         </div>
 
-        <p class="cs-body-text">For the business, every new feature added <strong>additional complexity to an already fragile system</strong>.</p>
+        <p id="cs-problem-cs-body-text-3" class="cs-body-text">For the business, every new feature added <strong id="cs-problem-strong-5">additional complexity to an already fragile system</strong>.</p>
 
-        <div class="cs-content-block">
-          <h3 class="cs-sub-heading">Goal</h3>
-          <p class="cs-body-text">Design a navigation system <strong>organized around how users think about their work</strong> — while creating a <strong>scalable structure</strong> capable of supporting future product expansion.</p>
-          <ul class="cs-list">
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div id="cs-problem-cs-content-block-2" class="cs-content-block">
+          <h3 id="cs-problem-cs-sub-heading-2" class="cs-sub-heading">Goal</h3>
+          <p id="cs-problem-cs-body-text-4" class="cs-body-text">Design a navigation system <strong id="cs-problem-strong-6">organized around how users think about their work</strong> — while creating a <strong id="cs-problem-strong-7">scalable structure</strong> capable of supporting future product expansion.</p>
+          <ul id="cs-problem-cs-list-2" class="cs-list">
+            <li id="cs-problem-cs-list-item-3" class="cs-list-item">
+              <svg id="cs-problem-cs-list-icon-3" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-problem-path-3" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Improved feature findability
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-problem-cs-list-item-4" class="cs-list-item">
+              <svg id="cs-problem-cs-list-icon-4" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-problem-path-4" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Reduced navigation friction in key workflows
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-problem-cs-list-item-5" class="cs-list-item">
+              <svg id="cs-problem-cs-list-icon-5" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-problem-path-5" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Scalable information architecture for future products
             </li>
           </ul>
@@ -605,291 +580,286 @@
       </div>
 
       <!-- APPROACH -->
-      <hr class="cs-section-divider">
+      <hr id="cs-section-divider-2" class="cs-section-divider">
       <div id="cs-approach" class="cs-section-block fade">
-        <h2 class="cs-section-heading">Approach</h2>
-        <p class="cs-body-text">Before proposing a new structure, we mapped the existing navigation patterns across the platform and analyzed how users interacted with the product in their daily workflows.</p>
+        <h2 id="cs-approach-cs-section-heading" class="cs-section-heading">Approach</h2>
+        <p id="cs-approach-cs-body-text-1" class="cs-body-text">Before proposing a new structure, we mapped the existing navigation patterns across the platform and analyzed how users interacted with the product in their daily workflows.</p>
 
-        <p class="cs-body-text">The central tension we had to resolve: <strong>documents are the foundation of every user flow</strong>, regardless of persona — but the tools that add intelligence to those documents are <strong>tied to specific operational routines</strong>. That distinction drove the structural question.</p>
+        <p id="cs-approach-cs-body-text-2" class="cs-body-text">The central tension we had to resolve: <strong id="cs-approach-strong-1">documents are the foundation of every user flow</strong>, regardless of persona — but the tools that add intelligence to those documents are <strong id="cs-approach-strong-2">tied to specific operational routines</strong>. That distinction drove the structural question.</p>
 
-        <div class="cs-content-block">
-          <h3 class="cs-sub-heading">What we analyzed</h3>
-          <ul class="cs-list">
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span>Navigation depth and <strong>feature discoverability</strong> across personas</span>
+        <div id="cs-approach-cs-content-block" class="cs-content-block">
+          <h3 id="cs-approach-cs-sub-heading" class="cs-sub-heading">What we analyzed</h3>
+          <ul id="cs-approach-cs-list" class="cs-list">
+            <li id="cs-approach-cs-list-item-1" class="cs-list-item">
+              <svg id="cs-approach-cs-list-icon-1" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-approach-path-1" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span id="cs-approach-span-1">Navigation depth and <strong id="cs-approach-strong-3">feature discoverability</strong> across personas</span>
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span>Which features were <strong>shared across all users</strong> vs. <strong>specific to a department</strong></span>
+            <li id="cs-approach-cs-list-item-2" class="cs-list-item">
+              <svg id="cs-approach-cs-list-icon-2" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-approach-path-2" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span id="cs-approach-span-2">Which features were <strong id="cs-approach-strong-4">shared across all users</strong> vs. <strong id="cs-approach-strong-5">specific to a department</strong></span>
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span><strong>Most repeated actions</strong> and most accessed flows per user type</span>
+            <li id="cs-approach-cs-list-item-3" class="cs-list-item">
+              <svg id="cs-approach-cs-list-icon-3" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-approach-path-3" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span id="cs-approach-span-3"><strong id="cs-approach-strong-6">Most repeated actions</strong> and most accessed flows per user type</span>
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span><strong>Label clarity</strong> and interaction consistency across modules</span>
+            <li id="cs-approach-cs-list-item-4" class="cs-list-item">
+              <svg id="cs-approach-cs-list-icon-4" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-approach-path-4" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span id="cs-approach-span-4"><strong id="cs-approach-strong-7">Label clarity</strong> and interaction consistency across modules</span>
             </li>
           </ul>
         </div>
 
-        <div class="cs-insight">
-          <span class="cs-insight-label">Key insight</span>
-          <ul>
-            <li>Not all features belong to the same organizational logic — document access is universal, intelligence tools are contextual</li>
-            <li>Frequency of use wasn't a categorization model — it was a prioritization rule applied within any structure to surface the most-used features first</li>
+        <div id="cs-approach-cs-insight" class="cs-insight">
+          <span id="cs-approach-cs-insight-label" class="cs-insight-label">Key insight</span>
+          <ul id="cs-approach-ul">
+            <li id="cs-approach-li-1">Not all features belong to the same organizational logic — document access is universal, intelligence tools are contextual</li>
+            <li id="cs-approach-li-2">Frequency of use wasn't a categorization model — it was a prioritization rule applied within any structure to surface the most-used features first</li>
           </ul>
         </div>
       </div>
 
       <!-- THE DECISION -->
-      <hr class="cs-section-divider">
+      <hr id="cs-section-divider-3" class="cs-section-divider">
       <div id="cs-decision" class="cs-section-block fade">
-        <h2 class="cs-section-heading">The Decision</h2>
+        <h2 id="cs-decision-cs-section-heading" class="cs-section-heading">The Decision</h2>
 
-        <p class="cs-body-text">The mapping revealed that the product had <strong>two distinct types of content</strong> that needed different organizational logic.</p>
+        <p id="cs-decision-cs-body-text-1" class="cs-body-text">The mapping revealed that the product had <strong id="cs-decision-strong-1">two distinct types of content</strong> that needed different organizational logic.</p>
 
-        <div class="cs-solution-cards">
-          <div class="cs-solution-card selected">
-            <div class="cs-solution-badge chosen">Universal layer</div>
-            <div class="cs-solution-card-title">Documents — a shared, generic tab</div>
-            <div class="cs-solution-card-desc">Document consultation and simple reports sit in a main tab accessible to all personas. Documents are the starting point of every user flow, regardless of role — so they needed a neutral, shared space.</div>
+        <div id="cs-decision-cs-solution-cards" class="cs-solution-cards">
+          <div id="cs-decision-cs-solution-card-1" class="cs-solution-card selected">
+            <div id="cs-decision-cs-solution-badge-1" class="cs-solution-badge chosen">Universal layer</div>
+            <div id="cs-decision-cs-solution-card-title-1" class="cs-solution-card-title">Documents — a shared, generic tab</div>
+            <div id="cs-decision-cs-solution-card-desc-1" class="cs-solution-card-desc">Document consultation and simple reports sit in a main tab accessible to all personas. Documents are the starting point of every user flow, regardless of role — so they needed a neutral, shared space.</div>
           </div>
-          <div class="cs-solution-card selected">
-            <div class="cs-solution-badge chosen">Contextual layer</div>
-            <div class="cs-solution-card-title">Intelligence tools — organized by department</div>
-            <div class="cs-solution-card-desc">Automations, reconciliations, validations, and other tools that add intelligence to documents are organized by operational department — Purchasing, Fiscal, Finance. These features complement the routine of a specific user type, so they belong in that context.</div>
+          <div id="cs-decision-cs-solution-card-2" class="cs-solution-card selected">
+            <div id="cs-decision-cs-solution-badge-2" class="cs-solution-badge chosen">Contextual layer</div>
+            <div id="cs-decision-cs-solution-card-title-2" class="cs-solution-card-title">Intelligence tools — organized by department</div>
+            <div id="cs-decision-cs-solution-card-desc-2" class="cs-solution-card-desc">Automations, reconciliations, validations, and other tools that add intelligence to documents are organized by operational department — Purchasing, Fiscal, Finance. These features complement the routine of a specific user type, so they belong in that context.</div>
           </div>
         </div>
 
-        <figure class="cs-img-wrap">
-          <img src="images/IA-analysis.png" alt="Information architecture analysis mapping the two-layer navigation structure" class="cs-img" />
-          <figcaption>IA analysis — separating universal document access from department-specific intelligence tools</figcaption>
+        <figure id="cs-decision-cs-img-wrap" class="cs-img-wrap">
+          <img id="cs-decision-cs-img" src="images/IA-analysis.png" alt="Information architecture analysis mapping the two-layer navigation structure" class="cs-img" />
+          <figcaption id="cs-decision-figcaption">IA analysis — separating universal document access from department-specific intelligence tools</figcaption>
         </figure>
 
-        <p class="cs-body-text">Within each layer, features were <strong>ordered by usage frequency</strong> — most-accessed at the top, progressively deeper as use decreases. This wasn't a categorization decision; it was a <strong>consistency rule applied across the entire navigation</strong>.</p>
+        <p id="cs-decision-cs-body-text-2" class="cs-body-text">Within each layer, features were <strong id="cs-decision-strong-2">ordered by usage frequency</strong> — most-accessed at the top, progressively deeper as use decreases. This wasn't a categorization decision; it was a <strong id="cs-decision-strong-3">consistency rule applied across the entire navigation</strong>.</p>
 
-        <div class="cs-insight">
-          <span class="cs-insight-label">Key insight</span>
-          <ul>
-            <li>Documents are the base of every user flow — universal access made sense as a shared layer</li>
-            <li>Intelligence tools only have value in the context of a specific operational routine — organizing them by department made that connection explicit</li>
-            <li>The two-layer structure allowed the navigation to scale: new documents go in the universal layer, new tools go where they belong operationally</li>
+        <div id="cs-decision-cs-insight" class="cs-insight">
+          <span id="cs-decision-cs-insight-label" class="cs-insight-label">Key insight</span>
+          <ul id="cs-decision-ul">
+            <li id="cs-decision-li-1">Documents are the base of every user flow — universal access made sense as a shared layer</li>
+            <li id="cs-decision-li-2">Intelligence tools only have value in the context of a specific operational routine — organizing them by department made that connection explicit</li>
+            <li id="cs-decision-li-3">The two-layer structure allowed the navigation to scale: new documents go in the universal layer, new tools go where they belong operationally</li>
           </ul>
         </div>
       </div>
 
       <!-- TESTING -->
-      <hr class="cs-section-divider">
+      <hr id="cs-section-divider-4" class="cs-section-divider">
       <div id="cs-testing" class="cs-section-block fade">
-        <h2 class="cs-section-heading">Validating Before Building</h2>
-        <p class="cs-body-text">Because the redesign introduced major structural changes, we <strong>validated the proposal through usability testing before implementation</strong>.</p>
-        <p class="cs-body-text">Working with limited time and budget, participants were recruited using <strong>product usage data</strong> in partnership with the Customer Success team. The study included both <strong>SMB and Enterprise users</strong> representing core usage patterns.</p>
-        <p class="cs-body-text">The prototype was built in Figma as a fully navigable experience. Instead of asking users to locate predefined features, <strong>tasks were framed around real goals</strong>:</p>
+        <h2 id="cs-testing-cs-section-heading" class="cs-section-heading">Validating Before Building</h2>
+        <p id="cs-testing-cs-body-text-1" class="cs-body-text">Because the redesign introduced major structural changes, we <strong id="cs-testing-strong-1">validated the proposal through usability testing before implementation</strong>.</p>
+        <p id="cs-testing-cs-body-text-2" class="cs-body-text">Working with limited time and budget, participants were recruited using <strong id="cs-testing-strong-2">product usage data</strong> in partnership with the Customer Success team. The study included both <strong id="cs-testing-strong-3">SMB and Enterprise users</strong> representing core usage patterns.</p>
+        <p id="cs-testing-cs-body-text-3" class="cs-body-text">The prototype was built in Figma as a fully navigable experience. Instead of asking users to locate predefined features, <strong id="cs-testing-strong-4">tasks were framed around real goals</strong>:</p>
 
-        <div class="cs-callout">
-          <strong>"What would you do to find the products you use most frequently?"</strong>
+        <div id="cs-testing-cs-callout" class="cs-callout">
+          <strong id="cs-testing-strong-5">"What would you do to find the products you use most frequently?"</strong>
         </div>
 
-        <p class="cs-body-text">This helped uncover how users actually think about navigation, rather than measuring memorization.</p>
+        <p id="cs-testing-cs-body-text-4" class="cs-body-text">This helped uncover how users actually think about navigation, rather than measuring memorization.</p>
 
-        <figure class="cs-img-wrap">
-          <img src="images/task-1.png" alt="Example of task 1 from the usability study" class="cs-img" />
-          <figcaption>Task 1 from the usability study — goal-framed to surface user mental models, not test recall</figcaption>
+        <figure id="cs-testing-cs-img-wrap-1" class="cs-img-wrap">
+          <img id="cs-testing-cs-img-1" src="images/task-1.png" alt="Example of task 1 from the usability study" class="cs-img" />
+          <figcaption id="cs-testing-figcaption-1">Task 1 from the usability study — goal-framed to surface user mental models, not test recall</figcaption>
         </figure>
 
-        <div class="cs-content-block">
-          <h3 class="cs-sub-heading">What testing revealed</h3>
-          <p class="cs-body-text">The results were <strong>uneven — and that unevenness was informative</strong>.</p>
+        <div id="cs-testing-cs-content-block-1" class="cs-content-block">
+          <h3 id="cs-testing-cs-sub-heading-1" class="cs-sub-heading">What testing revealed</h3>
+          <p id="cs-testing-cs-body-text-5" class="cs-body-text">The results were <strong id="cs-testing-strong-6">uneven — and that unevenness was informative</strong>.</p>
 
-          <div class="cs-stat-highlight" style="grid-template-columns: 1fr 1fr 1fr;">
-            <div class="cs-stat-card" style="border-color: var(--violet-md); background: var(--violet-lt);">
-              <div class="cs-stat-card-value" style="color: var(--violet-md);">75%</div>
-              <div class="cs-stat-card-label">completed document-related tasks without difficulty — visuals and labels worked</div>
+          <div id="cs-testing-cs-stat-highlight" class="cs-stat-highlight" style="grid-template-columns: 1fr 1fr 1fr;">
+            <div id="cs-testing-cs-stat-card-1" class="cs-stat-card" style="border-color: var(--violet-md); background: var(--violet-lt);">
+              <div id="cs-testing-cs-stat-card-value-1" class="cs-stat-card-value" style="color: var(--violet-md);">75%</div>
+              <div id="cs-testing-cs-stat-card-label-1" class="cs-stat-card-label">completed document-related tasks without difficulty — visuals and labels worked</div>
             </div>
-            <div class="cs-stat-card">
-              <div class="cs-stat-card-value">62.5%</div>
-              <div class="cs-stat-card-label">did not complete tasks involving features with more specific use cases</div>
+            <div id="cs-testing-cs-stat-card-2" class="cs-stat-card">
+              <div id="cs-testing-cs-stat-card-value-2" class="cs-stat-card-value">62.5%</div>
+              <div id="cs-testing-cs-stat-card-label-2" class="cs-stat-card-label">did not complete tasks involving features with more specific use cases</div>
             </div>
-            <div class="cs-stat-card">
-              <div class="cs-stat-card-value">75%</div>
-              <div class="cs-stat-card-label">could not locate account settings — the most difficult task in the study</div>
+            <div id="cs-testing-cs-stat-card-3" class="cs-stat-card">
+              <div id="cs-testing-cs-stat-card-value-3" class="cs-stat-card-value">75%</div>
+              <div id="cs-testing-cs-stat-card-label-3" class="cs-stat-card-label">could not locate account settings — the most difficult task in the study</div>
             </div>
           </div>
 
-          <p class="cs-body-text"><strong>The document layer held up</strong> — validating that the universal tab structure and labels resonated with users. The failures were concentrated in <strong>features with more specific use cases</strong>, where the 3-level depth created dead ends, and in account settings, which had <strong>no clear place in the proposed hierarchy</strong>.</p>
+          <p id="cs-testing-cs-body-text-6" class="cs-body-text"><strong id="cs-testing-strong-7">The document layer held up</strong> — validating that the universal tab structure and labels resonated with users. The failures were concentrated in <strong id="cs-testing-strong-8">features with more specific use cases</strong>, where the 3-level depth created dead ends, and in account settings, which had <strong id="cs-testing-strong-9">no clear place in the proposed hierarchy</strong>.</p>
         </div>
 
-        <div class="cs-content-block">
-          <h3 class="cs-sub-heading">From analysis to recommendations</h3>
-          <p class="cs-body-text">To analyze results, we used the <strong>Atomic Research methodology</strong> — moving from <strong>observations → facts → insights → recommendations</strong>. This prevented the team from reacting to isolated usability moments and created a <strong>defensible rationale for every design decision</strong>.</p>
+        <div id="cs-testing-cs-content-block-2" class="cs-content-block">
+          <h3 id="cs-testing-cs-sub-heading-2" class="cs-sub-heading">From analysis to recommendations</h3>
+          <p id="cs-testing-cs-body-text-7" class="cs-body-text">To analyze results, we used the <strong id="cs-testing-strong-10">Atomic Research methodology</strong> — moving from <strong id="cs-testing-strong-11">observations → facts → insights → recommendations</strong>. This prevented the team from reacting to isolated usability moments and created a <strong id="cs-testing-strong-12">defensible rationale for every design decision</strong>.</p>
 
-          <figure class="cs-img-wrap">
-            <img src="images/atomic-research.png" alt="Atomic Research methodology diagram" class="cs-img" style="max-width: 480px; margin-left: auto; margin-right: auto;" />
-            <figcaption>Atomic Research framework used to structure test analysis — observations → facts → insights → recommendations</figcaption>
+          <figure id="cs-testing-cs-img-wrap-2" class="cs-img-wrap">
+            <img id="cs-testing-cs-img-2" src="images/atomic-research.png" alt="Atomic Research methodology diagram" class="cs-img" style="max-width: 480px; margin-left: auto; margin-right: auto;" />
+            <figcaption id="cs-testing-figcaption-2">Atomic Research framework used to structure test analysis — observations → facts → insights → recommendations</figcaption>
           </figure>
         </div>
 
-        <p class="cs-body-text">The findings directly informed iterations: labels were rewritten using <strong>user language instead of product terminology</strong>, two navigation clusters were restructured, and <strong>navigation depth was reduced</strong> for high-frequency secondary tasks.</p>
+        <p id="cs-testing-cs-body-text-8" class="cs-body-text">The findings directly informed iterations: labels were rewritten using <strong id="cs-testing-strong-13">user language instead of product terminology</strong>, two navigation clusters were restructured, and <strong id="cs-testing-strong-14">navigation depth was reduced</strong> for high-frequency secondary tasks.</p>
 
-        <div class="cs-insight">
-          <span class="cs-insight-label">Key insight</span>
-          <ul>
-            <li>Structural clarity is not enough if navigation depth creates friction</li>
-            <li>Testing early prevented flawed hierarchy decisions from reaching production</li>
-            <li>User language consistently outperformed internal product terminology</li>
+        <div id="cs-testing-cs-insight" class="cs-insight">
+          <span id="cs-testing-cs-insight-label" class="cs-insight-label">Key insight</span>
+          <ul id="cs-testing-ul">
+            <li id="cs-testing-li-1">Structural clarity is not enough if navigation depth creates friction</li>
+            <li id="cs-testing-li-2">Testing early prevented flawed hierarchy decisions from reaching production</li>
+            <li id="cs-testing-li-3">User language consistently outperformed internal product terminology</li>
           </ul>
         </div>
       </div>
 
       <!-- FINAL DESIGN -->
-      <hr class="cs-section-divider">
+      <hr id="cs-section-divider-5" class="cs-section-divider">
       <div id="cs-final" class="cs-section-block fade">
-        <h2 class="cs-section-heading">Final Solution</h2>
+        <h2 id="cs-final-cs-section-heading" class="cs-section-heading">Final Solution</h2>
 
-        <div class="cs-content-block">
-          <h3 class="cs-sub-heading">The new navigation system introduced</h3>
-          <ul class="cs-list">
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div id="cs-final-cs-content-block-1" class="cs-content-block">
+          <h3 id="cs-final-cs-sub-heading-1" class="cs-sub-heading">The new navigation system introduced</h3>
+          <ul id="cs-final-cs-list" class="cs-list">
+            <li id="cs-final-cs-list-item-1" class="cs-list-item">
+              <svg id="cs-final-cs-list-icon-1" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-final-path-1" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               A more cohesive categorization framework
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-final-cs-list-item-2" class="cs-list-item">
+              <svg id="cs-final-cs-list-icon-2" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-final-path-2" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Reduced top-level clutter
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-final-cs-list-item-3" class="cs-list-item">
+              <svg id="cs-final-cs-list-icon-3" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-final-path-3" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Clearer entry points for new and experienced users
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-final-cs-list-item-4" class="cs-list-item">
+              <svg id="cs-final-cs-list-icon-4" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-final-path-4" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Improved mobile responsiveness
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-final-cs-list-item-5" class="cs-list-item">
+              <svg id="cs-final-cs-list-icon-5" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-final-path-5" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Scalable information architecture for future products
             </li>
           </ul>
         </div>
 
-        <figure class="cs-img-wrap">
-          <img src="images/design final.png" alt="Final navigation design" class="cs-img" />
-          <figcaption>Final design — navigation reorganized around jobs-to-be-done, with document type as secondary layer</figcaption>
+        <figure id="cs-final-cs-img-wrap-1" class="cs-img-wrap">
+          <img id="cs-final-cs-img-1" src="images/design final.png" alt="Final navigation design" class="cs-img" />
+          <figcaption id="cs-final-figcaption-1">Final design — navigation reorganized around jobs-to-be-done, with document type as secondary layer</figcaption>
         </figure>
 
-        <div class="cs-content-block">
-          <h3 class="cs-sub-heading">Design Handoff &amp; Progressive Rollout</h3>
-          <p class="cs-body-text">The rollout was implemented <strong>progressively</strong> — first released to 1,000 accounts with rollback access to the previous navigation, then adopted as the <strong>default structure for all new accounts</strong>. The categorization framework also became a <strong>reusable internal standard</strong> for future product additions, reducing ad-hoc information architecture decisions across teams.</p>
+        <div id="cs-final-cs-content-block-2" class="cs-content-block">
+          <h3 id="cs-final-cs-sub-heading-2" class="cs-sub-heading">Design Handoff &amp; Progressive Rollout</h3>
+          <p id="cs-final-cs-body-text" class="cs-body-text">The rollout was implemented <strong id="cs-final-strong-1">progressively</strong> — first released to 1,000 accounts with rollback access to the previous navigation, then adopted as the <strong id="cs-final-strong-2">default structure for all new accounts</strong>. The categorization framework also became a <strong id="cs-final-strong-3">reusable internal standard</strong> for future product additions, reducing ad-hoc information architecture decisions across teams.</p>
 
-          <figure class="cs-img-wrap">
-            <img src="images/design handoff.png" alt="Design handoff documentation and progressive rollout plan" class="cs-img" />
-            <figcaption>Design handoff — progressive evolution strategy and component documentation</figcaption>
+          <figure id="cs-final-cs-img-wrap-2" class="cs-img-wrap">
+            <img id="cs-final-cs-img-2" src="images/design handoff.png" alt="Design handoff documentation and progressive rollout plan" class="cs-img" />
+            <figcaption id="cs-final-figcaption-2">Design handoff — progressive evolution strategy and component documentation</figcaption>
           </figure>
         </div>
 
-        <div class="cs-insight">
-          <span class="cs-insight-label">Key insight</span>
-          <ul>
-            <li>Structural UX decisions can directly support long-term product scalability</li>
-            <li>Progressive rollout reduced organizational and technical risk</li>
-            <li>Navigation should evolve as a reusable system — not as isolated interface changes</li>
+        <div id="cs-final-cs-insight" class="cs-insight">
+          <span id="cs-final-cs-insight-label" class="cs-insight-label">Key insight</span>
+          <ul id="cs-final-ul">
+            <li id="cs-final-li-1">Structural UX decisions can directly support long-term product scalability</li>
+            <li id="cs-final-li-2">Progressive rollout reduced organizational and technical risk</li>
+            <li id="cs-final-li-3">Navigation should evolve as a reusable system — not as isolated interface changes</li>
           </ul>
         </div>
       </div>
 
       <!-- RESULTS -->
-      <hr class="cs-section-divider">
+      <hr id="cs-section-divider-6" class="cs-section-divider">
       <div id="cs-results" class="cs-section-block fade">
-        <h2 class="cs-section-heading">Results</h2>
+        <h2 id="cs-results-cs-section-heading" class="cs-section-heading">Results</h2>
 
-        <div class="cs-outcomes-list">
-          <div class="cs-outcome-item">
-            <svg class="cs-outcome-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>The usability study produced a structured report of insights and recommendations that <strong>directly drove interface changes</strong> — revised labels, restructured clusters, and reduced navigation depth on key flows</span>
+        <div id="cs-results-cs-outcomes-list" class="cs-outcomes-list">
+          <div id="cs-results-cs-outcome-item-1" class="cs-outcome-item">
+            <svg id="cs-results-cs-outcome-icon-1" class="cs-outcome-icon" viewBox="0 0 15 11" fill="none"><path id="cs-results-path-1" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="cs-results-span-1">The usability study produced a structured report of insights and recommendations that <strong id="cs-results-strong-1">directly drove interface changes</strong> — revised labels, restructured clusters, and reduced navigation depth on key flows</span>
           </div>
-          <div class="cs-outcome-item">
-            <svg class="cs-outcome-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Task flows with <strong>62.5%–75% failure rates</strong> were redesigned before development began, preventing those failure modes from reaching production</span>
+          <div id="cs-results-cs-outcome-item-2" class="cs-outcome-item">
+            <svg id="cs-results-cs-outcome-icon-2" class="cs-outcome-icon" viewBox="0 0 15 11" fill="none"><path id="cs-results-path-2" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="cs-results-span-2">Task flows with <strong id="cs-results-strong-2">62.5%–75% failure rates</strong> were redesigned before development began, preventing those failure modes from reaching production</span>
           </div>
-          <div class="cs-outcome-item">
-            <svg class="cs-outcome-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Today, the new navigation supports <strong>15,000+ business customers</strong> and <strong>60,000+ platform users</strong></span>
+          <div id="cs-results-cs-outcome-item-3" class="cs-outcome-item">
+            <svg id="cs-results-cs-outcome-icon-3" class="cs-outcome-icon" viewBox="0 0 15 11" fill="none"><path id="cs-results-path-3" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="cs-results-span-3">Today, the new navigation supports <strong id="cs-results-strong-3">15,000+ business customers</strong> and <strong id="cs-results-strong-4">60,000+ platform users</strong></span>
           </div>
-          <div class="cs-outcome-item">
-            <svg class="cs-outcome-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>A later CSAT study showed <strong>70.4% user satisfaction</strong>, validating improvements in navigation clarity and usability</span>
+          <div id="cs-results-cs-outcome-item-4" class="cs-outcome-item">
+            <svg id="cs-results-cs-outcome-icon-4" class="cs-outcome-icon" viewBox="0 0 15 11" fill="none"><path id="cs-results-path-4" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="cs-results-span-4">A later CSAT study showed <strong id="cs-results-strong-5">70.4% user satisfaction</strong>, validating improvements in navigation clarity and usability</span>
           </div>
-          <div class="cs-outcome-item">
-            <svg class="cs-outcome-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>The categorization framework was adopted as a <strong>reusable standard</strong> for placing new product features in the nav, reducing ad-hoc information architecture decisions going forward</span>
+          <div id="cs-results-cs-outcome-item-5" class="cs-outcome-item">
+            <svg id="cs-results-cs-outcome-icon-5" class="cs-outcome-icon" viewBox="0 0 15 11" fill="none"><path id="cs-results-path-5" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="cs-results-span-5">The categorization framework was adopted as a <strong id="cs-results-strong-6">reusable standard</strong> for placing new product features in the nav, reducing ad-hoc information architecture decisions going forward</span>
           </div>
         </div>
       </div>
 
       <!-- REFLECTION -->
-      <hr class="cs-section-divider">
+      <hr id="cs-section-divider-7" class="cs-section-divider">
       <div id="cs-reflection" class="cs-section-block fade">
-        <h2 class="cs-section-heading">Reflection</h2>
-        <p class="cs-body-text">The hardest part of this project was not designing the interface — it was <strong>building alignment around structural change</strong>.</p>
-        <p class="cs-body-text">Making the case required reframing the problem in terms of <strong>scalability, feature discoverability, product expansion, and operational efficiency</strong> — rather than discussing it purely as a UX issue.</p>
+        <h2 id="cs-reflection-cs-section-heading" class="cs-section-heading">Reflection</h2>
+        <p id="cs-reflection-cs-body-text-1" class="cs-body-text">The hardest part of this project was not designing the interface — it was <strong id="cs-reflection-strong-1">building alignment around structural change</strong>.</p>
+        <p id="cs-reflection-cs-body-text-2" class="cs-body-text">Making the case required reframing the problem in terms of <strong id="cs-reflection-strong-2">scalability, feature discoverability, product expansion, and operational efficiency</strong> — rather than discussing it purely as a UX issue.</p>
 
-        <div class="cs-content-block">
-          <h3 class="cs-sub-heading">Takeaways</h3>
-          <ul class="cs-list">
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div id="cs-reflection-cs-content-block" class="cs-content-block">
+          <h3 id="cs-reflection-cs-sub-heading" class="cs-sub-heading">Takeaways</h3>
+          <ul id="cs-reflection-cs-list" class="cs-list">
+            <li id="cs-reflection-cs-list-item-1" class="cs-list-item">
+              <svg id="cs-reflection-cs-list-icon-1" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-reflection-path-1" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Validate structural decisions early with users
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-reflection-cs-list-item-2" class="cs-list-item">
+              <svg id="cs-reflection-cs-list-icon-2" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-reflection-path-2" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Navigation systems should scale with product growth, not react to it
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-reflection-cs-list-item-3" class="cs-list-item">
+              <svg id="cs-reflection-cs-list-icon-3" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-reflection-path-3" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Information architecture is as much an organizational problem as a UX problem
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-reflection-cs-list-item-4" class="cs-list-item">
+              <svg id="cs-reflection-cs-list-icon-4" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-reflection-path-4" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Page loading is part of the navigation experience — and should be defined as a design requirement, not a post-launch concern
             </li>
-            <li class="cs-list-item">
-              <svg class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <li id="cs-reflection-cs-list-item-5" class="cs-list-item">
+              <svg id="cs-reflection-cs-list-icon-5" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-reflection-path-5" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Strong research synthesis creates better alignment across product and engineering teams
             </li>
           </ul>
         </div>
 
-        <p class="cs-body-text">One lesson that only became visible after launch: the new navigation relied on a technology update that made the platform more robust, but the additional layers introduced <strong>longer page render times</strong>. More time to render meant a worse experience than before — even if the structure itself was better. It was a reminder that <strong>performance is not an engineering concern separate from UX</strong>. It's part of the experience definition, and it should be in scope from the beginning.</p>
+        <p id="cs-reflection-cs-body-text-3" class="cs-body-text">One lesson that only became visible after launch: the new navigation relied on a technology update that made the platform more robust, but the additional layers introduced <strong id="cs-reflection-strong-3">longer page render times</strong>. More time to render meant a worse experience than before — even if the structure itself was better. It was a reminder that <strong id="cs-reflection-strong-4">performance is not an engineering concern separate from UX</strong>. It's part of the experience definition, and it should be in scope from the beginning.</p>
       </div>
 
-      <div class="cs-spacer-lg"></div>
+      <div id="cs-spacer-lg" class="cs-spacer-lg"></div>
     </div>
   </div>
 
   <!-- FOOTER -->
-  <footer class="cs-footer">
-    <div class="cs-footer-inner">
-      <span class="cs-footer-kicker">What's next?</span>
-      <h2 class="cs-footer-title">Let's build something <em>worth using</em></h2>
-      <p class="cs-footer-sub">Open to full-time product design roles and strategic projects.<br>Based in Tokyo — available globally.</p>
-      <div class="cs-footer-actions">
-        <a href="mailto:emi@nakamine.com.br" class="btn-white">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:-2px;margin-right:6px"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+  <footer id="cs-footer" class="cs-footer">
+    <div id="cs-footer-inner" class="cs-footer-inner">
+      <span id="cs-footer-kicker" class="cs-footer-kicker">What's next?</span>
+      <h2 id="cs-footer-title" class="cs-footer-title">Let's build something <em id="cs-footer-em">worth using</em></h2>
+      <p id="cs-footer-sub" class="cs-footer-sub">Open to full-time product design roles and strategic projects.<br>Based in Tokyo — available globally.</p>
+      <div id="cs-footer-actions" class="cs-footer-actions">
+        <a id="cs-footer-btn-white-1" href="mailto:emi@nakamine.com.br" class="btn-white">
+          <svg id="cs-footer-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:-2px;margin-right:6px"><rect id="cs-footer-rect" x="2" y="4" width="20" height="16" rx="2"/><path id="cs-footer-path" d="m2 7 10 7 10-7"/></svg>
           Send a message
         </a>
-        <a href="https://linkedin.com/in/ericaeminakamine" class="btn-white" target="_blank" rel="noopener">View LinkedIn</a>
+        <a id="cs-footer-btn-white-2" href="https://linkedin.com/in/ericaeminakamine" class="btn-white" target="_blank" rel="noopener">View LinkedIn</a>
       </div>
     </div>
   </footer>
 
   <script>
-    function scrollToSection(id) {
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
     // Intersection observer for fade-in
     const obs = new IntersectionObserver(
       entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); }),
@@ -897,35 +867,16 @@
     );
     document.querySelectorAll('.fade').forEach(el => obs.observe(el));
 
-    // Active sidebar nav on scroll
-    const sections = ['cs-overview','cs-problem','cs-approach','cs-decision','cs-testing','cs-final','cs-results','cs-reflection'];
-    const navBtns = document.querySelectorAll('.cs-nav-btn');
-
-    const sectionObs = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const idx = sections.indexOf(entry.target.id);
-          navBtns.forEach((btn, i) => btn.classList.toggle('active', i === idx));
-        }
-      });
-    }, { threshold: 0.3, rootMargin: '-64px 0px -60% 0px' });
-
-    sections.forEach(id => {
-      const el = document.getElementById(id);
-      if (el) sectionObs.observe(el);
-    });
-
-    // Stop sidebar before footer
-    const sidebarEl = document.querySelector('.cs-sidebar');
-    const footerEl = document.querySelector('.cs-footer');
-    if (sidebarEl && footerEl) {
-      const stopObs = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-          sidebarEl.style.position = e.isIntersecting ? 'relative' : 'sticky';
-        });
-      }, { threshold: 0, rootMargin: '80px 0px 0px 0px' });
-      stopObs.observe(footerEl);
-    }
+    // Highlight the section currently on screen in the side navigation
+    const railLinks = [...document.querySelectorAll('.work-index a')];
+    const railTargets = railLinks.map(a => document.querySelector(a.getAttribute('href')));
+    const markSection = () => {
+      let current = 0;
+      railTargets.forEach((el, i) => { if (el.getBoundingClientRect().top < innerHeight / 3) current = i; });
+      railLinks.forEach((a, i) => a.classList.toggle('active', i === current));
+    };
+    addEventListener('scroll', markSection, { passive: true });
+    markSection();
 
     // Hamburger menu
     const hamburger = document.getElementById('navHamburger');

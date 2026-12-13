@@ -6,7 +6,7 @@
   <title>Emi Nakamine — Senior Product Designer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -32,11 +32,13 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: 16px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
+
+    button, input, select, textarea { font-family: inherit; }
 
     a { color: inherit; text-decoration: none; }
 
@@ -153,27 +155,8 @@
     .btn-outline:hover { border-color: var(--muted); }
 
     /* ─── LAYOUT ─── */
-    .container { max-width: 1080px; margin: 0 auto; }
+    .container { max-width: 1320px; margin: 0 auto; }
     section { padding: 120px 48px; }
-
-    .label {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 28px;
-    }
-    .label::before {
-      content: '';
-      display: block;
-      width: 24px;
-      height: 1px;
-      background: var(--border);
-    }
 
     .section-title {
       font-size: clamp(30px, 3.5vw, 46px);
@@ -186,190 +169,162 @@
     hr.divider {
       border: none;
       border-top: 1px solid var(--border);
-      max-width: 1080px;
-      margin: 0 auto;
+      width: 100%;
+      margin: 0;
     }
 
     /* ─── HERO ─── */
     #hero {
-      min-height: 100vh;
+      min-height: 80vh;
       padding: 0 48px;
       display: flex;
       align-items: center;
     }
 
     .hero-inner {
-      max-width: 1080px;
+      max-width: 1320px;
       margin: 0 auto;
       width: 100%;
-      padding-top: 100px;
-      padding-bottom: 80px;
+      padding-top: 80px;
+      padding-bottom: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: clamp(40px, 4.6vw, 80px);
     }
 
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      border-radius: var(--radius-sm);
-      padding: 5px 14px 5px 10px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--muted);
-      margin-bottom: 56px;
-    }
-
-    .badge-dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: #4ade80;
-      flex-shrink: 0;
-    }
-
-    /* editorial 2-col grid */
-    .hero-cols {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: start;
-    }
-
-    /* ── left col ── */
-    .hero-identity {
-      margin-bottom: 32px;
-    }
-
-    .hero-identity-name {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: 0;
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .hero-identity-role {
-      font-size: 13px;
-      font-weight: 400;
-      color: var(--muted);
-    }
+    .hero-left-col { flex-shrink: 0; }
 
     .hero-headline {
-      font-size: clamp(34px, 4vw, 54px);
-      font-weight: 800;
-      line-height: 1.06;
-      letter-spacing: -0.03em;
-      color: var(--text);
-      margin-bottom: 40px;
-      max-width: 480px;
-    }
-
-    .hero-contacts {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .hero-contact-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 7px 14px;
-      transition: all 0.18s;
-    }
-    .hero-contact-link:hover {
-      color: var(--text);
-      border-color: var(--muted);
-      background: var(--surface);
-    }
-
-    /* ── right col ── */
-    .hero-editorial {
-      border-left: 1px solid var(--border-lt);
-      padding-left: 48px;
-    }
-
-    .hero-editorial p {
-      font-size: 15px;
-      font-weight: 400;
-      color: var(--muted);
-      line-height: 1.8;
-      margin-bottom: 20px;
-    }
-
-    .hero-editorial p:last-child { margin-bottom: 0; }
-
-    .hero-editorial strong {
-      color: var(--text);
+      font-size: clamp(40px, 5.7vw, 92px);
       font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      color: var(--text);
+    }
+
+    /* staggered lines */
+    .hero-headline span { display: block; white-space: nowrap; }
+    .hero-headline span:nth-child(1) { padding-left: 0.48em; }
+    .hero-headline span:nth-child(3) { padding-left: 1.7em; }
+
+    .hero-headline em {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      font-size: 1.08em;
+    }
+
+    .hero-paragraphs { max-width: 360px; }
+
+    .hero-paragraphs p {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.6;
     }
 
     /* ─── WORK ─── */
-    #work { background: var(--bg); }
+    #work { background: var(--bg); padding: 0 48px; }
 
-    .work-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      margin-bottom: 64px;
-    }
-
-    .projects-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      border-top: 1px solid var(--border);
-    }
-
-    .project-row {
+    .work-layout {
+      max-width: 1320px;
+      margin: 0 auto;
       display: grid;
-      grid-template-columns: 56px 1fr auto;
-      align-items: center;
-      gap: 32px;
-      padding: 28px 0;
-      border-bottom: 1px solid var(--border-lt);
-      cursor: pointer;
-      transition: background 0.18s;
-      border-radius: 4px;
-    }
-    .project-row:hover { background: var(--surface); padding-left: 16px; padding-right: 16px; margin: 0 -16px; }
-
-    .project-num {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--muted-lt);
-      letter-spacing: 0.06em;
-      font-variant-numeric: tabular-nums;
+      grid-template-columns: 240px minmax(0, 1fr);
+      column-gap: 64px;
     }
 
-    .project-row-info { display: flex; flex-direction: column; gap: 6px; }
+    .work-rail { border-right: 1px solid var(--border-lt); margin: 96px 0; padding-right: 32px; }
+    .work-rail-inner { position: sticky; top: 112px; }
 
-    .project-row-title {
+    .work-rail-title {
       font-size: 20px;
-      font-weight: 700;
+      font-weight: 500;
       letter-spacing: -0.02em;
-      color: var(--text);
+      margin-bottom: 24px;
     }
 
-    .project-row-desc {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
+    .work-index { list-style: none; }
 
-    .project-row-tags {
+    .work-index a {
+      position: relative;
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
+      align-items: baseline;
+      gap: 14px;
+      padding: 7px 0;
+      font-size: 15px;
+      color: var(--muted);
+      transition: color 0.18s;
     }
+    .work-index a:hover, .work-index a.active { color: var(--text); }
+    .work-index-num { font-size: 12px; color: var(--muted-lt); font-variant-numeric: tabular-nums; }
+    .work-index a.active .work-index-num { color: var(--violet-md); }
+    .work-index a.active::before {
+      content: '';
+      position: absolute;
+      left: -14px;
+      top: 50%;
+      width: 6px; height: 6px;
+      margin-top: -3px;
+      border-radius: 50%;
+      background: var(--violet-md);
+    }
+
+    .work-cards { display: flex; flex-direction: column; gap: 128px; padding: 96px 0; }
+
+    .work-card { display: block; color: inherit; scroll-margin-top: 96px; }
+
+    .work-card-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      margin-bottom: 14px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .work-card-category { color: var(--violet-md); }
+    .work-card-company { color: var(--muted); }
+
+    .work-card-shot {
+      aspect-ratio: 16 / 10;
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6%;
+    }
+    .work-card-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.4s ease;
+    }
+    .work-card:hover .work-card-shot img { transform: scale(1.02); }
+
+    .work-card-title {
+      margin-top: 20px;
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+    .work-card-title strong { font-weight: 700; }
+    .work-card-arrow { display: inline-block; transition: transform 0.18s; }
+    .work-card:hover .work-card-arrow { transform: translateX(4px); }
+
+    .work-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .work-chip {
+      font-size: 13px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+    }
+    .work-chip strong { color: var(--text); font-weight: 600; }
 
     .tag {
       font-size: 11px;
@@ -385,61 +340,6 @@
     .tag-neutral {
       color: var(--muted);
       background: var(--surface);
-    }
-
-    /* ─── FEATURED PROJECT (top) ─── */
-    .project-featured {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      background: var(--bg-warm);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      margin-bottom: 20px;
-    }
-
-    .project-featured-thumb {
-      aspect-ratio: 4/3;
-      background: var(--bg-warm);
-      border-right: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted-lt);
-      font-size: 12px;
-      letter-spacing: 0.06em;
-    }
-
-    .project-featured-info {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 48px 48px 48px 0;
-    }
-
-    .project-featured-num {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      color: var(--muted-lt);
-      text-transform: uppercase;
-      margin-bottom: 20px;
-    }
-
-    .project-featured-title {
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-      margin-bottom: 14px;
-    }
-
-    .project-featured-desc {
-      font-size: 15px;
-      color: var(--muted);
-      line-height: 1.65;
-      margin-bottom: 28px;
     }
 
     /* ─── TESTIMONIALS ─── */
@@ -506,9 +406,9 @@
 
     .services-header {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: end;
+      grid-template-columns: 240px minmax(0, 1fr);
+      column-gap: 64px;
+      align-items: start;
       margin-bottom: 72px;
     }
 
@@ -520,6 +420,7 @@
 
     .services-grid {
       display: grid;
+      margin-left: 304px; /* 240px title column + 64px gap */
       grid-template-columns: repeat(3, 1fr);
       gap: 1px;
       background: var(--border-lt);
@@ -722,22 +623,28 @@
       background: rgba(255,255,255,0.2);
     }
 
+    /* same style as the hero headline */
     .cta-title {
-      font-size: clamp(32px, 4.5vw, 56px);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
+      width: fit-content;
+      margin: 0 auto 32px;
+      text-align: left;
+      font-size: clamp(40px, 5.7vw, 92px);
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
       color: #F7F5F2;
-      margin-bottom: 20px;
-      max-width: 640px;
-      margin-left: auto;
-      margin-right: auto;
     }
-
+    .cta-title span { display: block; white-space: nowrap; }
+    .cta-title span:nth-child(1) { padding-left: 0.48em; }
+    .cta-title span:last-child { text-align: center; }
     .cta-title em {
-      font-style: italic;
-      font-weight: 300;
-      color: rgba(247,245,242,0.4);
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      font-size: 1.08em;
+    }
+    @media (max-width: 960px) {
+      .cta-title { font-size: clamp(34px, 11vw, 72px); }
+      .cta-title span:nth-child(n) { padding-left: 0; white-space: normal; }
     }
 
     .cta-sub {
@@ -785,7 +692,7 @@
     }
 
     .footer-inner {
-      max-width: 1080px;
+      max-width: 1320px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -846,136 +753,115 @@
       .nav-cta-btn { display: none; }
       .nav-hamburger { display: flex; }
       section { padding: 80px 24px; }
+      #work { padding: 0 24px; }
+      .work-layout { grid-template-columns: minmax(0, 1fr); }
+      .work-rail { display: none; }
+      .work-cards { gap: 72px; padding: 72px 0; }
+      .work-card-title { font-size: 20px; }
       footer { padding: 48px 24px; }
 
       #hero { padding: 0 24px; }
-      .hero-cols { grid-template-columns: 1fr; gap: 48px; }
-      .hero-editorial { border-left: none; padding-left: 0; border-top: 1px solid var(--border-lt); padding-top: 40px; }
-      .hero-headline { font-size: clamp(32px, 8vw, 48px); max-width: 100%; }
-      .project-featured { grid-template-columns: 1fr; }
-      .project-featured-thumb { aspect-ratio: 16/9; border-right: none; border-bottom: 1px solid var(--border); }
-      .project-featured-info { padding: 36px; }
+      .hero-inner { flex-direction: column; align-items: flex-start; gap: 32px; }
+      .hero-headline { font-size: clamp(34px, 11vw, 72px); }
+      .hero-headline span:nth-child(n) { padding-left: 0; }
+      .hero-paragraphs { max-width: 480px; }
       .services-header { grid-template-columns: 1fr; gap: 24px; }
-      .services-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; margin-left: 0; }
       .testimonials-grid { grid-template-columns: 1fr; }
       .about-bio-grid { grid-template-columns: 1fr; gap: 24px; }
       .life-photos { grid-template-columns: repeat(2, 1fr); }
       .life-footer { flex-direction: column; align-items: flex-start; gap: 24px; }
       .footer-inner { grid-template-columns: 1fr; text-align: center; }
       .footer-social { justify-content: center; }
-      .project-row { grid-template-columns: 40px 1fr; }
-      .project-row-tags { display: none; }
     }
   </style>
+  <link rel="stylesheet" href="animations.css" />
+  <script src="animations.js"></script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 </head>
-<body>
+<body id="body">
 
   <!-- NAV -->
-  <nav>
-    <a href="#hero" class="nav-logo">Emi Nakamine</a>
-    <ul class="nav-links">
-      <li><a href="#work">Work</a></li>
-      <li><a href="about.html">About</a></li>
+  <nav id="nav">
+    <a id="nav-logo" href="#hero" class="nav-logo">Emi Nakamine</a>
+    <ul id="nav-links" class="nav-links">
+      <li id="nav-li-1"><a id="nav-a-1" href="#work">Work</a></li>
+      <li id="nav-li-2"><a id="nav-a-2" href="about.html">About</a></li>
     </ul>
-    <a href="#contact" class="btn btn-primary nav-cta-btn">Get in touch</a>
+    <a id="nav-btn" href="#contact" class="btn btn-primary nav-cta-btn">Get in touch</a>
     <button class="nav-hamburger" id="navHamburger" aria-label="Menu" aria-expanded="false">
-      <span></span><span></span><span></span>
+      <span id="navHamburger-span-1"></span><span id="navHamburger-span-2"></span><span id="navHamburger-span-3"></span>
     </button>
   </nav>
   <div class="nav-mobile-menu" id="navMobileMenu" aria-hidden="true">
-    <a href="#work" class="nav-mobile-link">Work</a>
-    <a href="about.html" class="nav-mobile-link">About</a>
+    <a id="navMobileMenu-nav-mobile-link-1" href="#work" class="nav-mobile-link">Work</a>
+    <a id="navMobileMenu-nav-mobile-link-2" href="about.html" class="nav-mobile-link">About</a>
   </div>
 
   <!-- HERO -->
   <section id="hero">
-    <div class="hero-inner">
-
-      <div class="hero-badge fade">
-        <span class="badge-dot"></span>
-        Open to opportunities · Based in Tokyo, Japan
+    <div id="hero-inner" class="hero-inner">
+      <div id="hero-left-col" class="hero-left-col">
+        <h1 id="hero-headline" class="hero-headline">
+          <span id="hero-span-1" data-animate="fade-up">I turn complex</span>
+          <span id="hero-span-2" data-animate="fade-up" data-delay="80">workflows into</span>
+          <span id="hero-span-3" data-animate="fade-up" data-delay="160">clear <em id="hero-em">decisions.</em></span>
+        </h1>
       </div>
 
-      <div class="hero-identity fade">
-        <span class="hero-identity-name">Emi Nakamine</span>
-        <span class="hero-identity-role">Product Designer</span>
-      </div>
-
-      <div class="hero-cols">
-
-        <!-- LEFT: headline + CTAs -->
-        <div>
-          <h1 class="hero-headline fade">
-            Designing strategic solutions for complex SaaS experiences.
-          </h1>
-
-          <div class="hero-contacts fade fade-d1">
-            <a href="mailto:emi@nakamine.com.br" class="hero-contact-link">
-              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
-              emi@nakamine.com.br
-            </a>
-            <a href="https://linkedin.com/in/ericaeminakamine" class="hero-contact-link" target="_blank">
-              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
-              LinkedIn
-            </a>
-          </div>
-        </div>
-
-        <!-- RIGHT: editorial text -->
-        <div class="hero-editorial fade fade-d1">
-          <p>My work focuses on understanding the <strong>systems, constraints and behaviors</strong> behind complex products — I investigate workflows, user behavior and operational complexity to help teams make clearer product decisions and build more thoughtful SaaS experiences.</p>
-          <p>Currently creating <strong>AI-powered products at Cogent Labs.</strong></p>
-        </div>
-
+      <div id="hero-paragraphs" class="hero-paragraphs">
+        <p id="hero-p" data-animate="fade-up" data-delay="240">Tokyo-based product designer with 5+ years across B2B SaaS, fintech and AI-powered products. I lead UX and UI from research to delivery, turning workflows, user behavior and operational complexity into clearer product decisions.</p>
       </div>
     </div>
   </section>
 
-  <hr class="divider" />
+  <hr id="divider-1" class="divider" />
 
   <!-- WORK -->
   <section id="work">
-    <div class="container">
-      <div class="work-header fade">
-        <div>
-          <span class="label">Work</span>
-          <h2 class="section-title">Selected projects</h2>
-        </div>
-        <a href="#contact" class="btn btn-outline">Get in touch</a>
-      </div>
+    <div id="work-layout" class="work-layout">
 
-      <!-- Featured card -->
-      <a href="arquivei.html" class="project-featured fade" style="display:grid;text-decoration:none;color:inherit;">
-        <div class="project-featured-thumb" style="display:flex;align-items:center;justify-content:center;padding:40px;background:var(--surface);">
-          <img src="images/[Principal Trial] Primeiros Passos.png" alt="Arquivei navigation redesign" style="max-width:100%;max-height:100%;object-fit:contain;display:block;" />
+      <aside id="work-rail" class="work-rail">
+        <div id="work-rail-inner" class="work-rail-inner">
+          <h2 id="work-section-title" class="work-rail-title">Selected works</h2>
+          <ol id="work-index" class="work-index">
+            <li id="work-index-item-1"><a id="work-index-link-1" class="active" href="#work-card-navigation"><span id="work-index-num-1" class="work-index-num">01</span>Navigation</a></li>
+            <li id="work-index-item-2"><a id="work-index-link-2" href="#work-card-listing"><span id="work-index-num-2" class="work-index-num">02</span>Listing experience</a></li>
+          </ol>
         </div>
-        <div class="project-featured-info">
-          <p class="project-featured-num">01 — Featured</p>
-          <h3 class="project-featured-title">Redefining Navigation for a Scalable SaaS Platform</h3>
-          <p class="project-featured-desc">Led the structural overhaul of Qive (former Arquivei)'s navigation — from design-led initiative through stakeholder alignment, usability validation, and progressive rollout. 70.4% CSAT post-launch.</p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <span class="tag">Information Architecture</span>
-            <span class="tag">UX Strategy</span>
-          </div>
-        </div>
-      </a>
+      </aside>
 
-      <!-- List -->
-      <div class="projects-list">
+      <div id="work-cards" class="work-cards">
 
-        <a href="case-2.html" class="project-row fade" style="grid-template-columns:56px 1fr 160px auto;text-decoration:none;color:inherit;">
-          <span class="project-num">02</span>
-          <div class="project-row-info">
-            <span class="project-row-title">Redesigning a Data-Heavy Listing Experience</span>
-            <span class="project-row-desc">Overhauled a complex list view used daily by 150,000+ business customers, balancing information density, operational clarity, and workflow efficiency.</span>
+        <a id="work-card-navigation" class="work-card fade" href="arquivei.html">
+          <div id="work-card-navigation-meta" class="work-card-meta">
+            <span id="work-card-navigation-category" class="work-card-category">Information architecture, UX strategy</span>
+            <span id="work-card-navigation-company" class="work-card-company">Qive (former Arquivei), 2021</span>
           </div>
-          <div style="overflow:hidden;border-radius:6px;border:1px solid var(--border);align-self:center;">
-            <img src="images/2 - hero.png" alt="Listing experience redesign — Qive (former Arquivei)" style="width:160px;height:120px;object-fit:cover;object-position:top left;display:block;" />
+          <div id="work-card-navigation-shot" class="work-card-shot">
+            <img id="work-card-navigation-img" src="images/[Principal Trial] Primeiros Passos.png" alt="Arquivei navigation redesign" />
           </div>
-          <div class="project-row-tags">
-            <span class="tag tag-neutral">Information Design</span>
-            <span class="tag tag-neutral">B2B SaaS</span>
+          <h3 id="work-card-navigation-title" class="work-card-title"><strong id="work-card-navigation-name">Navigation:</strong> Redefining navigation for a scalable SaaS platform. <span id="work-card-navigation-arrow" class="work-card-arrow" aria-hidden="true">→</span></h3>
+          <ul id="work-card-navigation-chips" class="work-chips">
+            <li id="work-card-navigation-chip-1" class="work-chip"><strong id="work-card-navigation-chip-1-value">70.4%</strong> CSAT post-launch</li>
+            <li id="work-card-navigation-chip-2" class="work-chip"><strong id="work-card-navigation-chip-2-value">100K+</strong> companies on the platform</li>
+          </ul>
+        </a>
+
+        <a id="work-card-listing" class="work-card fade" href="case-2.html">
+          <div id="work-card-listing-meta" class="work-card-meta">
+            <span id="work-card-listing-category" class="work-card-category">Information design, B2B SaaS</span>
+            <span id="work-card-listing-company" class="work-card-company">Qive (former Arquivei)</span>
           </div>
+          <div id="work-card-listing-shot" class="work-card-shot">
+            <img id="work-card-listing-img" src="images/2 - hero.png" alt="Listing experience redesign — Qive (former Arquivei)" />
+          </div>
+          <h3 id="work-card-listing-title" class="work-card-title"><strong id="work-card-listing-name">Listing experience:</strong> Turning a data-heavy list view into a scalable framework. <span id="work-card-listing-arrow" class="work-card-arrow" aria-hidden="true">→</span></h3>
+          <ul id="work-card-listing-chips" class="work-chips">
+            <li id="work-card-listing-chip-1" class="work-chip"><strong id="work-card-listing-chip-1-value">7</strong> listing modules standardized</li>
+            <li id="work-card-listing-chip-2" class="work-chip"><strong id="work-card-listing-chip-2-value">32</strong> microfeatures standardized</li>
+          </ul>
         </a>
 
       </div>
@@ -983,53 +869,52 @@
   </section>
 
 
-  <hr class="divider" />
+  <hr id="divider-2" class="divider" />
 
   <!-- SERVICES -->
   <section id="services">
-    <div class="container">
-      <div class="services-header fade">
-        <div>
-          <span class="label">Expertise</span>
-          <h2 class="section-title">How I work</h2>
+    <div id="services-container" class="container">
+      <div id="services-header" class="services-header fade">
+        <div id="services-div">
+          <h2 id="services-section-title" class="work-rail-title">How I work</h2>
         </div>
-        <p class="services-intro">I work end-to-end across the full product design process — from discovery and research through to interaction design, design systems, and implementation guidance. Always in close collaboration with product and engineering.</p>
+        <p id="services-intro" class="services-intro">I work end-to-end across the full product design process — from discovery and research through to interaction design, design systems, and implementation guidance. Always in close collaboration with product and engineering.</p>
       </div>
-      <div class="services-grid fade">
+      <div id="services-grid" class="services-grid fade">
 
-        <div class="service-card">
-          <p class="service-num">01</p>
-          <h3 class="service-title">Discovery &amp; Research</h3>
-          <p class="service-desc">I ground design decisions in evidence — not assumptions. I run research to surface real problems and define what success looks like before any UI work begins.</p>
-          <ul class="service-items">
-            <li>User interviews &amp; usability testing</li>
-            <li>Workflow &amp; task analysis</li>
-            <li>Journey mapping</li>
-            <li>Iterative validation</li>
+        <div id="services-service-card-1" class="service-card">
+          <p id="services-service-num-1" class="service-num">01</p>
+          <h3 id="services-service-title-1" class="service-title">Discovery &amp; Research</h3>
+          <p id="services-service-desc-1" class="service-desc">I ground design decisions in evidence — not assumptions. I run research to surface real problems and define what success looks like before any UI work begins.</p>
+          <ul id="services-service-items-1" class="service-items">
+            <li id="services-li-1">User interviews &amp; usability testing</li>
+            <li id="services-li-2">Workflow &amp; task analysis</li>
+            <li id="services-li-3">Journey mapping</li>
+            <li id="services-li-4">Iterative validation</li>
           </ul>
         </div>
 
-        <div class="service-card">
-          <p class="service-num">02</p>
-          <h3 class="service-title">Complex Workflow Design</h3>
-          <p class="service-desc">I work well with complexity — data-heavy interfaces, multi-step workflows, and systems that need to scale without breaking.</p>
-          <ul class="service-items">
-            <li>Navigation &amp; information architecture</li>
-            <li>Task flows &amp; operational UX</li>
-            <li>Data-dense enterprise interfaces</li>
-            <li>Design systems in Figma</li>
+        <div id="services-service-card-2" class="service-card">
+          <p id="services-service-num-2" class="service-num">02</p>
+          <h3 id="services-service-title-2" class="service-title">Complex Workflow Design</h3>
+          <p id="services-service-desc-2" class="service-desc">I work well with complexity — data-heavy interfaces, multi-step workflows, and systems that need to scale without breaking.</p>
+          <ul id="services-service-items-2" class="service-items">
+            <li id="services-li-5">Navigation &amp; information architecture</li>
+            <li id="services-li-6">Task flows &amp; operational UX</li>
+            <li id="services-li-7">Data-dense enterprise interfaces</li>
+            <li id="services-li-8">Design systems in Figma</li>
           </ul>
         </div>
 
-        <div class="service-card">
-          <p class="service-num">03</p>
-          <h3 class="service-title">Cross-functional Collaboration</h3>
-          <p class="service-desc">I facilitate the conversations that build shared understanding — between design, product, and engineering — and translate that alignment into design that everyone can move forward with.</p>
-          <ul class="service-items">
-            <li>Workshop facilitation</li>
-            <li>Stakeholder alignment</li>
-            <li>Product trade-off discussions</li>
-            <li>Implementation guidance &amp; specs</li>
+        <div id="services-service-card-3" class="service-card">
+          <p id="services-service-num-3" class="service-num">03</p>
+          <h3 id="services-service-title-3" class="service-title">Cross-functional Collaboration</h3>
+          <p id="services-service-desc-3" class="service-desc">I facilitate the conversations that build shared understanding — between design, product, and engineering — and translate that alignment into design that everyone can move forward with.</p>
+          <ul id="services-service-items-3" class="service-items">
+            <li id="services-li-9">Workshop facilitation</li>
+            <li id="services-li-10">Stakeholder alignment</li>
+            <li id="services-li-11">Product trade-off discussions</li>
+            <li id="services-li-12">Implementation guidance &amp; specs</li>
           </ul>
         </div>
 
@@ -1039,18 +924,19 @@
 
   <!-- CTA -->
   <section id="contact">
-    <div class="container">
-      <span class="cta-label fade">Contact</span>
-      <h2 class="cta-title fade">
-        Let's build something<br><em>worth using</em>
+    <div id="contact-container" class="container">
+      <span id="contact-cta-label" class="cta-label fade">Contact</span>
+      <h2 id="contact-cta-title" class="cta-title" data-animate="fade-up">
+        <span id="contact-span-1">Let's build something</span>
+        <span id="contact-span-2"><em id="contact-em">worth using</em></span>
       </h2>
-      <p class="cta-sub fade fade-d1">Open to full-time product design roles and strategic projects. Based in Tokyo — available globally.</p>
-      <div class="cta-actions fade fade-d2">
-        <a href="mailto:emi@nakamine.com.br" class="btn btn-white">
-          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+      <p id="contact-cta-sub" class="cta-sub fade fade-d1">Open to full-time product design roles and strategic projects. Based in Tokyo — available globally.</p>
+      <div id="contact-cta-actions" class="cta-actions fade fade-d2">
+        <a id="contact-btn-1" href="mailto:emi@nakamine.com.br" class="btn btn-white">
+          <svg id="contact-svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect id="contact-rect" x="2" y="4" width="20" height="16" rx="2"/><path id="contact-path" d="m2 7 10 7 10-7"/></svg>
           Send a message
         </a>
-        <a href="https://linkedin.com/in/ericaeminakamine" class="btn btn-white" target="_blank">View LinkedIn</a>
+        <a id="contact-btn-2" href="https://linkedin.com/in/ericaeminakamine" class="btn btn-white" target="_blank">View LinkedIn</a>
       </div>
     </div>
   </section>
@@ -1062,6 +948,17 @@
       { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
     );
     document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+
+    // Highlight the project currently on screen in the work index
+    const workCards = [...document.querySelectorAll('.work-card')];
+    const workLinks = [...document.querySelectorAll('.work-index a')];
+    const markWork = () => {
+      let current = 0;
+      workCards.forEach((card, i) => { if (card.getBoundingClientRect().top < innerHeight / 2) current = i; });
+      workLinks.forEach((link, i) => link.classList.toggle('active', i === current));
+    };
+    addEventListener('scroll', markWork, { passive: true });
+    markWork();
 
     // Hamburger menu
     const hamburger = document.getElementById('navHamburger');
