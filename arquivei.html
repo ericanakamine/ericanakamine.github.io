@@ -6,7 +6,9 @@
   <title>Qive (former Arquivei) — Navigation Redesign · Emi Nakamine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,400,0,1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="animations.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -32,7 +34,7 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: 16px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
@@ -41,35 +43,118 @@
     a { color: inherit; text-decoration: none; }
 
     /* ─── NAV ─── */
-    nav.site-nav {
+    nav {
       position: fixed;
       top: 0; left: 0; right: 0;
-      z-index: 100;
+      z-index: 1000;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 48px;
-      height: 64px;
-      background: rgba(247, 245, 242, 0.92);
+      padding: 12px clamp(20px, 5vw, 72px);
+      background: rgba(252, 252, 247, 0.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-lt);
     }
-    .nav-logo { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
-    .nav-links { display: flex; align-items: center; gap: 40px; list-style: none; }
-    .nav-links a { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0.01em; transition: color 0.2s; }
+
+    .nav-logo {
+      font: 600 16px / normal 'Inter', sans-serif;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font: 400 15px 'Inter', sans-serif;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
     .nav-links a:hover { color: var(--text); }
-    .nav-hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
-    .nav-hamburger span { display: block; width: 22px; height: 1.5px; background: var(--text); border-radius: 2px; transition: transform 0.22s ease, opacity 0.22s ease; }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
     .nav-hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(4.5px, 4.5px); }
     .nav-hamburger.open span:nth-child(2) { opacity: 0; }
     .nav-hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4.5px, -4.5px); }
-    .nav-mobile-menu { display: none; position: fixed; top: 64px; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--border); padding: 4px 24px 12px; z-index: 99; flex-direction: column; }
+
+    .nav-mobile-menu {
+      display: none;
+      position: fixed;
+      top: 64px; left: 0; right: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 4px 24px 12px;
+      z-index: 999;
+      flex-direction: column;
+    }
     .nav-mobile-menu.open { display: flex; }
-    .nav-mobile-link { padding: 15px 0; font-size: 16px; font-weight: 600; color: var(--text); border-bottom: 1px solid var(--border-lt); text-decoration: none; letter-spacing: -0.01em; }
+    .nav-mobile-link {
+      padding: 15px 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      border-bottom: 1px solid var(--border-lt);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
     .nav-mobile-link:last-child { border-bottom: none; }
-    .btn { display: inline-flex; align-items: center; gap: 8px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.18s; border: none; letter-spacing: 0.01em; }
-    .btn-primary { background: var(--violet); color: #fff; padding: 9px 20px; border-radius: var(--radius-sm); }
-    .btn-primary:hover { background: #0F3033; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font: 400 15px 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 13px 21px;
+      min-height: 46px;
+      color: var(--text);
+      background: transparent;
+    }
+
+    .btn-primary {
+      background: var(--violet);
+      color: #fff;
+      border-color: var(--violet);
+    }
+
+    .btn-primary:hover {
+      background: #2E2858;
+      border-color: #2E2858;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface);
+    }
 
     /* ─── CASE STUDY HERO ─── */
     .cs-hero {
@@ -162,6 +247,78 @@
       margin-bottom: 4px;
     }
     .cs-stat-label { font-size: 13px; color: var(--muted); font-weight: 400; line-height: 1.4; }
+
+    /* ─── CTA SECTION ─── */
+    #cta-footer {
+      background: var(--bg) !important;
+      padding: 80px 48px;
+      text-align: center;
+    }
+
+    .cta-footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .cta-footer-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted) !important;
+      margin-bottom: 24px;
+      display: block;
+    }
+
+    .cta-footer-title {
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 800;
+      color: var(--text) !important;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .cta-footer-title em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--muted);
+    }
+
+    .cta-footer-sub {
+      font-size: 15px;
+      color: var(--muted) !important;
+      margin-bottom: 40px;
+      line-height: 1.6;
+    }
+
+    .cta-footer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-white {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-white:hover {
+      background: var(--surface);
+      border-color: var(--muted);
+    }
 
     /* ─── MAIN LAYOUT ─── */
     .cs-layout {
@@ -336,25 +493,6 @@
     .cs-spacer-lg { height: 40px; }
 
     /* ─── FOOTER ─── */
-    .cs-footer {
-      background: #1A4245;
-      padding: 80px 48px;
-      text-align: center;
-    }
-    .cs-footer-inner { max-width: 1080px; margin: 0 auto; }
-    .cs-footer-kicker {
-      font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
-      text-transform: uppercase; color: rgba(255,255,255,0.3);
-      margin-bottom: 24px; display: block;
-    }
-    .cs-footer-title {
-      font-size: clamp(28px, 4vw, 48px); font-weight: 800;
-      color: #F7F5F2; letter-spacing: -0.03em; line-height: 1.1;
-      margin-bottom: 16px;
-    }
-    .cs-footer-title em { font-style: italic; font-weight: 300; color: rgba(247,245,242,0.4); }
-    .cs-footer-sub { font-size: 15px; color: rgba(247,245,242,0.55); margin-bottom: 40px; line-height: 1.6; }
-    .cs-footer-actions { display: flex; align-items: center; justify-content: center; gap: 12px; }
     .btn-white { background: transparent; color: rgba(247,245,242,0.85); border: 1px solid rgba(255,255,255,0.2); padding: 11px 22px; border-radius: var(--radius-sm); font-family: inherit; font-size: 13px; font-weight: 500; transition: all 0.18s; cursor: pointer; }
     .btn-white:hover { border-color: rgba(255,255,255,0.45); color: #F7F5F2; }
 
@@ -377,8 +515,7 @@
       .cs-content { padding: 40px 24px 0; }
       .cs-img-row { grid-template-columns: 1fr; }
       .cs-stat-highlight { grid-template-columns: 1fr; }
-      .cs-footer { padding: 60px 24px; }
-    }
+      }
   </style>
 </head>
 <body>
@@ -405,7 +542,7 @@
     <div class="cs-hero-inner">
       <div>
         <p class="cs-hero-kicker">Case Study · <a href="https://qive.com.br/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-decoration-color:currentColor;opacity:0.7;">Qive (former Arquivei)</a></p>
-        <h1 class="cs-hero-title">Redefining Navigation for a Scalable SaaS Platform</h1>
+        <h1 class="cs-hero-title" data-animate="animate-fade-up">Redefining Navigation for a Scalable SaaS Platform</h1>
         <p class="cs-hero-desc">Led the structural overhaul of Qive (former Arquivei)'s navigation — from design-led initiative through stakeholder alignment, usability validation, and progressive rollout.</p>
         <div class="cs-hero-meta-grid">
           <div class="cs-meta-item">
@@ -869,20 +1006,22 @@
   </div>
 
   <!-- FOOTER -->
-  <footer class="cs-footer">
-    <div class="cs-footer-inner">
-      <span class="cs-footer-kicker">What's next?</span>
-      <h2 class="cs-footer-title">Let's build something <em>worth using</em></h2>
-      <p class="cs-footer-sub">Open to full-time product design roles and strategic projects.<br>Based in Tokyo — available globally.</p>
-      <div class="cs-footer-actions">
-        <a href="mailto:emi@nakamine.com.br" class="btn-white">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:-2px;margin-right:6px"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+  <section id="cta-footer">
+    <div class="cta-footer-inner">
+      <span class="cta-footer-kicker">What's next?</span>
+      <h2 class="cta-footer-title">Let's build something <em>worth using</em></h2>
+      <p class="cta-footer-sub">Open to full-time product design roles and strategic projects.<br>Based in Tokyo — available globally.</p>
+      <div class="cta-footer-actions">
+        <a href="mailto:emi@nakamine.com.br" class="btn btn-white">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
           Send a message
         </a>
-        <a href="https://linkedin.com/in/ericaeminakamine" class="btn-white" target="_blank" rel="noopener">View LinkedIn</a>
+        <a href="https://linkedin.com/in/ericaeminakamine" class="btn btn-white" target="_blank" rel="noopener">View LinkedIn</a>
       </div>
     </div>
-  </footer>
+  </section>
+
+  <div id="footer-placeholder"></div>
 
   <script>
     function scrollToSection(id) {
@@ -946,5 +1085,7 @@
     });
   </script>
 
+<script src="animate-on-scroll.js"></script>
+  <script src="load-footer.js"></script>
 </body>
 </html>

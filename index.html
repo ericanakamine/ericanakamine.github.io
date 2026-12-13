@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,400,0,1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="animations.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -70,11 +71,11 @@
     nav {
       position: fixed;
       top: 0; left: 0; right: 0;
-      z-index: 100;
+      z-index: 1000;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 24px clamp(20px, 5vw, 72px);
+      padding: 12px clamp(20px, 5vw, 72px);
       background: rgba(252, 252, 247, 0.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-lt);
@@ -129,7 +130,7 @@
       background: var(--bg);
       border-bottom: 1px solid var(--border);
       padding: 4px 24px 12px;
-      z-index: 99;
+      z-index: 999;
       flex-direction: column;
     }
     .nav-mobile-menu.open { display: flex; }
@@ -160,17 +161,22 @@
     }
 
     .btn-primary {
-      border-color: var(--border);
-      color: var(--text);
+      background: var(--violet);
+      color: #fff;
+      border-color: var(--violet);
     }
+
     .btn-primary:hover {
-      background: var(--surface);
+      background: #2E2858;
+      border-color: #2E2858;
     }
 
     .btn-outline {
+      background: transparent;
       border-color: var(--border);
       color: var(--text);
     }
+
     .btn-outline:hover {
       background: var(--surface);
     }
@@ -214,8 +220,11 @@
     hr.divider {
       border: none;
       border-top: 1px solid var(--border);
-      max-width: 1080px;
-      margin: 0 auto;
+      width: 100vw;
+      margin-left: calc(-50vw + 50%);
+      margin-right: 0;
+      margin-top: 0;
+      margin-bottom: 0;
     }
 
     /* ─── HERO ─── */
@@ -714,21 +723,24 @@
     }
 
     .btn-connect {
-      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
+      gap: 10px;
+      font: 400 15px 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 13px 21px;
+      min-height: 46px;
+      color: var(--text);
       background: transparent;
-      color: rgba(247, 245, 242, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      padding: 11px 24px;
-      border-radius: var(--radius-sm);
-      transition: all 0.18s;
-      white-space: nowrap;
     }
-    .btn-connect:hover { border-color: rgba(255,255,255,0.4); color: #F7F5F2; }
+
+    .btn-connect:hover {
+      background: var(--surface);
+      border-color: var(--border);
+    }
 
     /* ─── CTA ─── */
     #contact {
@@ -788,28 +800,45 @@
     }
 
     .btn-white {
+      /* Normalize to match .btn base style */
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font: 400 15px 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 13px 21px;
+      min-height: 46px;
+      color: var(--text);
       background: transparent;
-      color: rgba(247,245,242,0.85);
-      border: 1px solid rgba(255,255,255,0.2);
-      padding: 11px 22px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
-      font-weight: 500;
-      transition: all 0.18s;
     }
-    .btn-white:hover { border-color: rgba(255,255,255,0.45); color: #F7F5F2; }
+
+    .btn-white:hover {
+      background: var(--surface);
+      border-color: var(--border);
+    }
 
     .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font: 400 15px 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 13px 21px;
+      min-height: 46px;
+      color: var(--text);
       background: transparent;
-      color: rgba(247,245,242,0.4);
-      border: 1px solid rgba(255,255,255,0.1);
-      padding: 11px 22px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
-      font-weight: 500;
-      transition: all 0.18s;
     }
-    .btn-ghost:hover { border-color: rgba(255,255,255,0.25); color: rgba(247,245,242,0.7); }
+
+    .btn-ghost:hover {
+      background: var(--surface);
+      border-color: var(--border);
+    }
 
     /* ─── FOOTER ─── */
     footer {
@@ -951,14 +980,14 @@
     <div class="hero-inner">
       <div class="hero-left-col">
         <h1 class="hero-headline">
-          <span>I turn complex</span>
-          <span>workflows into</span>
-          <span>clear <em>decisions.</em></span>
+          <span data-animate="animate-fade-up">I turn complex</span>
+          <span data-animate="animate-fade-up animate-fade-up--delay-1">workflows into</span>
+          <span data-animate="animate-fade-up animate-fade-up--delay-2">clear <em>decisions.</em></span>
         </h1>
       </div>
 
       <div class="hero-paragraphs">
-        <p>Tokyo-based product designer with 5+ years across B2B SaaS, fintech and AI-powered products. I lead UX and UI from research to delivery, turning workflows, user behavior and operational complexity into clearer product decisions.</p>
+        <p data-animate="animate-fade-up animate-fade-up--delay-3">Tokyo-based product designer with 5+ years across B2B SaaS, fintech and AI-powered products. I lead UX and UI from research to delivery, turning workflows, user behavior and operational complexity into clearer product decisions.</p>
       </div>
     </div>
 
@@ -972,7 +1001,7 @@
       <div class="work-header fade">
         <div>
           <span class="label">Work</span>
-          <h2 class="section-title">Selected projects</h2>
+          <h2 class="section-title" data-animate="animate-fade-up">Selected projects</h2>
         </div>
         <a href="#contact" class="btn btn-outline">Get in touch</a>
       </div>
@@ -1024,7 +1053,7 @@
       <div class="services-header fade">
         <div>
           <span class="label">Expertise</span>
-          <h2 class="section-title">How I work</h2>
+          <h2 class="section-title" data-animate="animate-fade-up">How I work</h2>
         </div>
         <p class="services-intro">I work end-to-end across the full product design process — from discovery and research through to interaction design, design systems, and implementation guidance. Always in close collaboration with product and engineering.</p>
       </div>
@@ -1116,5 +1145,7 @@
     });
   </script>
 
+  <script src="animate-on-scroll.js"></script>
+  <script src="load-footer.js"></script>
 </body>
 </html>
