@@ -900,7 +900,7 @@ nav.site-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display
 .page-about .life-label { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--violet-md); margin-bottom: 28px; display: block; }
 .page-about .life-photo { aspect-ratio: 3/4; border-radius: 8px; background: var(--surface); overflow: hidden; }
 .page-about .life-divider { border: none; border-top: 1px solid var(--border); margin-bottom: 28px; }
-.page-about .life-text { font-size: 15px; color: var(--muted); line-height: 1.7; max-width: 600px; }
+.page-about .life-text { font-size: 15px; color: var(--muted); line-height: 1.7; max-width: none; }
 .life-highlight { color: var(--violet); background: var(--violet-lt); padding: 1px 6px; border-radius: 3px; font-weight: 500; }
 
 @media (max-width: 960px) {
