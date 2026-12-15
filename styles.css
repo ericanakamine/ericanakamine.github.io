@@ -893,7 +893,7 @@ nav.site-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display
 .bio-meta { display: flex; flex-direction: column; gap: 16px; margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--border-lt); }
 .bio-meta-row { display: flex; gap: 16px; align-items: baseline; }
 .bio-meta-row--icons { align-items: center; }
-.bio-meta-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-lt); min-width: 80px; flex-shrink: 0; }
+.bio-meta-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-lt); width: 123px; min-width: 123px; flex-shrink: 0; }
 .bio-meta-value { font-size: 14px; color: var(--muted); }
 #snapshots { background: var(--bg); padding-top: 0; padding-bottom: 120px; padding-left: 48px; padding-right: 48px; }
 .page-about .life-block { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px; }
