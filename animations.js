@@ -1,6 +1,6 @@
 /*
-  Animações de texto reutilizáveis (ver animations.css).
-  Carregado no <head>, para o texto não piscar antes de animar.
+  Reusable text animations (see animations.css).
+  Loaded in <head> so text doesn't flash before it animates.
 */
 (() => {
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -10,8 +10,8 @@
 
   const COUNT_MS = 900;
 
-  // Conta de 0 até o número do elemento, mantendo prefixo e sufixo ("100K+", "70.4%").
-  // Textos sem número, como "Millions", ficam como estão.
+  // Counts from 0 up to the element's number, keeping its prefix and suffix ("150K+", "70.4%").
+  // Text without a number, such as "Millions", is left as is.
   function countUp(el) {
     const finalText = el.textContent;
     const match = finalText.trim().match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/);
@@ -25,7 +25,7 @@
     const frame = now => {
       start ??= now;
       const progress = Math.min((now - start) / COUNT_MS, 1);
-      const eased = 1 - Math.pow(1 - progress, 3); // desacelera no final
+      const eased = 1 - Math.pow(1 - progress, 3); // ease out at the end
       el.textContent = progress < 1
         ? prefix + (target * eased).toFixed(decimals) + suffix
         : finalText;
@@ -37,7 +37,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    // Cada elemento anima uma única vez, quando entra na tela
+    // Each element animates once, when it enters the viewport
     const observer = new IntersectionObserver(entries => {
       entries.forEach(({ isIntersecting, target }) => {
         if (!isIntersecting) return;
