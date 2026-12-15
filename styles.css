@@ -612,8 +612,9 @@ hr.divider {
   color: rgba(255,255,255,0.3);
   margin-bottom: 28px;
 }
-.cta-label::before,
-.cta-label::after {
+/* Only a left dash: shift the label left by half the dash plus gap (24px + 10px) so the text sits on the center line */
+.cta-label { position: relative; left: -17px; }
+.cta-label::before {
   content: '';
   display: block;
   width: 24px; height: 1px;
