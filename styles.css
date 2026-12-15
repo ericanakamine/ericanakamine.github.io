@@ -871,7 +871,6 @@ nav.site-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display
 }
 
 /* ─── Listing case only ─── */
-.page-listing .cs-hero-meta-grid { display: grid; grid-template-columns: 1fr; gap: 20px 32px; padding-top: 32px; border-top: 1px solid var(--border-lt); }
 .page-listing .cs-hero-visual img { width: 100%; display: block; object-fit: cover; object-position: top left; max-height: 380px; aspect-ratio: 1357 / 1017; }
 .page-listing .cs-stats-inner { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 960px) {
