@@ -2,3 +2,6 @@ node_modules
 /public/
 /docs/
 /.claude
+.DS_Store
+*.HEIC
+*.heic
