@@ -881,7 +881,7 @@ nav.site-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display
 /* ─── About page ─── */
 .page-about hr.divider { border: none; border-top: 1px solid var(--border); max-width: 1320px; margin: 0 auto; }
 .page-header { padding-top: 148px; padding-bottom: 80px; padding-left: 48px; padding-right: 48px; max-width: 1416px; margin: 0 auto; }
-.page-header-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end; }
+.page-header-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: end; }
 .page-title { font-size: clamp(40px, 5vw, 64px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.04; color: var(--text); }
 .page-title em { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 1.08em; }
 .page-intro { font-size: 17px; color: var(--muted); line-height: 1.75; }
@@ -900,7 +900,7 @@ nav.site-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display
 .page-about .life-label { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--violet-md); margin-bottom: 28px; display: block; }
 .page-about .life-photo { aspect-ratio: 3/4; border-radius: 8px; background: var(--surface); overflow: hidden; }
 .page-about .life-divider { border: none; border-top: 1px solid var(--border); margin-bottom: 28px; }
-.page-about .life-text { font-size: 15px; color: var(--muted); line-height: 1.7; max-width: 600px; }
+.page-about .life-text { font-size: 15px; color: var(--muted); line-height: 1.7; max-width: none; }
 .life-highlight { color: var(--violet); background: var(--violet-lt); padding: 1px 6px; border-radius: 3px; font-weight: 500; }
 
 @media (max-width: 960px) {
