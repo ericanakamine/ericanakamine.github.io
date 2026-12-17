@@ -1,8 +1,8 @@
 /*
   Reusable text animations (used together with animations.js).
 
-  data-animate="fade-up"   fades in while rising 8px over 200ms
-  data-delay="80"          kept in the markup but no longer staggers: everything appears together
+  data-animate="fade-up"   fades in while rising 10px over 600ms
+  data-delay="80"          optional delay, in ms
   data-animate="count"     counter (handled in animations.js)
 */
 
@@ -10,8 +10,9 @@
    so text is never hidden outside those cases. */
 .has-motion [data-animate="fade-up"] {
   opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 200ms ease-out, transform 200ms ease-out;
+  transform: translateY(10px);
+  transition: opacity 600ms ease-out, transform 600ms ease-out;
+  transition-delay: var(--delay, 0ms);
 }
 
 .has-motion [data-animate="fade-up"].is-visible {
