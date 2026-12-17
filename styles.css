@@ -930,12 +930,19 @@ nav.site-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display
 /* 44px tap area around the 36px icons */
 .bio-meta .social-link { position: relative; }
 .bio-meta .social-link::after { content: ''; position: absolute; inset: -4px; }
-#snapshots { background: var(--bg); padding-top: 0; padding-bottom: 120px; padding-left: 48px; padding-right: 48px; }
-.page-about .life-block { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px; }
+#snapshots { background: var(--bg); padding-top: 0; padding-bottom: 96px; padding-left: 48px; padding-right: 48px; }
+/* Beyond design: same container width; title and caption on the left (the 240px rail column),
+   four smaller photos in one row on the right */
+.page-about #bio { padding-bottom: 80px; }
+.page-about .life-block { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 64px; row-gap: 12px; grid-template-rows: auto 1fr; }
+.page-about .life-block > .work-rail-title { grid-column: 1; grid-row: 1; margin-bottom: 0; }
+.page-about .life-photos { grid-column: 2; grid-row: 1 / span 2; margin-bottom: 0; gap: 12px; }
+.page-about .life-block .life-divider { display: none; }
+.page-about .life-footer { grid-column: 1; grid-row: 2; align-self: start; }
 .page-about .life-label { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--violet-md); margin-bottom: 28px; display: block; }
 .page-about .life-photo { aspect-ratio: 3/4; border-radius: 8px; background: var(--surface); overflow: hidden; }
 .page-about .life-divider { border: none; border-top: 1px solid var(--border); margin-bottom: 28px; }
-.page-about .life-text { font-size: 15px; color: #4F4943; line-height: 1.7; max-width: none; }
+.page-about .life-text { font-size: 14px; color: var(--muted); line-height: 1.6; max-width: none; }
 .life-highlight { color: var(--violet); background: var(--violet-lt); padding: 1px 6px; border-radius: 3px; font-weight: 500; }
 
 @media (max-width: 960px) {
@@ -943,5 +950,8 @@ nav.site-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display
   .page-header-grid { grid-template-columns: 1fr; gap: 32px; }
   .bio-grid { grid-template-columns: 1fr; }
   .bio-photo-frame { aspect-ratio: 4/3; }
-  #snapshots { padding: 0 24px 80px; }
+  #snapshots { padding: 0 24px 64px; }
+  .page-about #bio { padding-bottom: 56px; }
+  .page-about .life-block { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: 24px; row-gap: 16px; }
+  .page-about .life-block > .work-rail-title, .page-about .life-photos, .page-about .life-footer { grid-column: 1; grid-row: auto; }
 }
