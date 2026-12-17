@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="animations.css" />
   <script src="animations.js"></script>
+  <script src="lightbox.js" defer></script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 </head>
@@ -68,7 +69,7 @@
         </div>
       </div>
       <div id="cs-hero-visual" class="cs-hero-visual">
-        <img id="img" src="images/listing-hero.webp" alt="Listing experience redesign — Qive (former Arquivei)" />
+        <img id="img" src="images/listing-hero-detail.webp" alt="Listing experience redesign — Qive (former Arquivei)" />
       </div>
     </div>
   </div>
@@ -224,7 +225,7 @@
         </div>
 
         <figure id="cs-problem-cs-img-wrap" class="cs-img-wrap">
-          <img loading="lazy" decoding="async" id="cs-problem-cs-img" src="images/listing-before.webp" alt="Before state — existing listing fragmentation across modules" class="cs-img" />
+          <img data-zoom loading="lazy" decoding="async" id="cs-problem-cs-img" src="images/listing-before.webp" alt="Before state — existing listing fragmentation across modules" class="cs-img" />
           <figcaption id="cs-problem-figcaption">Before — listing tables built independently across teams, each with different layouts and interaction patterns</figcaption>
         </figure>
       </div>
@@ -237,7 +238,7 @@
 
         <div id="cs-approach-cs-content-block" class="cs-content-block">
           <h3 id="cs-approach-cs-sub-heading" class="cs-sub-heading">The analysis focused on</h3>
-          <ul id="cs-approach-cs-list" class="cs-list">
+          <ul id="cs-approach-cs-list" class="cs-list cs-list--bullet">
             <li id="cs-approach-cs-list-item-1" class="cs-list-item">
               <svg id="cs-approach-cs-list-icon-1" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-approach-path-1" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Information density and column usage across modules
@@ -264,7 +265,7 @@
         </div>
 
         <figure id="cs-approach-cs-img-wrap" class="cs-img-wrap">
-          <img loading="lazy" decoding="async" id="cs-approach-cs-img" src="images/listing-mapping.webp" alt="Mapping exercise — listing patterns across modules" class="cs-img" />
+          <img data-zoom loading="lazy" decoding="async" id="cs-approach-cs-img" src="images/listing-mapping.webp" alt="Mapping exercise — listing patterns across modules" class="cs-img" />
           <figcaption id="cs-approach-figcaption">Mapping existing listing patterns — analyzing information density, filter usage, and interaction consistency across modules</figcaption>
         </figure>
 
@@ -286,7 +287,7 @@
 
         <div id="cs-decision-cs-content-block" class="cs-content-block">
           <h3 id="cs-decision-cs-sub-heading" class="cs-sub-heading">What the data revealed</h3>
-          <ul id="cs-decision-cs-list" class="cs-list">
+          <ul id="cs-decision-cs-list" class="cs-list cs-list--bullet">
             <li id="cs-decision-cs-list-item-1" class="cs-list-item">
               <svg id="cs-decision-cs-list-icon-1" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-decision-path-1" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               A limited set of filters represented the vast majority of user interactions
@@ -309,7 +310,7 @@
         <p id="cs-decision-cs-body-text-2" class="cs-body-text">This allowed us to separate content into three clear tiers: essential operational information, secondary contextual information, and rarely accessed data. The interface structure was then reorganized around those priorities — surfacing what matters most, without hiding what users occasionally need.</p>
 
 
-        <div id="cs-decision-cs-insight" class="cs-insight">
+        <div id="cs-decision-cs-insight" class="cs-insight cs-insight--highlight">
           <span id="cs-decision-cs-insight-label" class="cs-insight-label">Key insight</span>
           <ul id="cs-decision-ul">
             <li id="cs-decision-li-1">High-density interfaces require prioritization, not simplification alone</li>
@@ -356,7 +357,7 @@
         </div>
 
         <figure id="cs-final-cs-img-wrap" class="cs-img-wrap">
-          <img loading="lazy" decoding="async" id="cs-final-cs-img" src="images/listing-before-after.webp" alt="Before and after comparison of the NFe listing redesign, with annotated navigation, filter, and table layers" class="cs-img" />
+          <img data-zoom loading="lazy" decoding="async" id="cs-final-cs-img" src="images/listing-before-after-outline.webp" alt="Before and after comparison of the NFe listing redesign, with annotated navigation, filter, and table layers" class="cs-img" />
           <figcaption id="cs-final-figcaption">Before → After — the redesigned NFe listing view, with color-coded layers showing the three standardized structural components: navigation, filter &amp; search, and table</figcaption>
         </figure>
 
@@ -425,7 +426,7 @@
 
         <div id="cs-reflection-cs-content-block" class="cs-content-block">
           <h3 id="cs-reflection-cs-sub-heading" class="cs-sub-heading">Takeaways</h3>
-          <ul id="cs-reflection-cs-list" class="cs-list">
+          <ul id="cs-reflection-cs-list" class="cs-list cs-list--bullet">
             <li id="cs-reflection-cs-list-item-1" class="cs-list-item">
               <svg id="cs-reflection-cs-list-icon-1" class="cs-list-icon" viewBox="0 0 15 11" fill="none"><path id="cs-reflection-path-1" d="M1 5.3L5.3 9.6 13.6 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Data-heavy interfaces require clear prioritization strategies — not just more whitespace

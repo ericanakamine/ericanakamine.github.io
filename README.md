@@ -20,8 +20,13 @@ Keep images in `images/` as WebP, named in lowercase with hyphens (for example `
 
 All pages share `styles.css`. The home page is the source of truth: its styles come first, and the later sections add only what the case study and About pages need. Change tokens and shared components in the first section. Don't add a `<style>` block to a page.
 
-Section titles that mark a new topic use `.work-rail-title` (20px, weight 500), as in "Selected works".
+Section titles that mark a new topic use `.work-rail-title` (20px, weight 500), as in "Selected works". Inside a case study, section titles use `.cs-section-heading` (30px, weight 700), clearly above `.cs-sub-heading` (18px, weight 700).
+
+Every page shares one grid: content is at most `--page-max` (1320px) wide and starts at the same left edge as the nav (`--gutter`).
+
+Images with `data-zoom` open larger on click (`lightbox.js`).
 
 ## Design debt
 
-- **Home card covers are too small to read.** `.work-card-shot` uses `padding: 6%` and `object-fit: contain`, so full-page screenshots shrink inside a large grey box. Replace them with cropped detail images (planned).
+- **Home card covers** now fill the same frame (`object-fit: cover`, anchored top left), so both cards read at the same size. Purpose-made detail crops would still read better.
+- **Diagrams and test slides** inside the images (mapping, atomic research, handoff) still use their own fonts and colors. They need re-exporting from the source files with the site's type and palette.
