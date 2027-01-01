@@ -319,18 +319,17 @@
           <p>Two header levels → one.</p>
           <div class="cs-nav-compare">
             <figure>
-              <div class="cs-nav-mock" role="img" aria-label="Tested navigation: two header levels above a side menu">
-                <div class="cs-nav-bar"><span class="on">Principal</span><span>Fiscal</span><span>Financeiro</span><span>Compras</span><span>Personalizado</span></div>
-                <div class="cs-nav-bar cs-nav-bar--removed"><span>Painel Principal</span><span class="on">Documentos</span><span>Relatórios</span><span>+Dados</span><span>Produtividade</span></div>
-                <div class="cs-nav-body"><div class="cs-nav-side"><i></i><i></i><i></i><i></i></div><div class="cs-nav-page"></div></div>
-              </div>
+              <picture>
+                <source media="(max-width: 640px)" srcset="images/nav-testing-before-mobile.webp" width="1080" height="720">
+                <img data-zoom loading="lazy" decoding="async" src="images/nav-testing-before.webp" width="1600" height="720" alt="Tested prototype: a second header level with Meu painel, Documentos, Relatórios, +Dados and Produtividade, above the side menu">
+              </picture>
               <figcaption><strong>Before:</strong> two choices in the header, then the side menu.</figcaption>
             </figure>
             <figure>
-              <div class="cs-nav-mock" role="img" aria-label="Final navigation: one header level above a side menu">
-                <div class="cs-nav-bar cs-nav-bar--single"><span class="on">Geral</span><span>Fiscal</span><span>Financeiro</span><span>Compras</span></div>
-                <div class="cs-nav-body"><div class="cs-nav-side"><b>Documentos</b><span class="on">NF-e</span><span>NFS-e</span><span>CT-e</span></div><div class="cs-nav-page"></div></div>
-              </div>
+              <picture>
+                <source media="(max-width: 640px)" srcset="images/nav-testing-after-mobile.webp" width="1080" height="720">
+                <img data-zoom loading="lazy" decoding="async" src="images/nav-testing-after.webp" width="1600" height="720" alt="Final navigation: a single header level with Geral, Fiscal, Financeiro and Compras, above the side menu">
+              </picture>
               <figcaption><strong>After:</strong> one choice in the header, then the side menu.</figcaption>
             </figure>
           </div>
