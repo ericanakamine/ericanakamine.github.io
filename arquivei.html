@@ -287,64 +287,56 @@
       <!-- TESTING -->
       <hr id="cs-section-divider-4" class="cs-section-divider">
       <div id="cs-testing" class="cs-section-block fade">
-        <h2 id="cs-testing-cs-section-heading" class="cs-section-heading">Validating Before Building</h2>
-        <p id="cs-testing-cs-body-text-1" class="cs-body-text">Because the redesign introduced major structural changes, we <strong id="cs-testing-strong-1">validated the proposal through usability testing before implementation</strong>.</p>
-        <p id="cs-testing-cs-body-text-2" class="cs-body-text">Working with limited time and budget, participants were recruited using <strong id="cs-testing-strong-2">product usage data</strong> in partnership with the Customer Success team. The study included both <strong id="cs-testing-strong-3">SMB and Enterprise users</strong> representing core usage patterns.</p>
-        <p id="cs-testing-cs-body-text-3" class="cs-body-text">The prototype was built in Figma as a fully navigable experience. Instead of asking users to locate predefined features, <strong id="cs-testing-strong-4">tasks were framed around real goals</strong>:</p>
+        <h2 id="cs-testing-cs-section-heading" class="cs-section-heading">Testing</h2>
+        <p class="cs-body-text">We tested a navigable Figma prototype with SMB and Enterprise users to check whether the new navigation met their expectations and to find usability problems.</p>
 
-        <div id="cs-testing-cs-callout" class="cs-callout">
-          <strong id="cs-testing-strong-5">"What would you do to find the products you use most frequently?"</strong>
+        <div class="cs-content-block">
+          <h3 class="cs-sub-heading">What we bet</h3>
+          <p class="cs-body-text"><strong>Two header levels</strong> would organize a growing product in a logical way.</p>
         </div>
 
-        <p id="cs-testing-cs-body-text-4" class="cs-body-text">This helped uncover how users actually think about navigation, rather than measuring memorization.</p>
-
-        <figure id="cs-testing-cs-img-wrap-1" class="cs-img-wrap">
-          <img data-zoom loading="lazy" decoding="async" id="cs-testing-cs-img-1" src="images/nav-task-1.webp" alt="Example of task 1 from the usability study" class="cs-img" />
-          <figcaption id="cs-testing-figcaption-1">Task 1 from the usability study — goal-framed to surface user mental models, not test recall</figcaption>
-        </figure>
-
-        <div id="cs-testing-cs-content-block-1" class="cs-content-block">
-          <h3 id="cs-testing-cs-sub-heading-1" class="cs-sub-heading">What testing revealed</h3>
-          <p id="cs-testing-cs-body-text-5" class="cs-body-text">The results were <strong id="cs-testing-strong-6">uneven — and that unevenness was informative</strong>.</p>
-
-          <div id="cs-testing-cs-stat-highlight" class="cs-stat-highlight" style="grid-template-columns: 1fr 1fr 1fr;">
-            <div id="cs-testing-cs-stat-card-1" class="cs-stat-card">
-              <div id="cs-testing-cs-stat-card-value-1" class="cs-stat-card-value">75%</div>
-              <div id="cs-testing-cs-stat-card-label-1" class="cs-stat-card-label">completed document-related tasks without difficulty — visuals and labels worked</div>
-            </div>
-            <div id="cs-testing-cs-stat-card-2" class="cs-stat-card cs-stat-card--alert">
-              <div id="cs-testing-cs-stat-card-value-2" class="cs-stat-card-value">62.5%</div>
-              <div id="cs-testing-cs-stat-card-label-2" class="cs-stat-card-label">did not complete tasks involving features with more specific use cases</div>
-            </div>
-            <div id="cs-testing-cs-stat-card-3" class="cs-stat-card cs-stat-card--alert">
-              <div id="cs-testing-cs-stat-card-value-3" class="cs-stat-card-value">75%</div>
-              <div id="cs-testing-cs-stat-card-label-3" class="cs-stat-card-label">could not locate account settings — the most difficult task in the study</div>
-            </div>
-          </div>
-
-          <p id="cs-testing-cs-body-text-6" class="cs-body-text"><strong id="cs-testing-strong-7">The document layer held up</strong> — validating that the universal tab structure and labels resonated with users. The failures were concentrated in <strong id="cs-testing-strong-8">features with more specific use cases</strong>, where the 3-level depth created dead ends, and in account settings, which had <strong id="cs-testing-strong-9">no clear place in the proposed hierarchy</strong>.</p>
-        </div>
-
-        <div id="cs-testing-cs-content-block-2" class="cs-content-block">
-          <h3 id="cs-testing-cs-sub-heading-2" class="cs-sub-heading">From analysis to recommendations</h3>
-          <p id="cs-testing-cs-body-text-7" class="cs-body-text">To analyze results, we used the <strong id="cs-testing-strong-10">Atomic Research methodology</strong> — moving from <strong id="cs-testing-strong-11">observations → facts → insights → recommendations</strong>. This prevented the team from reacting to isolated usability moments and created a <strong id="cs-testing-strong-12">defensible rationale for every design decision</strong>.</p>
-
-          <figure id="cs-testing-cs-img-wrap-2" class="cs-img-wrap">
-            <img data-zoom loading="lazy" decoding="async" id="cs-testing-cs-img-2" src="images/nav-atomic-research.webp" alt="Atomic Research methodology diagram" class="cs-img" style="max-width: 480px; margin-left: auto; margin-right: auto;" />
-            <figcaption id="cs-testing-figcaption-2">Atomic Research framework used to structure test analysis — observations → facts → insights → recommendations</figcaption>
-          </figure>
-        </div>
-
-        <p id="cs-testing-cs-body-text-8" class="cs-body-text">The findings directly informed iterations: labels were rewritten using <strong id="cs-testing-strong-13">user language instead of product terminology</strong>, two navigation clusters were restructured, and <strong id="cs-testing-strong-14">navigation depth was reduced</strong> for high-frequency secondary tasks.</p>
-
-        <div id="cs-testing-cs-insight" class="cs-insight">
-          <span id="cs-testing-cs-insight-label" class="cs-insight-label">Key insight</span>
-          <ul id="cs-testing-ul">
-            <li id="cs-testing-li-1">Structural clarity is not enough if navigation depth creates friction</li>
-            <li id="cs-testing-li-2">Testing early prevented flawed hierarchy decisions from reaching production</li>
-            <li id="cs-testing-li-3">User language consistently outperformed internal product terminology</li>
+        <div class="cs-content-block">
+          <h3 class="cs-sub-heading">What we saw</h3>
+          <ul class="cs-list">
+            <li class="cs-list-item">
+              <svg class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span><strong>62.5%</strong> failed or struggled to reach more specific features</span>
+            </li>
+            <li class="cs-list-item">
+              <svg class="cs-list-icon cs-list-icon-x" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span><strong>75%</strong> failed or struggled to access account settings</span>
+            </li>
           </ul>
         </div>
+
+        <div class="cs-insight">
+          <span class="cs-insight-label">Key insight</span>
+          <p>It made sense on paper, not in use. Every extra level was one more choice, and people stopped to wonder where to click.</p>
+        </div>
+
+        <div class="cs-insight cs-insight--highlight">
+          <span class="cs-insight-label">What we changed</span>
+          <p>Two header levels → one.</p>
+          <div class="cs-nav-compare">
+            <figure>
+              <div class="cs-nav-mock" role="img" aria-label="Tested navigation: two header levels above a side menu">
+                <div class="cs-nav-bar"><span class="on">Principal</span><span>Fiscal</span><span>Financeiro</span><span>Compras</span><span>Personalizado</span></div>
+                <div class="cs-nav-bar cs-nav-bar--removed"><span>Painel Principal</span><span class="on">Documentos</span><span>Relatórios</span><span>+Dados</span><span>Produtividade</span></div>
+                <div class="cs-nav-body"><div class="cs-nav-side"><i></i><i></i><i></i><i></i></div><div class="cs-nav-page"></div></div>
+              </div>
+              <figcaption><strong>Before:</strong> two choices in the header, then the side menu.</figcaption>
+            </figure>
+            <figure>
+              <div class="cs-nav-mock" role="img" aria-label="Final navigation: one header level above a side menu">
+                <div class="cs-nav-bar cs-nav-bar--single"><span class="on">Geral</span><span>Fiscal</span><span>Financeiro</span><span>Compras</span></div>
+                <div class="cs-nav-body"><div class="cs-nav-side"><b>Documentos</b><span class="on">NF-e</span><span>NFS-e</span><span>CT-e</span></div><div class="cs-nav-page"></div></div>
+              </div>
+              <figcaption><strong>After:</strong> one choice in the header, then the side menu.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <p class="cs-body-text">Settings were a different story. The prototype had already moved them from three places to one, and <strong>people still couldn’t find them easily</strong>.</p>
       </div>
 
       <!-- FINAL DESIGN -->
