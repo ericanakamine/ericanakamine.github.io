@@ -1,4 +1,4 @@
-// Tokyo clock, grid toggle, current section.
+// Tokyo clock, grid toggle, current section, header hidden over the footer.
 {
   const root = document.documentElement;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -22,4 +22,7 @@
     addEventListener('scroll', mark, { passive: true }); mark();
   }
 
+  // the header leaves once the footer covers the lower 40% of the window, and returns on the way back up
+  const head = document.querySelector('.top'), foot = document.querySelector('.foot');
+  if (head && foot) new IntersectionObserver(([e]) => head.classList.toggle('away', e.isIntersecting), { rootMargin: '0px 0px -40% 0px' }).observe(foot);
 }

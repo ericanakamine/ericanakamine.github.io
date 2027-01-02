@@ -215,7 +215,7 @@ body {
   font: 400 17px/1.5 "Host Grotesk",Helvetica,Arial,sans-serif;
   letter-spacing: -.006em;
 }
-.small,.jump,[class^=l]:not(.lead,.lab,.list),.lab,[class^=m]:not(.more) {
+.small,.jump,[class^=l]:not(.lead,.list),[class^=m]:not(.more) {
   font-size: 14px;
   line-height: 1.4;
   letter-spacing: 0;
@@ -245,6 +245,11 @@ a:hover>.arw {
   top: 0;
   background: #fff;
   z-index: 50;
+  transition: transform .35s cubic-bezier(.2,.7,.1,1);
+}
+/* tucked away while the footer is on screen (site.js); comes back for keyboard focus */
+.top.away:not(:has(:focus-visible)) {
+  transform: translateY(-100%);
 }
 .name {
   grid-column: 1/5;
@@ -347,11 +352,6 @@ a:hover .shot img {
 }
 section {
   padding-top: clamp(96px,12.5vw,208px);
-}
-.lab {
-  grid-column: 1/5;
-  font-size: 15px;
-  align-self: start;
 }
 
 /* selected works: the original section's build on the 12 columns. Index 1-3, cards 5-12, on the text axis */
@@ -536,28 +536,6 @@ section {
   line-height: 1.35;
   max-width: 15em;
 }
-.big {
-  grid-column: 5/13;
-  font-size: clamp(32px,4.1vw,70px);
-  line-height: 1.04;
-  letter-spacing: -.042em;
-  margin-left: -.04em;
-}
-
-/* about */
-.bio .b1 {
-  grid-column: 5/9;
-}
-.bio .b2 {
-  grid-column: 9/13;
-}
-.bio p:not(.big) {
-  margin-top: clamp(32px,4vw,64px);
-}
-.bio .b3 {
-  margin-top: 24px!important;
-}
-
 /* case study */
 .ch h1 {
   font-size: clamp(36px,4.5vw,76px);
@@ -826,7 +804,7 @@ figcaption {
   .top nav button,.top .cta {
     display: none;
   }
-  .hero h1,.lead,.big,.lab,.rail,.body,.ch h1 {
+  .hero h1,.lead,.big,.rail,.body,.ch h1 {
     grid-column: 1/-1;
   }
   .hero h1 {
@@ -837,10 +815,6 @@ figcaption {
   }
   .hero .jump {
     display: none;
-  }
-  .lab {
-    position: static;
-    margin-bottom: 20px;
   }
   .hero .l1 {
     grid-column: 1/3;
@@ -856,12 +830,6 @@ figcaption {
   }
   .hero>.l1,.hero>.l2 {
     margin-bottom: 4px;
-  }
-  .bio .b1,.bio .b2 {
-    grid-column: 1/-1;
-  }
-  .bio .b2 {
-    margin-top: 20px!important;
   }
   .ch .l1 {
     grid-column: 1/-1;
@@ -926,14 +894,14 @@ figcaption {
 }
 
 /* details */
-.cs-solution-card-desc,.bio .b1,.bio .b2 {
+.cs-solution-card-desc {
   padding-right: 28px;
 }
 .hero.ch>.l1,.hero.ch>[class^=m] {
   align-self: start;
 }
 @media (max-width:800px) {
-  .cs-solution-card-desc,.bio .b1,.bio .b2 {
+  .cs-solution-card-desc {
     padding-right: 0;
   }
 }
@@ -942,9 +910,6 @@ figcaption {
 }
 .shot-arquivei img,.trio-arquivei .t1 img,.trio-arquivei .t2 img,.trio-arquivei .t3 img {
   clip-path: inset(4px 0 0 4px round var(--r-window) 0 0 0);
-}
-.lab h2 {
-  font-size: inherit;
 }
 .case h3 {
   text-wrap: wrap;
@@ -1023,13 +988,13 @@ figcaption {
   --outline: #fff;
   --words: var(--ink);
 }
-.p-home .top {
+.p-home .top,.p-about .top {
   position: fixed;
   left: 0;
   right: 0;
-  transition: background .25s;
+  transition: background .25s,transform .35s cubic-bezier(.2,.7,.1,1);
 }
-.p-home .top.over {
+.p-home .top.over,.p-about .top.over {
   background: transparent;
   color: var(--words);
 }
@@ -1218,15 +1183,35 @@ figcaption {
   margin: 0;
 }
 
-/* About opening: portrait on columns 1 to 3, text and facts beside it */
+/* About opening: the home page's moving name as the ground, with the portrait on columns 1 to 3 and the text beside it.
+   The title is one step above the lead and the Approach statement, not a poster. */
+.sky.open {
+  --h: 600px;
+}
 .me {
-  grid-template-rows: auto auto 1fr;
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding-top: 112px;
+  grid-template-rows: auto 1fr;
+  pointer-events: none;
+}
+.me h1 {
+  grid-column: 5/13;
+  font-size: clamp(34px,3.35vw,48px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+.me .lead {
+  grid-column: 5/12;
+  margin-top: 20px;
 }
 .face {
   grid-column: 1/4;
-  grid-row: 1/4;
-  margin-top: clamp(6px,.75vw,12px);
-  aspect-ratio: 3/4;
+  grid-row: 1/3;
+  align-self: start;
+  height: 440px;
   overflow: hidden;
 }
 .face img {
@@ -1237,21 +1222,61 @@ figcaption {
   transform: scale(1.2);
   transform-origin: 50% 76%;
 }
+
+/* facts: one row on the same columns as the footer, labels as on the work cards */
 .facts {
-  grid-column: 5/13;
-  align-self: end;
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 24px var(--g);
-  margin-top: clamp(40px,4vw,64px);
-  font-size: 14px;
-  line-height: 1.4;
+  padding-top: 40px;
+  row-gap: 28px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.facts div {
+  grid-column: span 2;
+}
+.facts div:nth-child(-n+2) {
+  grid-column: span 4;
 }
 .facts dt {
-  color: var(--grey);
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--teal2);
 }
 .facts a:hover {
   color: var(--teal2);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Approach: the Selected works build, title column with its rule and the text on column 5 */
+.bio .list {
+  gap: 40px;
+}
+.big {
+  font-size: clamp(26px,2.5vw,36px);
+  line-height: 1.18;
+  letter-spacing: -.03em;
+}
+.bio-text {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 24px var(--g);
+}
+.bio-text p {
+  max-width: 30em;
+  padding-right: 16px;
+}
+/* the long paragraph fills the second column, so the first and third stack without a gap */
+.bio-text p:nth-child(2) {
+  grid-column: 2;
+  grid-row: 1/3;
+}
+.photos {
+  padding-top: 0;
+  margin-bottom: 96px;
 }
 
 /* About: photos pass in one line, standing on the same base. hero.js repeats the row and starts it; without it the row scrolls by hand */
@@ -1297,54 +1322,17 @@ figcaption {
   }
 }
 
-/* end of every page: call to action, footer, then the moving name again as a low strip */
-.call {
-  margin-top: clamp(96px,12.5vw,208px);
-  scroll-margin-top: -36px;
-  min-height: min(86svh,860px);
-  padding: 96px var(--m);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(36px,4vw,64px);
+/* end of every page: footer on the site green, then the moving name again as a low strip */
+.foot {
+  scroll-margin-top: -96px;
   background: var(--teal);
   color: #fff;
-  text-align: center;
 }
-.call h2 {
-  font-size: clamp(46px,8.4vw,148px);
-  font-weight: 400;
-  line-height: .95;
-  letter-spacing: -.052em;
-  text-wrap: balance;
-}
-.acts {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 20px 32px;
-}
-.send {
-  display: inline-flex;
-  align-items: center;
-  min-height: 56px;
-  padding: 0 28px;
-  background: #fff;
-  color: var(--ink);
-  font-weight: 600;
-  white-space: nowrap;
-  transition: background .2s;
-}
-.send:hover {
-  background: var(--sky);
-}
-.call .u:hover {
-  color: var(--sky);
-}
-.call :focus-visible {
+.foot :focus-visible {
   outline-color: #fff;
+}
+.foot .sky :focus-visible {
+  outline-color: var(--words);
 }
 .foot-top {
   padding-top: clamp(48px,5vw,80px);
@@ -1364,41 +1352,51 @@ figcaption {
 .foot-nav a {
   display: block;
   padding: 10px 0 12px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid rgba(255,255,255,.22);
   font-size: clamp(28px,2.9vw,42px);
   line-height: 1.12;
   letter-spacing: -.04em;
   transition: color .2s;
 }
 .foot-nav a:hover {
-  color: var(--teal2);
+  color: var(--sky);
 }
-.foot-data {
-  grid-column: 9/11;
-  font-size: 15px;
-  line-height: 1.6;
+.foot-links {
+  grid-column: 9/13;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-self: start;
+  gap: 4px 36px;
 }
-.foot-net {
-  grid-column: 11/13;
+.foot-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  margin-top: -10px;
+  transition: color .2s;
 }
-.foot-data span {
-  color: var(--grey);
-  font-size: 14px;
+.foot-links svg {
+  width: 12px;
+  height: 12px;
+  transition: transform .3s;
 }
-.foot-data a:hover {
-  color: var(--teal2);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.foot-links a:hover {
+  color: var(--sky);
+}
+.foot-links a:hover svg {
+  transform: translate(2px,-2px);
 }
 .foot-end {
   font-size: 14px;
   line-height: 1.4;
-  color: var(--grey);
+  color: var(--sky);
   padding-bottom: 24px;
   align-items: end;
 }
 .foot-end a {
-  color: var(--ink);
+  color: #fff;
 }
 .foot-end p {
   grid-column: 1/5;
@@ -1423,26 +1421,22 @@ figcaption {
 
 /* --zoom pushes the top and bottom lines of the letters out of the strip */
 @media (max-width:1100px) {
-  .foot-data,.foot-net {
-    grid-column: 9/13;
+  .foot-links {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    grid-column: 10/13;
   }
-  .foot-net {
-    grid-row: 2;
-    margin-top: 24px;
+  .foot-links a {
+    margin: 0;
   }
-  .foot-nav,.foot-say {
-    grid-row: 1/span 2;
-  }
-  .foot-nav {
-    align-self: start;
-  }
-  .foot-top {
-    grid-template-rows: auto 1fr;
+  .foot-links a:first-child {
+    margin-top: -10px;
   }
 }
 @media (max-width:1100px) {
-  .facts {
-    grid-template-columns: 1fr 1fr;
+  .facts div:nth-child(n) {
+    grid-column: span 6;
   }
 }
 @media (max-width:960px) {
@@ -1451,17 +1445,52 @@ figcaption {
   }
 }
 @media (max-width:800px) {
+  .sky.open {
+    --h: 620px;
+  }
   .me {
-    grid-template-rows: none;
+    padding-top: 92px;
+    grid-template-rows: auto auto 1fr;
+  }
+  .me h1,.me .lead {
+    grid-column: 1/-1;
+  }
+  .me .lead {
+    margin-top: 14px;
   }
   .face {
-    grid-column: 1/4;
+    grid-column: 1/3;
     grid-row: auto;
-    margin-top: 36px;
+    align-self: end;
+    width: 100%;
+    max-width: 190px;
+    height: auto;
+    aspect-ratio: 3/4;
+    margin-bottom: 24px;
   }
-  .facts {
-    grid-column: 1/-1;
-    margin-top: 28px;
+  .facts div:nth-child(n) {
+    grid-column: span 2;
+  }
+  .bio .side-index {
+    border: 0;
+    margin: 0;
+    padding: 72px 0 0;
+  }
+  .bio .side-index h2 {
+    margin: 0;
+  }
+  .bio .list {
+    gap: 28px;
+    padding-top: 20px;
+  }
+  .bio-text {
+    display: block;
+  }
+  .bio-text p+p {
+    margin-top: 24px;
+  }
+  .bio-text p {
+    padding-right: 0;
   }
   .top {
     display: flex;
@@ -1491,14 +1520,14 @@ figcaption {
   .foot-nav {
     margin-top: 28px;
   }
-  .foot-data {
-    grid-column: 1/4;
-    grid-row: auto;
-    margin-top: 28px;
-  }
-  .foot-net {
+  .foot-links {
     grid-column: 1/-1;
-    margin-top: 16px;
+    flex-direction: row;
+    gap: 4px 28px;
+    margin-top: 32px;
+  }
+  .foot-links a:first-child {
+    margin-top: 0;
   }
   .intro .jump {
     grid-column: 1/-1;
@@ -1542,7 +1571,7 @@ figcaption {
   }
 }
 @media (scripting:none) {
-  .p-home .top.over {
+  .p-home .top.over,.p-about .top.over {
     background: #fff;
   }
 }
