@@ -42,6 +42,44 @@
     stop.hidden = false;
     stop.addEventListener('click', () => { stopped = !stopped; stop.textContent = stopped ? 'Play' : 'Pause'; run(); });
   }
+  // home: a small scroll down from the opening carries the page to the introduction; scrolling up stays free
+  const open = document.querySelector('.sky:not(.end)');
+  if (open && !still) {
+    const end = () => Math.round(open.getBoundingClientRect().bottom + scrollY - nav.offsetHeight);
+    const before = () => scrollY < end() - 2;
+    let going = false, last = 0, landed = 0, from = null;
+    const go = () => {
+      if (going) return;
+      going = true;
+      const y = scrollY, far = end() - y, t0 = performance.now(), ms = 450 + 450 * Math.min(1, far / innerHeight);
+      const step = t => {
+        const p = Math.min(1, Math.max(0, (t - t0) / ms)), e = p < .5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2;
+        scrollTo({ top: y + far * e, behavior: 'instant' });
+        if (p < 1) requestAnimationFrame(step); else { going = false; last = landed = performance.now(); }
+      };
+      requestAnimationFrame(step);
+    };
+    addEventListener('wheel', e => {
+      if (e.ctrlKey) return;
+      if (going) { e.preventDefault(); return; }
+      // what is left of the same trackpad swipe must not push past the introduction; held for 0.8s at most
+      if (e.deltaY > 0 && last && e.timeStamp - last < 140 && e.timeStamp - landed < 800) { last = e.timeStamp; e.preventDefault(); return; }
+      last = 0;
+      if (e.deltaY > 0 && e.deltaY > Math.abs(e.deltaX) && before()) { e.preventDefault(); go(); }
+    }, { passive: false });
+    addEventListener('touchstart', e => { from = e.touches.length === 1 && before() ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+    addEventListener('touchmove', e => {
+      if (going) { if (e.cancelable) e.preventDefault(); return; }
+      if (!from || e.touches.length > 1) return;
+      const up = from[1] - e.touches[0].clientY, side = Math.abs(from[0] - e.touches[0].clientX);
+      if (up > 4 && up > side && e.cancelable) { e.preventDefault(); from = null; go(); }
+    }, { passive: false });
+    addEventListener('keydown', e => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || !['ArrowDown', 'PageDown', ' '].includes(e.key)) return;
+      if (e.key === ' ' && e.target.closest('button, a')) return;
+      if (going || before()) { e.preventDefault(); go(); }
+    });
+  }
   const photos = document.querySelector('.photos');
   if (photos && !still) {
     const row = photos.querySelector('.photos-row'), stop = photos.querySelector('.pause');
