@@ -29,7 +29,7 @@ All pages share `styles.css`. It starts with the base (reset, grid, numbered tag
 - **Colour:** white page, `--ink` text, `--grey` labels, brand teals `--teal` and `--teal2`, `--tint` behind impact numbers.
 - **Corners:** surfaces, photos and image frames are square. Outlined labels (case tag, result chips) use `--r-label` (3px) and product windows use `--r-window` (6px). Only the small status dots are round.
 - **Screenshots:** every product screen sits on the same flat ground, `--stage`. Never put a photo behind a screenshot.
-- **Portrait:** only on the About page, square, on columns 9 to 12 (`.portrait`). It is a placeholder until the image is ready.
+- **Portrait:** only on the About page, 3:2, on columns 8 to 12 (`.portrait`). It is a placeholder until the image is ready.
 - **Photos on About** (`.photos`): one moving line, full width, no text. Add a photo inside `.photos-row`; `hero.js` repeats the row, and the Pause button stops it.
 
 Each case study opens with three views (before, after, the work in between), then the `CS 01/02` tag above its impact numbers.
