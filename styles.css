@@ -1360,9 +1360,10 @@ figcaption {
   grid-column: 2;
   grid-row: 1/3;
 }
+/* the space down to the footer is the same as between photos */
 .photos {
   padding-top: 0;
-  margin-bottom: 96px;
+  margin-bottom: var(--g);
 }
 
 /* About: photos pass in one line, standing on the same base. hero.js repeats the row and starts it; without it the row scrolls by hand */
