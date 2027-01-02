@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="About Emi Nakamine, a Tokyo-based senior product designer with a background in architecture and 5+ years in B2B SaaS." />
+  <meta name="description" content="About Emi Nakamine, a Tokyo-based senior product designer with a background in architecture and 6+ years in B2B SaaS." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="About — Emi Nakamine" />
-  <meta property="og:description" content="About Emi Nakamine, a Tokyo-based senior product designer with a background in architecture and 5+ years in B2B SaaS." />
+  <meta property="og:description" content="About Emi Nakamine, a Tokyo-based senior product designer with a background in architecture and 6+ years in B2B SaaS." />
   <meta property="og:url" content="https://emi.nakamine.com.br/about.html" />
   <meta property="og:image" content="https://emi.nakamine.com.br/images/emi-nakamine.webp" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -15,156 +15,58 @@
   <title>About — Emi Nakamine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="animations.css" />
-  <script src="animations.js"></script>
+  <script src="site.js" defer></script>
+  <script src="hero.js" defer></script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 </head>
-<body id="body" class="page-about">
+<body class="p-about">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top g">
+  <a class="name" href="index.html"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true" ><path d="M17 32H47A15 15 0 1 0 42.6 42.6" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Emi Nakamine</a>
+  <nav aria-label="Main"><a href="index.html#work">Work</a><a href="about.html" class="on" aria-current="page">About</a></nav>
+  <a class="cta u" href="#contact">Get in touch</a>
+</header>
 
-  <!-- NAV -->
-  <nav id="nav">
-    <a id="nav-logo" href="index.html" class="nav-logo">Emi Nakamine</a>
-    <ul id="nav-links" class="nav-links">
-      <li id="nav-li-1"><a id="nav-a-1" href="index.html#work">Work</a></li>
-      <li id="nav-li-2"><a id="nav-a-2" href="about.html" class="active" aria-current="page">About</a></li>
-    </ul>
-    <a id="nav-btn" href="index.html#contact" class="btn btn-primary nav-cta-btn">Get in touch</a>
-    <button class="nav-hamburger" id="navHamburger" aria-label="Menu" aria-expanded="false">
-      <span id="navHamburger-span-1"></span><span id="navHamburger-span-2"></span><span id="navHamburger-span-3"></span>
-    </button>
-  </nav>
-  <div class="nav-mobile-menu" id="navMobileMenu" aria-hidden="true">
-    <a id="navMobileMenu-nav-mobile-link-1" href="index.html#work" class="nav-mobile-link">Work</a>
-    <a id="navMobileMenu-nav-mobile-link-2" href="about.html" class="nav-mobile-link active" aria-current="page">About</a>
+<main id="main">
+
+<section class="hero me g">
+  <h1>Hi, I am Emi.</h1>
+  <p class="lead">I'm a Senior Product Designer living in Tokyo. I come from architecture and urbanism, and for 6+ years I've been making complex B2B SaaS platforms easier to use.</p>
+  <figure class="face"><img width="1200" height="896" src="images/emi-nakamine.webp" alt="Emi Nakamine sitting in front of a glass wall with the sea behind"></figure>
+  <dl class="facts"><div><dt>Based</dt><dd>Tokyo, Japan</dd></div><div><dt>Languages</dt><dd>Portuguese (native)<br>English (professional)<br>Japanese JLPT N2</dd></div><div><dt>Contact</dt><dd><a href="mailto:emi@nakamine.com.br">emi@nakamine.com.br</a></dd></div><div><dt>Links</dt><dd><a href="https://linkedin.com/in/ericaeminakamine" target="_blank" rel="noopener">LinkedIn</a><br><a href="https://dribbble.com/eminakamine" target="_blank" rel="noopener">Dribbble</a></dd></div></dl>
+</section>
+<section class="bio g"><h2 class="lab">Approach</h2><p class="big">My architecture training gave me a systems-first perspective — I think in structures, constraints, and flows before I think in screens.</p><p class="b1">That carries directly into how I approach enterprise product design, where the real challenge is rarely visual: it's organizational, informational, and embedded in how people actually work.</p><p class="b2">Over the past 6+ years, I've designed core features for platforms processing millions of fiscal transactions, enterprise document intelligence tools, and supplier networks used by millions of businesses. I work end-to-end: from research and discovery through to interaction design, design systems, and implementation guidance — always in close collaboration with product and engineering.</p><p class="b1 b3">I help teams face ambiguous, high-stakes problems — bringing structure to uncertainty and translating messy requirements into design decisions grounded in evidence.</p></section>
+<section class="photos" aria-label="Photos from life outside work">
+  <div class="photos-row"><img width="1200" height="1600" loading="lazy" src="images/life-tokyo.webp" alt="Tokyo"><img width="1600" height="1200" loading="lazy" src="images/life-cooking.webp" alt="Cooking"><img width="1200" height="1600" loading="lazy" src="images/life-workout.webp" alt="Working out"><img width="1200" height="1600" loading="lazy" src="images/life-dog.webp" alt="My dog peeking out from under a blanket"></div>
+  <button class="pause" type="button" hidden>Pause</button>
+</section>
+</main>
+
+<section id="contact" class="call">
+  <h2>Let's build something worth using</h2>
+  <p class="acts"><a class="send" href="mailto:emi@nakamine.com.br">Send a message</a> <a class="u" href="https://linkedin.com/in/ericaeminakamine" target="_blank" rel="noopener">View LinkedIn</a></p>
+</section>
+
+<footer class="foot">
+  <div class="foot-top g">
+    <p class="foot-say">Open to full-time product design roles and strategic projects. Based in Tokyo&nbsp;— available globally.</p>
+    <nav class="foot-nav" aria-label="Footer"><a href="index.html">Home</a><a href="index.html#work">Work</a><a href="about.html" aria-current="page">About</a><a href="#contact">Get in touch</a></nav>
+    <p class="foot-data"><span>Email</span><br><a href="mailto:emi@nakamine.com.br">emi@nakamine.com.br</a></p>
+    <p class="foot-data foot-net"><span>Links</span><br><a href="https://linkedin.com/in/ericaeminakamine" target="_blank" rel="noopener">LinkedIn</a><br><a href="https://dribbble.com/eminakamine" target="_blank" rel="noopener">Dribbble</a></p>
   </div>
-
-  <!-- PAGE HEADER -->
-  <div id="page-header" class="page-header">
-    <div id="page-header-grid" class="page-header-grid">
-      <div id="div" class="fade">
-        <h1 id="page-title" class="page-title">Designing systems that <em id="em">actually make sense</em></h1>
-      </div>
-      <p id="page-intro" class="page-intro fade fade-d1">I'm a Senior Product Designer based in Tokyo, with a background in architecture and urbanism and 5 years of experience designing for complex B2B SaaS platforms.</p>
-    </div>
+  <div class="foot-end g">
+    <p>Tokyo, Japan <span data-clock class="num">JST</span></p>
+    <p><a class="u" href="#top">Back to top</a></p>
+    <p>© 2027 Emi Nakamine</p>
   </div>
+  <div class="sky end" style="--turn:9750"><div class="scene"><div class="belt"><svg viewBox="0 -12 9750 1024" aria-hidden="true"><path transform="translate(20 0)" d="M0 0H640V230H240V385H600V615H240V770H640V1000H0Z"/><path transform="translate(750 0)" d="M0 0H290L480 440 670 0H960V1000H730V470L570 830H390L230 470V1000H0Z"/><path transform="translate(1800 0)" d="M0 0H240V1000H0Z"/><path transform="translate(2520 0)" d="M0 0H260L580 540V0H820V1000H560L240 460V1000H0Z"/><path transform="translate(3430 0)" d="M310 0H590L900 1000H640L588 815H312L260 1000H0ZM372 600H528L450 320Z"/><path transform="translate(4420 0)" d="M0 0H240V390L510 0H800L470 460 840 1000H545L315 650 240 750V1000H0Z"/><path transform="translate(5350 0)" d="M310 0H590L900 1000H640L588 815H312L260 1000H0ZM372 600H528L450 320Z"/><path transform="translate(6340 0)" d="M0 0H290L480 440 670 0H960V1000H730V470L570 830H390L230 470V1000H0Z"/><path transform="translate(7390 0)" d="M0 0H240V1000H0Z"/><path transform="translate(7720 0)" d="M0 0H260L580 540V0H820V1000H560L240 460V1000H0Z"/><path transform="translate(8630 0)" d="M0 0H640V230H240V385H600V615H240V770H640V1000H0Z"/></svg><svg viewBox="0 -12 9750 1024" aria-hidden="true"><path transform="translate(20 0)" d="M0 0H640V230H240V385H600V615H240V770H640V1000H0Z"/><path transform="translate(750 0)" d="M0 0H290L480 440 670 0H960V1000H730V470L570 830H390L230 470V1000H0Z"/><path transform="translate(1800 0)" d="M0 0H240V1000H0Z"/><path transform="translate(2520 0)" d="M0 0H260L580 540V0H820V1000H560L240 460V1000H0Z"/><path transform="translate(3430 0)" d="M310 0H590L900 1000H640L588 815H312L260 1000H0ZM372 600H528L450 320Z"/><path transform="translate(4420 0)" d="M0 0H240V390L510 0H800L470 460 840 1000H545L315 650 240 750V1000H0Z"/><path transform="translate(5350 0)" d="M310 0H590L900 1000H640L588 815H312L260 1000H0ZM372 600H528L450 320Z"/><path transform="translate(6340 0)" d="M0 0H290L480 440 670 0H960V1000H730V470L570 830H390L230 470V1000H0Z"/><path transform="translate(7390 0)" d="M0 0H240V1000H0Z"/><path transform="translate(7720 0)" d="M0 0H260L580 540V0H820V1000H560L240 460V1000H0Z"/><path transform="translate(8630 0)" d="M0 0H640V230H240V385H600V615H240V770H640V1000H0Z"/></svg></div></div><button class="pause" type="button" hidden>Pause</button></div>
+</footer>
 
-  <!-- BIO -->
-  <section id="bio">
-    <div id="bio-container" class="container">
-      <div id="bio-grid" class="bio-grid">
-
-        <div id="bio-photo-frame" class="bio-photo-frame fade">
-          <img id="bio-img" src="images/emi-nakamine.webp" alt="Emi Nakamine" style="width:100%;height:100%;object-fit:cover;display:block;" />
-        </div>
-
-        <div id="bio-div-1" class="fade fade-d1">
-          <p id="bio-text-1" class="bio-text">My architecture training gave me a systems-first perspective — I think in structures, constraints, and flows before I think in screens. That carries directly into how I approach enterprise product design, where the real challenge is rarely visual: it's organizational, informational, and embedded in how people actually work.</p>
-          <p id="bio-text-2" class="bio-text">Over the past 5 years, I've designed core features for platforms processing millions of fiscal transactions, enterprise document intelligence tools, and supplier networks used by millions of businesses. I work end-to-end: from research and discovery through to interaction design, design systems, and implementation guidance — always in close collaboration with product and engineering.</p>
-          <p id="bio-text-3" class="bio-text">I help teams face ambiguous, high-stakes problems — bringing structure to uncertainty and translating messy requirements into design decisions grounded in evidence.</p>
-
-          <div id="bio-meta" class="bio-meta">
-            <div id="bio-meta-row-1" class="bio-meta-row">
-              <span id="bio-meta-label-1" class="bio-meta-label">Based</span>
-              <span id="bio-meta-value-1" class="bio-meta-value">Tokyo, Japan</span>
-            </div>
-            <div id="bio-meta-row-2" class="bio-meta-row">
-              <span id="bio-meta-label-2" class="bio-meta-label">Languages</span>
-              <span id="bio-meta-value-2" class="bio-meta-value">Portuguese (native) · English (professional) · Japanese JLPT N2</span>
-            </div>
-            <div id="bio-meta-row-3" class="bio-meta-row">
-              <span id="bio-meta-label-3" class="bio-meta-label">Background</span>
-              <span id="bio-meta-value-3" class="bio-meta-value">M.Sc Architecture & Urbanism, University of São Paulo</span>
-            </div>
-            <div id="bio-meta-row-4" class="bio-meta-row">
-              <span id="bio-meta-label-4" class="bio-meta-label">Contact</span>
-              <span id="bio-meta-value-4" class="bio-meta-value"><a id="bio-a" href="mailto:emi@nakamine.com.br" style="color: var(--violet-md);">emi@nakamine.com.br</a></span>
-            </div>
-            <div id="bio-meta-row-5" class="bio-meta-row bio-meta-row--icons">
-              <span id="bio-meta-label-5" class="bio-meta-label">Links</span>
-              <div id="bio-div-2" style="display:flex;gap:8px;">
-                <a id="bio-social-link-1" href="https://linkedin.com/in/ericaeminakamine" class="social-link" target="_blank" aria-label="LinkedIn">
-                  <svg id="bio-svg-1" width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path id="bio-path-1" d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
-                </a>
-                <a id="bio-social-link-2" href="https://dribbble.com/eminakamine" class="social-link" target="_blank" aria-label="Dribbble">
-                  <svg id="bio-svg-2" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><circle id="bio-circle" cx="12" cy="12" r="10"/><path id="bio-path-2" d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- SNAPSHOTS -->
-  <section id="snapshots">
-    <div id="snapshots-container" class="container">
-      <div id="snapshots-life-block" class="life-block fade">
-        <h2 id="snapshots-life-label" class="work-rail-title">Beyond design</h2>
-        <div id="snapshots-life-photos" class="life-photos">
-          <div id="snapshots-life-photo-1" class="life-photo life-photo--film"><img loading="lazy" decoding="async" id="snapshots-img-1" src="images/life-tokyo.webp" alt="Tokyo" /></div>
-          <div id="snapshots-life-photo-2" class="life-photo life-photo--film"><img loading="lazy" decoding="async" id="snapshots-img-2" src="images/life-cooking.webp" alt="Cooking" /></div>
-          <div id="snapshots-life-photo-3" class="life-photo life-photo--film"><img loading="lazy" decoding="async" id="snapshots-img-3" src="images/life-workout.webp" alt="Working out" /></div>
-          <div id="snapshots-life-photo-4" class="life-photo life-photo--film"><img loading="lazy" decoding="async" id="snapshots-img-4" src="images/life-dog.webp" alt="My dog peeking out from under a blanket" /></div>
-        </div>
-        <hr id="snapshots-life-divider" class="life-divider" />
-        <div id="snapshots-life-footer" class="life-footer">
-          <p id="snapshots-life-text" class="life-text">Outside of work, I'm exploring Japan, cooking, working out, and spending time with my dog.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section id="contact">
-    <div id="contact-container" class="container">
-      <span id="contact-cta-label" class="cta-label fade">Contact</span>
-      <h2 id="contact-cta-title" class="cta-title" data-animate="fade-up">
-        <span id="contact-span-1">Let's build something</span>
-        <span id="contact-span-2"><em id="contact-em">worth using</em></span>
-      </h2>
-      <p id="contact-cta-sub" class="cta-sub fade fade-d1">Open to full-time product design roles and strategic projects. Based in Tokyo — available globally.</p>
-      <div id="contact-cta-actions" class="cta-actions fade fade-d2">
-        <a id="contact-btn-1" href="mailto:emi@nakamine.com.br" class="btn btn-white">
-          <svg id="contact-svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect id="contact-rect" x="2" y="4" width="20" height="16" rx="2"/><path id="contact-path" d="m2 7 10 7 10-7"/></svg>
-          Send a message
-        </a>
-        <a id="contact-btn-2" href="https://linkedin.com/in/ericaeminakamine" class="btn btn-white" target="_blank">View LinkedIn</a>
-      </div>
-    </div>
-  </section>
-
-
-  <script>
-    const obs = new IntersectionObserver(
-      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); }),
-      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
-    );
-    document.querySelectorAll('.fade').forEach(el => obs.observe(el));
-
-    // Hamburger menu
-    const hamburger = document.getElementById('navHamburger');
-    const mobileMenu = document.getElementById('navMobileMenu');
-    hamburger.addEventListener('click', () => {
-      const isOpen = mobileMenu.classList.toggle('open');
-      hamburger.classList.toggle('open', isOpen);
-      hamburger.setAttribute('aria-expanded', isOpen);
-      mobileMenu.setAttribute('aria-hidden', !isOpen);
-    });
-    // Close menu when a link is tapped
-    mobileMenu.querySelectorAll('.nav-mobile-link').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.remove('open');
-        hamburger.classList.remove('open');
-        hamburger.setAttribute('aria-expanded', false);
-        mobileMenu.setAttribute('aria-hidden', true);
-      });
-    });
-  </script>
+<!-- 12 columns, shown with the G key -->
+<div class="cols g" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i></div>
 
 </body>
 </html>

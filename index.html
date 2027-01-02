@@ -9,218 +9,71 @@
   <meta property="og:title" content="Emi Nakamine — Senior Product Designer" />
   <meta property="og:description" content="Emi Nakamine is a Tokyo-based senior product designer working on B2B SaaS, fiscal document platforms and AI-powered document products." />
   <meta property="og:url" content="https://emi.nakamine.com.br/" />
-  <meta property="og:image" content="https://emi.nakamine.com.br/images/nav-cover.webp" />
+  <meta property="og:image" content="https://emi.nakamine.com.br/images/nav-testing-after.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://emi.nakamine.com.br/" />
   <title>Emi Nakamine — Senior Product Designer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="animations.css" />
-  <script src="animations.js"></script>
+  <script src="site.js" defer></script>
+  <script src="hero.js" defer></script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 </head>
-<body id="body" class="page-home">
+<body class="p-home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top over g">
+  <a class="name" href="index.html"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true" ><path d="M17 32H47A15 15 0 1 0 42.6 42.6" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Emi Nakamine</a>
+  <nav aria-label="Main"><a href="index.html#work" class="on">Work</a><a href="about.html">About</a></nav>
+  <a class="cta u" href="#contact">Get in touch</a>
+</header>
 
-  <!-- NAV -->
-  <nav id="nav">
-    <a id="nav-logo" href="#hero" class="nav-logo">Emi Nakamine</a>
-    <ul id="nav-links" class="nav-links">
-      <li id="nav-li-1"><a id="nav-a-1" href="#work" class="active">Work</a></li>
-      <li id="nav-li-2"><a id="nav-a-2" href="about.html">About</a></li>
-    </ul>
-    <a id="nav-btn" href="#contact" class="btn btn-primary nav-cta-btn">Get in touch</a>
-    <button class="nav-hamburger" id="navHamburger" aria-label="Menu" aria-expanded="false">
-      <span id="navHamburger-span-1"></span><span id="navHamburger-span-2"></span><span id="navHamburger-span-3"></span>
-    </button>
-  </nav>
-  <div class="nav-mobile-menu" id="navMobileMenu" aria-hidden="true">
-    <a id="navMobileMenu-nav-mobile-link-1" href="#work" class="nav-mobile-link active">Work</a>
-    <a id="navMobileMenu-nav-mobile-link-2" href="about.html" class="nav-mobile-link">About</a>
+<main id="main">
+
+<section id="hero" class="sky" style="--turn:9750"><div class="scene"><div class="belt"><svg viewBox="0 -12 9750 1024" aria-hidden="true"><path transform="translate(20 0)" d="M0 0H640V230H240V385H600V615H240V770H640V1000H0Z"/><path transform="translate(750 0)" d="M0 0H290L480 440 670 0H960V1000H730V470L570 830H390L230 470V1000H0Z"/><path transform="translate(1800 0)" d="M0 0H240V1000H0Z"/><path transform="translate(2520 0)" d="M0 0H260L580 540V0H820V1000H560L240 460V1000H0Z"/><path transform="translate(3430 0)" d="M310 0H590L900 1000H640L588 815H312L260 1000H0ZM372 600H528L450 320Z"/><path transform="translate(4420 0)" d="M0 0H240V390L510 0H800L470 460 840 1000H545L315 650 240 750V1000H0Z"/><path transform="translate(5350 0)" d="M310 0H590L900 1000H640L588 815H312L260 1000H0ZM372 600H528L450 320Z"/><path transform="translate(6340 0)" d="M0 0H290L480 440 670 0H960V1000H730V470L570 830H390L230 470V1000H0Z"/><path transform="translate(7390 0)" d="M0 0H240V1000H0Z"/><path transform="translate(7720 0)" d="M0 0H260L580 540V0H820V1000H560L240 460V1000H0Z"/><path transform="translate(8630 0)" d="M0 0H640V230H240V385H600V615H240V770H640V1000H0Z"/></svg><svg viewBox="0 -12 9750 1024" aria-hidden="true"><path transform="translate(20 0)" d="M0 0H640V230H240V385H600V615H240V770H640V1000H0Z"/><path transform="translate(750 0)" d="M0 0H290L480 440 670 0H960V1000H730V470L570 830H390L230 470V1000H0Z"/><path transform="translate(1800 0)" d="M0 0H240V1000H0Z"/><path transform="translate(2520 0)" d="M0 0H260L580 540V0H820V1000H560L240 460V1000H0Z"/><path transform="translate(3430 0)" d="M310 0H590L900 1000H640L588 815H312L260 1000H0ZM372 600H528L450 320Z"/><path transform="translate(4420 0)" d="M0 0H240V390L510 0H800L470 460 840 1000H545L315 650 240 750V1000H0Z"/><path transform="translate(5350 0)" d="M310 0H590L900 1000H640L588 815H312L260 1000H0ZM372 600H528L450 320Z"/><path transform="translate(6340 0)" d="M0 0H290L480 440 670 0H960V1000H730V470L570 830H390L230 470V1000H0Z"/><path transform="translate(7390 0)" d="M0 0H240V1000H0Z"/><path transform="translate(7720 0)" d="M0 0H260L580 540V0H820V1000H560L240 460V1000H0Z"/><path transform="translate(8630 0)" d="M0 0H640V230H240V385H600V615H240V770H640V1000H0Z"/></svg></div><div class="says"><h1 class="say on"><span style="--i:0">I turn complex</span> <span style="--i:1">workflows into</span> <span style="--i:2">clear decisions.</span></h1><p class="say" aria-hidden="true"><span class="on-wide" style="--i:0">Product design for</span> <span class="on-wide" style="--i:1">B2B SaaS, fintech and</span> <span class="on-wide" style="--i:2">AI-powered products.</span><span class="on-phone" style="--i:0">Product design</span> <span class="on-phone" style="--i:1">for B2B SaaS,</span> <span class="on-phone" style="--i:2">fintech and</span> <span class="on-phone" style="--i:3">AI-powered</span> <span class="on-phone" style="--i:4">products.</span></p></div></div><button class="pause" type="button" hidden>Pause</button></section>
+<section class="intro g"><p class="jump">Senior Product Designer</p><p class="lead">Tokyo-based product designer with 6+ years across B2B SaaS, fintech and AI&#8209;powered products. I lead UX and UI from research to delivery, turning workflows, user behavior and operational complexity into clearer product decisions.</p></section>
+<section id="work" class="work">
+  <div class="side-index"><div><h2>Selected works</h2><ol data-index><li><a href="#work-card-navigation"><span>01</span>Navigation</a></li><li><a href="#work-card-listing"><span>02</span>Listing experience</a></li></ol></div></div>
+  <div class="list">
+<a class="case" id="work-card-navigation" href="arquivei.html">
+  <p class="about-case"><span>Information architecture, UX strategy</span><span>Qive (former Arquivei), 2023</span></p>
+  <div class="frame"><img width="2400" height="1364" src="images/nav-cover-example.webp" alt="Qive navigation after the redesign, with example company data"></div>
+  <h3><strong>Navigation:</strong> Menu as support for product portfolio expansion. <svg class="arw" viewBox="0 0 20 12" fill="none" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></h3>
+  <ul class="chips"><li><strong>70.4%</strong> CSAT post-launch</li><li><strong>150K+</strong> companies on the platform</li></ul>
+</a>
+<a class="case" id="work-card-listing" href="case-2.html">
+  <p class="about-case"><span>Information design, B2B SaaS</span><span>Qive (former Arquivei), 2024</span></p>
+  <div class="frame"><img width="2173" height="2400" src="images/listing-hero.webp" alt="Qive listing experience after the redesign: a dense table of fiscal documents" loading="lazy"></div>
+  <h3><strong>Listing experience:</strong> From 7 inconsistent tables to one listing standard. <svg class="arw" viewBox="0 0 20 12" fill="none" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></h3>
+  <ul class="chips"><li><strong>7</strong> listing modules standardized</li><li><strong>32</strong> microfeatures standardized</li></ul>
+</a></div>
+</section>
+</main>
+
+<section id="contact" class="call">
+  <h2>Let's build something worth using</h2>
+  <p class="acts"><a class="send" href="mailto:emi@nakamine.com.br">Send a message</a> <a class="u" href="https://linkedin.com/in/ericaeminakamine" target="_blank" rel="noopener">View LinkedIn</a></p>
+</section>
+
+<footer class="foot">
+  <div class="foot-top g">
+    <p class="foot-say">Open to full-time product design roles and strategic projects. Based in Tokyo&nbsp;— available globally.</p>
+    <nav class="foot-nav" aria-label="Footer"><a href="index.html" aria-current="page">Home</a><a href="index.html#work">Work</a><a href="about.html">About</a><a href="#contact">Get in touch</a></nav>
+    <p class="foot-data"><span>Email</span><br><a href="mailto:emi@nakamine.com.br">emi@nakamine.com.br</a></p>
+    <p class="foot-data foot-net"><span>Links</span><br><a href="https://linkedin.com/in/ericaeminakamine" target="_blank" rel="noopener">LinkedIn</a><br><a href="https://dribbble.com/eminakamine" target="_blank" rel="noopener">Dribbble</a></p>
   </div>
+  <div class="foot-end g">
+    <p>Tokyo, Japan <span data-clock class="num">JST</span></p>
+    <p><a class="u" href="#top">Back to top</a></p>
+    <p>© 2027 Emi Nakamine</p>
+  </div>
+  <div class="sky end" style="--turn:9750"><div class="scene"><div class="belt"><svg viewBox="0 -12 9750 1024" aria-hidden="true"><path transform="translate(20 0)" d="M0 0H640V230H240V385H600V615H240V770H640V1000H0Z"/><path transform="translate(750 0)" d="M0 0H290L480 440 670 0H960V1000H730V470L570 830H390L230 470V1000H0Z"/><path transform="translate(1800 0)" d="M0 0H240V1000H0Z"/><path transform="translate(2520 0)" d="M0 0H260L580 540V0H820V1000H560L240 460V1000H0Z"/><path transform="translate(3430 0)" d="M310 0H590L900 1000H640L588 815H312L260 1000H0ZM372 600H528L450 320Z"/><path transform="translate(4420 0)" d="M0 0H240V390L510 0H800L470 460 840 1000H545L315 650 240 750V1000H0Z"/><path transform="translate(5350 0)" d="M310 0H590L900 1000H640L588 815H312L260 1000H0ZM372 600H528L450 320Z"/><path transform="translate(6340 0)" d="M0 0H290L480 440 670 0H960V1000H730V470L570 830H390L230 470V1000H0Z"/><path transform="translate(7390 0)" d="M0 0H240V1000H0Z"/><path transform="translate(7720 0)" d="M0 0H260L580 540V0H820V1000H560L240 460V1000H0Z"/><path transform="translate(8630 0)" d="M0 0H640V230H240V385H600V615H240V770H640V1000H0Z"/></svg><svg viewBox="0 -12 9750 1024" aria-hidden="true"><path transform="translate(20 0)" d="M0 0H640V230H240V385H600V615H240V770H640V1000H0Z"/><path transform="translate(750 0)" d="M0 0H290L480 440 670 0H960V1000H730V470L570 830H390L230 470V1000H0Z"/><path transform="translate(1800 0)" d="M0 0H240V1000H0Z"/><path transform="translate(2520 0)" d="M0 0H260L580 540V0H820V1000H560L240 460V1000H0Z"/><path transform="translate(3430 0)" d="M310 0H590L900 1000H640L588 815H312L260 1000H0ZM372 600H528L450 320Z"/><path transform="translate(4420 0)" d="M0 0H240V390L510 0H800L470 460 840 1000H545L315 650 240 750V1000H0Z"/><path transform="translate(5350 0)" d="M310 0H590L900 1000H640L588 815H312L260 1000H0ZM372 600H528L450 320Z"/><path transform="translate(6340 0)" d="M0 0H290L480 440 670 0H960V1000H730V470L570 830H390L230 470V1000H0Z"/><path transform="translate(7390 0)" d="M0 0H240V1000H0Z"/><path transform="translate(7720 0)" d="M0 0H260L580 540V0H820V1000H560L240 460V1000H0Z"/><path transform="translate(8630 0)" d="M0 0H640V230H240V385H600V615H240V770H640V1000H0Z"/></svg></div></div><button class="pause" type="button" hidden>Pause</button></div>
+</footer>
 
-  <!-- HERO -->
-  <section id="hero">
-    <div id="hero-inner" class="hero-inner">
-      <div id="hero-left-col" class="hero-left-col">
-        <h1 id="hero-headline" class="hero-headline">
-          <span id="hero-span-1" data-animate="fade-up">I turn complex</span>
-          <span id="hero-span-2" data-animate="fade-up" data-delay="80">workflows into</span>
-          <span id="hero-span-3" data-animate="fade-up" data-delay="160">clear <em id="hero-em">decisions.</em></span>
-        </h1>
-      </div>
-
-      <div id="hero-paragraphs" class="hero-paragraphs">
-        <p id="hero-p" data-animate="fade-up" data-delay="240">Tokyo-based product designer with 5+ years across B2B SaaS, fintech and AI-powered products. I lead UX and UI from research to delivery, turning workflows, user behavior and operational complexity into clearer product decisions.</p>
-      </div>
-    </div>
-  </section>
-
-  <hr id="divider-1" class="divider" />
-
-  <!-- WORK -->
-  <section id="work">
-    <div id="work-layout" class="work-layout">
-
-      <aside id="work-rail" class="work-rail">
-        <div id="work-rail-inner" class="work-rail-inner">
-          <h2 id="work-section-title" class="work-rail-title">Selected works</h2>
-          <ol id="work-index" class="work-index">
-            <li id="work-index-item-1"><a id="work-index-link-1" class="active" href="#work-card-navigation"><span id="work-index-num-1" class="work-index-num">01</span>Navigation</a></li>
-            <li id="work-index-item-2"><a id="work-index-link-2" href="#work-card-listing"><span id="work-index-num-2" class="work-index-num">02</span>Listing experience</a></li>
-          </ol>
-        </div>
-      </aside>
-
-      <div id="work-cards" class="work-cards">
-
-        <a id="work-card-navigation" class="work-card fade" href="arquivei.html">
-          <div id="work-card-navigation-meta" class="work-card-meta">
-            <span id="work-card-navigation-category" class="work-card-category">Information architecture, UX strategy</span>
-            <span id="work-card-navigation-company" class="work-card-company">Qive (former Arquivei), 2023</span>
-          </div>
-          <div id="work-card-navigation-shot" class="work-card-shot">
-            <img id="work-card-navigation-img" src="images/nav-cover.webp" alt="Arquivei navigation redesign" />
-          </div>
-          <h3 id="work-card-navigation-title" class="work-card-title"><strong id="work-card-navigation-name">Navigation:</strong> Menu as support for product portfolio expansion. <span id="work-card-navigation-arrow" class="work-card-arrow" aria-hidden="true">→</span></h3>
-          <ul id="work-card-navigation-chips" class="work-chips">
-            <li id="work-card-navigation-chip-1" class="work-chip"><strong id="work-card-navigation-chip-1-value">70.4%</strong> CSAT post-launch</li>
-            <li id="work-card-navigation-chip-2" class="work-chip"><strong id="work-card-navigation-chip-2-value">150K+</strong> companies on the platform</li>
-          </ul>
-        </a>
-
-        <a id="work-card-listing" class="work-card fade" href="case-2.html">
-          <div id="work-card-listing-meta" class="work-card-meta">
-            <span id="work-card-listing-category" class="work-card-category">Information design, B2B SaaS</span>
-            <span id="work-card-listing-company" class="work-card-company">Qive (former Arquivei), 2024</span>
-          </div>
-          <div id="work-card-listing-shot" class="work-card-shot">
-            <img loading="lazy" decoding="async" id="work-card-listing-img" src="images/listing-hero.webp" alt="Listing experience redesign — Qive (former Arquivei)" />
-          </div>
-          <h3 id="work-card-listing-title" class="work-card-title"><strong id="work-card-listing-name">Listing experience:</strong> From 7 inconsistent tables to one listing standard. <span id="work-card-listing-arrow" class="work-card-arrow" aria-hidden="true">→</span></h3>
-          <ul id="work-card-listing-chips" class="work-chips">
-            <li id="work-card-listing-chip-1" class="work-chip"><strong id="work-card-listing-chip-1-value">7</strong> listing modules standardized</li>
-            <li id="work-card-listing-chip-2" class="work-chip"><strong id="work-card-listing-chip-2-value">32</strong> microfeatures standardized</li>
-          </ul>
-        </a>
-
-      </div>
-    </div>
-  </section>
-
-
-  <hr id="divider-2" class="divider" />
-
-  <!-- SERVICES -->
-  <section id="services">
-    <div id="services-container" class="container">
-      <div id="services-header" class="services-header fade">
-        <div id="services-div">
-          <h2 id="services-section-title" class="work-rail-title">How I work</h2>
-        </div>
-        <p id="services-intro" class="services-intro">I work end-to-end across the full product design process — from discovery and research through to interaction design, design systems, and implementation guidance. Always in close collaboration with product and engineering.</p>
-      </div>
-      <div id="services-grid" class="services-grid fade">
-
-        <div id="services-service-card-1" class="service-card">
-          <p id="services-service-num-1" class="service-num">01</p>
-          <h3 id="services-service-title-1" class="service-title">Discovery &amp; Research</h3>
-          <p id="services-service-desc-1" class="service-desc">I ground design decisions in evidence — not assumptions. I run research to surface real problems and define what success looks like before any UI work begins.</p>
-          <ul id="services-service-items-1" class="service-items">
-            <li id="services-li-1">User interviews &amp; usability testing</li>
-            <li id="services-li-2">Workflow &amp; task analysis</li>
-            <li id="services-li-3">Journey mapping</li>
-            <li id="services-li-4">Iterative validation</li>
-          </ul>
-        </div>
-
-        <div id="services-service-card-2" class="service-card">
-          <p id="services-service-num-2" class="service-num">02</p>
-          <h3 id="services-service-title-2" class="service-title">Complex Workflow Design</h3>
-          <p id="services-service-desc-2" class="service-desc">I work well with complexity — data-heavy interfaces, multi-step workflows, and systems that need to scale without breaking.</p>
-          <ul id="services-service-items-2" class="service-items">
-            <li id="services-li-5">Navigation &amp; information architecture</li>
-            <li id="services-li-6">Task flows &amp; operational UX</li>
-            <li id="services-li-7">Data-dense enterprise interfaces</li>
-            <li id="services-li-8">Design systems in Figma</li>
-          </ul>
-        </div>
-
-        <div id="services-service-card-3" class="service-card">
-          <p id="services-service-num-3" class="service-num">03</p>
-          <h3 id="services-service-title-3" class="service-title">Cross-functional Collaboration</h3>
-          <p id="services-service-desc-3" class="service-desc">I facilitate the conversations that build shared understanding — between design, product, and engineering — and translate that alignment into design that everyone can move forward with.</p>
-          <ul id="services-service-items-3" class="service-items">
-            <li id="services-li-9">Workshop facilitation</li>
-            <li id="services-li-10">Stakeholder alignment</li>
-            <li id="services-li-11">Product trade-off discussions</li>
-            <li id="services-li-12">Implementation guidance &amp; specs</li>
-          </ul>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section id="contact">
-    <div id="contact-container" class="container">
-      <span id="contact-cta-label" class="cta-label fade">Contact</span>
-      <h2 id="contact-cta-title" class="cta-title" data-animate="fade-up">
-        <span id="contact-span-1">Let's build something</span>
-        <span id="contact-span-2"><em id="contact-em">worth using</em></span>
-      </h2>
-      <p id="contact-cta-sub" class="cta-sub fade fade-d1">Open to full-time product design roles and strategic projects. Based in Tokyo — available globally.</p>
-      <div id="contact-cta-actions" class="cta-actions fade fade-d2">
-        <a id="contact-btn-1" href="mailto:emi@nakamine.com.br" class="btn btn-white">
-          <svg id="contact-svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect id="contact-rect" x="2" y="4" width="20" height="16" rx="2"/><path id="contact-path" d="m2 7 10 7 10-7"/></svg>
-          Send a message
-        </a>
-        <a id="contact-btn-2" href="https://linkedin.com/in/ericaeminakamine" class="btn btn-white" target="_blank">View LinkedIn</a>
-      </div>
-    </div>
-  </section>
-
-
-  <script>
-    const obs = new IntersectionObserver(
-      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); }),
-      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
-    );
-    document.querySelectorAll('.fade').forEach(el => obs.observe(el));
-
-    // Highlight the project currently on screen in the work index
-    const workCards = [...document.querySelectorAll('.work-card')];
-    const workLinks = [...document.querySelectorAll('.work-index a')];
-    const markWork = () => {
-      let current = 0;
-      workCards.forEach((card, i) => { if (card.getBoundingClientRect().top < innerHeight / 2) current = i; });
-      workLinks.forEach((link, i) => link.classList.toggle('active', i === current));
-    };
-    addEventListener('scroll', markWork, { passive: true });
-    markWork();
-
-    // Hamburger menu
-    const hamburger = document.getElementById('navHamburger');
-    const mobileMenu = document.getElementById('navMobileMenu');
-    hamburger.addEventListener('click', () => {
-      const isOpen = mobileMenu.classList.toggle('open');
-      hamburger.classList.toggle('open', isOpen);
-      hamburger.setAttribute('aria-expanded', isOpen);
-      mobileMenu.setAttribute('aria-hidden', !isOpen);
-    });
-    // Close menu when a link is tapped
-    mobileMenu.querySelectorAll('.nav-mobile-link').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.remove('open');
-        hamburger.classList.remove('open');
-        hamburger.setAttribute('aria-expanded', false);
-        mobileMenu.setAttribute('aria-hidden', true);
-      });
-    });
-  </script>
+<!-- 12 columns, shown with the G key -->
+<div class="cols g" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i></div>
 
 </body>
 </html>

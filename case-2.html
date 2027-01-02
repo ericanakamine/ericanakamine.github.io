@@ -15,115 +15,43 @@
   <title>From 7 inconsistent tables to one listing standard · Emi Nakamine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="animations.css" />
-  <script src="animations.js"></script>
   <script src="lightbox.js" defer></script>
+  <script src="site.js" defer></script>
+  <script src="hero.js" defer></script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 </head>
-<body id="body" class="page-case page-listing">
+<body class="p-case">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top g">
+  <a class="name" href="index.html"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true" ><path d="M17 32H47A15 15 0 1 0 42.6 42.6" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Emi Nakamine</a>
+  <nav aria-label="Main"><a href="index.html#work" class="on">Work</a><a href="about.html">About</a></nav>
+  <a class="cta u" href="#contact">Get in touch</a>
+</header>
 
-  <!-- NAV -->
-  <nav id="nav">
-    <a id="nav-logo" href="index.html" class="nav-logo">Emi Nakamine</a>
-    <ul id="nav-links" class="nav-links">
-      <li id="nav-li-1"><a id="nav-a-1" href="index.html#work" class="active">Work</a></li>
-      <li id="nav-li-2"><a id="nav-a-2" href="about.html">About</a></li>
-    </ul>
-    <a id="nav-btn" href="index.html#contact" class="btn btn-primary nav-cta-btn">Get in touch</a>
-    <button class="nav-hamburger" id="navHamburger" aria-label="Menu" aria-expanded="false">
-      <span id="navHamburger-span-1"></span><span id="navHamburger-span-2"></span><span id="navHamburger-span-3"></span>
-    </button>
-  </nav>
-  <div class="nav-mobile-menu" id="navMobileMenu" aria-hidden="true">
-    <a id="navMobileMenu-nav-mobile-link-1" href="index.html#work" class="nav-mobile-link active">Work</a>
-    <a id="navMobileMenu-nav-mobile-link-2" href="about.html" class="nav-mobile-link">About</a>
+<main id="main">
+
+<section class="hero ch g">
+  <h1>From 7 inconsistent tables to one listing standard</h1>
+  <a class="jump" href="index.html#work"><svg class="arw" viewBox="0 0 20 12" fill="none" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg> All work</a>
+  <p class="lead">Standardized a fragmented listing interface across a high-volume fiscal document platform — building a scalable framework that reduced operational friction for thousands of daily users.</p>
+  <p class="l1">Case study<br><a href="https://qive.com.br/" target="_blank" rel="noopener">Qive (former Arquivei)</a></p>
+  <p class="m1">My role<br>Lead Product Designer · guided 2 designers</p><p class="m2">Team<br>1 PM · 4 Eng · 1 QA · 2 Designers</p><p class="m3">Timeline<br>Jan–Mar 2024</p><p class="m4">Platform<br>Web app for tax professionals</p>
+  <div class="trio trio-case-2">
+    <figure class="t1"><div class="shot"><img width="2400" height="1540" src="images/listing-before.webp" alt="Qive invoice list before the redesign"></div><figcaption>Before</figcaption></figure>
+    <figure class="t2"><div class="shot"><img width="2173" height="2400" src="images/listing-hero.webp" alt="Qive invoice list after the redesign: a dense, consistent table"></div><figcaption>After</figcaption></figure>
+    <figure class="t3"><div class="shot"><img width="1716" height="1582" src="images/listing-mapping.webp" alt="Screens of the different listing pages laid side by side"></div><figcaption>Mapping the lists</figcaption><a class="see" href="#cs-overview">Read the case <svg class="arw" viewBox="0 0 20 12" fill="none" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a></figure>
   </div>
-
-  <!-- HERO -->
-  <div id="cs-hero" class="cs-hero">
-    <div id="cs-hero-inner" class="cs-hero-inner">
-      <div id="div">
-        <p id="cs-hero-kicker" class="cs-hero-kicker">Case Study · <a id="a" href="https://qive.com.br/" target="_blank" rel="noopener">Qive (former Arquivei)</a></p>
-        <h1 id="cs-hero-title" class="cs-hero-title">From 7 inconsistent tables to <em id="cs-hero-em">one listing standard</em></h1>
-        <p id="cs-hero-desc" class="cs-hero-desc">Standardized a fragmented listing interface across a high-volume fiscal document platform — building a scalable framework that reduced operational friction for thousands of daily users.</p>
-        <div id="cs-hero-meta-grid" class="cs-hero-meta-grid">
-          <div id="cs-meta-item-1" class="cs-meta-item">
-            <div id="cs-meta-label-1" class="cs-meta-label">My role</div>
-            <div id="cs-meta-value-1" class="cs-meta-value">Lead Product Designer · guided 2 designers</div>
-          </div>
-          <div id="cs-meta-item-2" class="cs-meta-item">
-            <div id="cs-meta-label-2" class="cs-meta-label">Team</div>
-            <div id="cs-meta-value-2" class="cs-meta-value">1 PM · 4 Eng · 1 QA · 2 Designers</div>
-          </div>
-          <div id="cs-meta-item-3" class="cs-meta-item">
-            <div id="cs-meta-label-3" class="cs-meta-label">Timeline</div>
-            <div id="cs-meta-value-3" class="cs-meta-value">Jan–Mar 2024</div>
-          </div>
-          <div id="cs-meta-item-4" class="cs-meta-item">
-            <div id="cs-meta-label-4" class="cs-meta-label">Platform</div>
-            <div id="cs-meta-value-4" class="cs-meta-value">Web app for tax professionals</div>
-          </div>
-        </div>
-      </div>
-      <div id="cs-hero-visual" class="cs-hero-visual cs-hero-visual--zoom">
-        <img id="img" src="images/listing-hero.webp" alt="Listing experience redesign — Qive (former Arquivei)" />
-      </div>
-    </div>
-  </div>
-
-  <!-- STATS -->
-  <div id="cs-stats" class="cs-stats">
-    <div id="cs-stats-inner" class="cs-stats-inner">
-      <div id="cs-stat-1" class="cs-stat">
-        <div id="cs-stat-value-1" class="cs-stat-value" data-animate="count">150K+</div>
-        <div id="cs-stat-label-1" class="cs-stat-label">SMB and Enterprise companies on the platform</div>
-      </div>
-      <div id="cs-stat-2" class="cs-stat">
-        <div id="cs-stat-value-2" class="cs-stat-value" data-animate="count">Millions</div>
-        <div id="cs-stat-label-2" class="cs-stat-label">Fiscal documents processed daily</div>
-      </div>
-      <div id="cs-stat-3" class="cs-stat">
-        <div id="cs-stat-value-3" class="cs-stat-value" data-animate="count">7</div>
-        <div id="cs-stat-label-3" class="cs-stat-label">Listing modules standardized</div>
-      </div>
-      <div id="cs-stat-4" class="cs-stat">
-        <div id="cs-stat-value-4" class="cs-stat-value" data-animate="count">32</div>
-        <div id="cs-stat-label-4" class="cs-stat-label">Microfeatures standardized across lists</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MAIN LAYOUT -->
-  <div id="cs-layout" class="cs-layout">
-
-    <!-- SIDEBAR -->
-    <aside id="work-rail" class="work-rail" aria-label="Case study sections">
-      <div id="work-rail-inner" class="work-rail-inner">
-        <h2 id="work-section-title" class="work-rail-title">Sections</h2>
-        <ol id="work-index" class="work-index">
-          <li id="work-index-item-1"><a id="work-index-link-1" class="active" href="#cs-overview"><span id="work-index-num-1" class="work-index-num">01</span>Overview</a></li>
-          <li id="work-index-item-2"><a id="work-index-link-2" href="#cs-problem"><span id="work-index-num-2" class="work-index-num">02</span>Problem</a></li>
-          <li id="work-index-item-3"><a id="work-index-link-3" href="#cs-approach"><span id="work-index-num-3" class="work-index-num">03</span>Approach</a></li>
-          <li id="work-index-item-4"><a id="work-index-link-4" href="#cs-decision"><span id="work-index-num-4" class="work-index-num">04</span>The Decision</a></li>
-          <li id="work-index-item-5"><a id="work-index-link-5" href="#cs-final"><span id="work-index-num-5" class="work-index-num">05</span>Final Solution</a></li>
-          <li id="work-index-item-6"><a id="work-index-link-6" href="#cs-results"><span id="work-index-num-6" class="work-index-num">06</span>Results</a></li>
-          <li id="work-index-item-7"><a id="work-index-link-7" href="#cs-reflection"><span id="work-index-num-7" class="work-index-num">07</span>Reflection</a></li>
-        </ol>
-      <a id="work-rail-back-link" href="index.html" class="cs-back-link">
-        <svg id="work-rail-back-svg" width="13" height="11" viewBox="0 0 13 11" fill="currentColor"><path id="work-rail-back-path" fill-rule="evenodd" clip-rule="evenodd" d="M12.6 5.414a.675.675 0 01-.675.675H2.35l3.742 3.564a.675.675 0 11-.927.982L.207 5.9A.675.675 0 010 5.414c0-.09.018-.18.054-.263a.675.675 0 01.152-.22L5.157.203A.675.675 0 016.09 1.175L2.35 4.739h9.575a.675.675 0 01.675.675z"/></svg>
-        <span id="work-rail-back-span">All work</span>
-      </a>
-      </div>
-    </aside>
-
-    <!-- CONTENT -->
-    <div id="cs-content" class="cs-content">
+  <div class="side"><p class="tag">CS<span><b>02/02</b></span></p><dl class="impact"><div><dt>150K+</dt><dd>SMB and Enterprise companies on the platform</dd></div><div><dt>Millions</dt><dd>Fiscal documents processed daily</dd></div><div><dt>7</dt><dd>Listing modules standardized</dd></div><div><dt>32</dt><dd>Microfeatures standardized across lists</dd></div></dl></div>
+</section>
+<div class="g cs">
+  <nav class="rail" data-index aria-label="Case study sections"><ol><li><a href="#cs-overview">Overview</a></li><li><a href="#cs-problem">Problem</a></li><li><a href="#cs-approach">Approach</a></li><li><a href="#cs-decision">The Decision</a></li><li><a href="#cs-final">Final Solution</a></li><li><a href="#cs-results">Results</a></li><li><a href="#cs-reflection">Reflection</a></li></ol></nav>
+  <div class="body">
 
       <!-- OVERVIEW -->
-      <div id="cs-overview" class="fade">
+      <div id="cs-overview" class=" sec">
         <h2 id="cs-overview-cs-section-heading" class="cs-section-heading">Overview</h2>
         <p id="cs-overview-cs-body-text-1" class="cs-body-text"><a id="cs-overview-a" href="https://qive.com.br/" target="_blank" rel="noopener">Qive (former Arquivei)</a> is one of Brazil's largest fiscal document automation platforms, serving over 150,000 SMB and Enterprise companies and processing millions of fiscal documents daily.</p>
         <p id="cs-overview-cs-body-text-2" class="cs-body-text">As the product expanded, listing interfaces became increasingly inconsistent across the platform. Different teams created independent table structures, behaviors and layouts over time — resulting in fragmented experiences that made workflows harder to scan, compare, and operate efficiently.</p>
@@ -140,8 +68,8 @@
       </div>
 
       <!-- PROBLEM -->
-      <hr id="cs-section-divider-1" class="cs-section-divider">
-      <div id="cs-problem" class="cs-section-block fade">
+      
+      <div id="cs-problem" class="cs-section-block sec">
         <h2 id="cs-problem-cs-section-heading" class="cs-section-heading">Problem</h2>
         <p id="cs-problem-cs-body-text-1" class="cs-body-text">The problem was not only visual inconsistency — it was operational friction.</p>
         <p id="cs-problem-cs-body-text-2" class="cs-body-text">Users interacted with large amounts of data every day, but the platform lacked standardized behaviors across the interfaces they relied on most.</p>
@@ -225,14 +153,14 @@
         </div>
 
         <figure id="cs-problem-cs-img-wrap" class="cs-img-wrap">
-          <img data-zoom loading="lazy" decoding="async" id="cs-problem-cs-img" src="images/listing-before.webp" alt="Before state — existing listing fragmentation across modules" class="cs-img" />
+          <img width="2400" height="1540" data-zoom loading="lazy" decoding="async" id="cs-problem-cs-img" src="images/listing-before.webp" alt="Before state — existing listing fragmentation across modules" class="cs-img" />
           <figcaption id="cs-problem-figcaption">Before — listing tables built independently across teams, each with different layouts and interaction patterns</figcaption>
         </figure>
       </div>
 
       <!-- APPROACH -->
-      <hr id="cs-section-divider-2" class="cs-section-divider">
-      <div id="cs-approach" class="cs-section-block fade">
+      
+      <div id="cs-approach" class="cs-section-block sec">
         <h2 id="cs-approach-cs-section-heading" class="cs-section-heading">Approach</h2>
         <p id="cs-approach-cs-body-text-1" class="cs-body-text">Before proposing any new structure, we mapped the listing patterns already existing across the platform and analyzed how users interacted with high-volume operational tables in real workflows.</p>
 
@@ -265,7 +193,7 @@
         </div>
 
         <figure id="cs-approach-cs-img-wrap" class="cs-img-wrap">
-          <img data-zoom loading="lazy" decoding="async" id="cs-approach-cs-img" src="images/listing-mapping.webp" alt="Mapping exercise — listing patterns across modules" class="cs-img" />
+          <img width="1716" height="1582" data-zoom loading="lazy" decoding="async" id="cs-approach-cs-img" src="images/listing-mapping.webp" alt="Mapping exercise — listing patterns across modules" class="cs-img" />
           <figcaption id="cs-approach-figcaption">Mapping existing listing patterns — analyzing information density, filter usage, and interaction consistency across modules</figcaption>
         </figure>
 
@@ -280,8 +208,8 @@
       </div>
 
       <!-- THE DECISION -->
-      <hr id="cs-section-divider-3" class="cs-section-divider">
-      <div id="cs-decision" class="cs-section-block fade">
+      
+      <div id="cs-decision" class="cs-section-block sec">
         <h2 id="cs-decision-cs-section-heading" class="cs-section-heading">Decision Based on Data</h2>
         <p id="cs-decision-cs-body-text-1" class="cs-body-text">To support prioritization decisions, we analyzed usage patterns and feature interaction frequency in partnership with the Data team. The data revealed clear concentration around a small number of repeated behaviors — which made the path forward much more concrete than gut instinct alone could have.</p>
 
@@ -309,7 +237,6 @@
 
         <p id="cs-decision-cs-body-text-2" class="cs-body-text">This allowed us to separate content into three clear tiers: essential operational information, secondary contextual information, and rarely accessed data. The interface structure was then reorganized around those priorities — surfacing what matters most, without hiding what users occasionally need.</p>
 
-
         <div id="cs-decision-cs-insight" class="cs-insight cs-insight--highlight">
           <span id="cs-decision-cs-insight-label" class="cs-insight-label">Key insight</span>
           <ul id="cs-decision-ul">
@@ -321,8 +248,8 @@
       </div>
 
       <!-- FINAL DESIGN -->
-      <hr id="cs-section-divider-4" class="cs-section-divider">
-      <div id="cs-final" class="cs-section-block fade">
+      
+      <div id="cs-final" class="cs-section-block sec">
         <h2 id="cs-final-cs-section-heading" class="cs-section-heading">Final Solution</h2>
         <p id="cs-final-cs-body-text-1" class="cs-body-text">The redesign established a scalable listing framework focused on consistency and operational usability. Rather than redesigning each module independently, the work produced a shared structural logic that could be applied across the platform.</p>
 
@@ -357,7 +284,7 @@
         </div>
 
         <figure id="cs-final-cs-img-wrap" class="cs-img-wrap">
-          <img data-zoom loading="lazy" decoding="async" id="cs-final-cs-img" src="images/listing-before-after.webp" alt="Before and after comparison of the NFe listing redesign, with annotated navigation, filter, and table layers" class="cs-img" />
+          <img width="2381" height="1047" data-zoom loading="lazy" decoding="async" id="cs-final-cs-img" src="images/listing-before-after.webp" alt="Before and after comparison of the NFe listing redesign, with annotated navigation, filter, and table layers" class="cs-img" />
           <figcaption id="cs-final-figcaption">Before → After — the redesigned NFe listing view, with color-coded layers showing the three standardized structural components: navigation, filter &amp; search, and table</figcaption>
         </figure>
 
@@ -379,8 +306,8 @@
       </div>
 
       <!-- RESULTS -->
-      <hr id="cs-section-divider-5" class="cs-section-divider">
-      <div id="cs-results" class="cs-section-block fade">
+      
+      <div id="cs-results" class="cs-section-block sec">
         <h2 id="cs-results-cs-section-heading" class="cs-section-heading">Results</h2>
         <p id="cs-results-cs-body-text" class="cs-body-text">The new listing framework became the foundation for future listing implementations across the platform — not just a one-time fix, but a structural standard.</p>
 
@@ -418,8 +345,8 @@
       </div>
 
       <!-- REFLECTION -->
-      <hr id="cs-section-divider-6" class="cs-section-divider">
-      <div id="cs-reflection" class="cs-section-block fade">
+      
+      <div id="cs-reflection" class="cs-section-block sec">
         <h2 id="cs-reflection-cs-section-heading" class="cs-section-heading">Reflection</h2>
         <p id="cs-reflection-cs-body-text-1" class="cs-body-text">One of the biggest challenges of this project was balancing standardization with flexibility. Different teams had legitimate operational needs — but excessive customization was creating the very fragmentation we were trying to solve. The tension between "consistent enough to be predictable" and "flexible enough to be useful" drove most of the design decisions.</p>
         <p id="cs-reflection-cs-body-text-2" class="cs-body-text">The project reinforced how important shared interaction principles are in growing SaaS ecosystems — especially in products where users spend hours navigating large datasets daily. The listing surface isn't glamorous, but for operational users, it's where they live.</p>
@@ -455,64 +382,38 @@
 
       <div id="cs-spacer-lg" class="cs-spacer-lg"></div>
     </div>
+</div>
+<section class="work next"><div class="side-index"><div><h2>Next case</h2></div></div><div class="list">
+<a class="case" id="work-card-navigation" href="arquivei.html">
+  <p class="about-case"><span>Information architecture, UX strategy</span><span>Qive (former Arquivei), 2023</span></p>
+  <div class="frame"><img width="2400" height="1364" src="images/nav-cover-example.webp" alt="Qive navigation after the redesign, with example company data"></div>
+  <h3><strong>Navigation:</strong> Menu as support for product portfolio expansion. <svg class="arw" viewBox="0 0 20 12" fill="none" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></h3>
+  <ul class="chips"><li><strong>70.4%</strong> CSAT post-launch</li><li><strong>150K+</strong> companies on the platform</li></ul>
+</a></div></section>
+</main>
+
+<section id="contact" class="call">
+  <h2>Let's build something worth using</h2>
+  <p class="acts"><a class="send" href="mailto:emi@nakamine.com.br">Send a message</a> <a class="u" href="https://linkedin.com/in/ericaeminakamine" target="_blank" rel="noopener">View LinkedIn</a></p>
+</section>
+
+<footer class="foot">
+  <div class="foot-top g">
+    <p class="foot-say">Open to full-time product design roles and strategic projects. Based in Tokyo&nbsp;— available globally.</p>
+    <nav class="foot-nav" aria-label="Footer"><a href="index.html">Home</a><a href="index.html#work">Work</a><a href="about.html">About</a><a href="#contact">Get in touch</a></nav>
+    <p class="foot-data"><span>Email</span><br><a href="mailto:emi@nakamine.com.br">emi@nakamine.com.br</a></p>
+    <p class="foot-data foot-net"><span>Links</span><br><a href="https://linkedin.com/in/ericaeminakamine" target="_blank" rel="noopener">LinkedIn</a><br><a href="https://dribbble.com/eminakamine" target="_blank" rel="noopener">Dribbble</a></p>
   </div>
+  <div class="foot-end g">
+    <p>Tokyo, Japan <span data-clock class="num">JST</span></p>
+    <p><a class="u" href="#top">Back to top</a></p>
+    <p>© 2027 Emi Nakamine</p>
+  </div>
+  <div class="sky end" style="--turn:9750"><div class="scene"><div class="belt"><svg viewBox="0 -12 9750 1024" aria-hidden="true"><path transform="translate(20 0)" d="M0 0H640V230H240V385H600V615H240V770H640V1000H0Z"/><path transform="translate(750 0)" d="M0 0H290L480 440 670 0H960V1000H730V470L570 830H390L230 470V1000H0Z"/><path transform="translate(1800 0)" d="M0 0H240V1000H0Z"/><path transform="translate(2520 0)" d="M0 0H260L580 540V0H820V1000H560L240 460V1000H0Z"/><path transform="translate(3430 0)" d="M310 0H590L900 1000H640L588 815H312L260 1000H0ZM372 600H528L450 320Z"/><path transform="translate(4420 0)" d="M0 0H240V390L510 0H800L470 460 840 1000H545L315 650 240 750V1000H0Z"/><path transform="translate(5350 0)" d="M310 0H590L900 1000H640L588 815H312L260 1000H0ZM372 600H528L450 320Z"/><path transform="translate(6340 0)" d="M0 0H290L480 440 670 0H960V1000H730V470L570 830H390L230 470V1000H0Z"/><path transform="translate(7390 0)" d="M0 0H240V1000H0Z"/><path transform="translate(7720 0)" d="M0 0H260L580 540V0H820V1000H560L240 460V1000H0Z"/><path transform="translate(8630 0)" d="M0 0H640V230H240V385H600V615H240V770H640V1000H0Z"/></svg><svg viewBox="0 -12 9750 1024" aria-hidden="true"><path transform="translate(20 0)" d="M0 0H640V230H240V385H600V615H240V770H640V1000H0Z"/><path transform="translate(750 0)" d="M0 0H290L480 440 670 0H960V1000H730V470L570 830H390L230 470V1000H0Z"/><path transform="translate(1800 0)" d="M0 0H240V1000H0Z"/><path transform="translate(2520 0)" d="M0 0H260L580 540V0H820V1000H560L240 460V1000H0Z"/><path transform="translate(3430 0)" d="M310 0H590L900 1000H640L588 815H312L260 1000H0ZM372 600H528L450 320Z"/><path transform="translate(4420 0)" d="M0 0H240V390L510 0H800L470 460 840 1000H545L315 650 240 750V1000H0Z"/><path transform="translate(5350 0)" d="M310 0H590L900 1000H640L588 815H312L260 1000H0ZM372 600H528L450 320Z"/><path transform="translate(6340 0)" d="M0 0H290L480 440 670 0H960V1000H730V470L570 830H390L230 470V1000H0Z"/><path transform="translate(7390 0)" d="M0 0H240V1000H0Z"/><path transform="translate(7720 0)" d="M0 0H260L580 540V0H820V1000H560L240 460V1000H0Z"/><path transform="translate(8630 0)" d="M0 0H640V230H240V385H600V615H240V770H640V1000H0Z"/></svg></div></div><button class="pause" type="button" hidden>Pause</button></div>
+</footer>
 
-  <!-- CTA -->
-  <section id="contact">
-    <div id="contact-container" class="container">
-      <span id="contact-cta-label" class="cta-label fade">Contact</span>
-      <h2 id="contact-cta-title" class="cta-title" data-animate="fade-up">
-        <span id="contact-span-1">Let's build something</span>
-        <span id="contact-span-2"><em id="contact-em">worth using</em></span>
-      </h2>
-      <p id="contact-cta-sub" class="cta-sub fade fade-d1">Open to full-time product design roles and strategic projects. Based in Tokyo — available globally.</p>
-      <div id="contact-cta-actions" class="cta-actions fade fade-d2">
-        <a id="contact-btn-1" href="mailto:emi@nakamine.com.br" class="btn btn-white">
-          <svg id="contact-svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect id="contact-rect" x="2" y="4" width="20" height="16" rx="2"/><path id="contact-path" d="m2 7 10 7 10-7"/></svg>
-          Send a message
-        </a>
-        <a id="contact-btn-2" href="https://linkedin.com/in/ericaeminakamine" class="btn btn-white" target="_blank">View LinkedIn</a>
-      </div>
-    </div>
-  </section>
-
-  <script>
-    // Intersection observer for fade-in
-    const obs = new IntersectionObserver(
-      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); }),
-      { threshold: 0.06, rootMargin: '0px 0px -32px 0px' }
-    );
-    document.querySelectorAll('.fade').forEach(el => obs.observe(el));
-
-    // Highlight the section currently on screen in the side navigation
-    const railLinks = [...document.querySelectorAll('.work-index a')];
-    const railTargets = railLinks.map(a => document.querySelector(a.getAttribute('href')));
-    const markSection = () => {
-      let current = 0;
-      railTargets.forEach((el, i) => { if (el.getBoundingClientRect().top < innerHeight / 3) current = i; });
-      railLinks.forEach((a, i) => a.classList.toggle('active', i === current));
-    };
-    addEventListener('scroll', markSection, { passive: true });
-    markSection();
-
-    // Hamburger menu
-    const hamburger = document.getElementById('navHamburger');
-    const mobileMenu = document.getElementById('navMobileMenu');
-    hamburger.addEventListener('click', () => {
-      const isOpen = mobileMenu.classList.toggle('open');
-      hamburger.classList.toggle('open', isOpen);
-      hamburger.setAttribute('aria-expanded', isOpen);
-      mobileMenu.setAttribute('aria-hidden', !isOpen);
-    });
-    mobileMenu.querySelectorAll('.nav-mobile-link').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.remove('open');
-        hamburger.classList.remove('open');
-        hamburger.setAttribute('aria-expanded', false);
-        mobileMenu.setAttribute('aria-hidden', true);
-      });
-    });
-  </script>
+<!-- 12 columns, shown with the G key -->
+<div class="cols g" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i></div>
 
 </body>
 </html>
